@@ -1,0 +1,1369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyloom</title>
+<meta name="description" content="Make a children's picture book with an AI story partner: develop the story and illustrations, preview the whole book, and export print-on-demand files.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&family=Andika:wght@400;700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --bg:#fbf6ee; --panel:#ffffff; --panel-2:#f5eee2; --ink:#2d2a32; --muted:#6f6875;
+  --line:#e7dccb; --accent:#e2603f; --accent-ink:#fff; --teal:#23867b; --sun:#f2b33d;
+  --warn-bg:#fff4d9; --warn:#8a5a00; --ok:#1f7a4d; --bad:#b3261e;
+  --shadow:0 1px 2px rgba(60,40,20,.06),0 6px 20px rgba(60,40,20,.08);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1d1a20; --panel:#27232b; --panel-2:#2f2a34; --ink:#f3ede4; --muted:#b0a7b6;
+    --line:#3e3744; --accent:#f07a5a; --teal:#4fb8aa; --sun:#f2c35d;
+    --warn-bg:#3a2f17; --warn:#f2c35d; --ok:#5fd09a; --bad:#ff8a80;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1d1a20; --panel:#27232b; --panel-2:#2f2a34; --ink:#f3ede4; --muted:#b0a7b6;
+  --line:#3e3744; --accent:#f07a5a; --teal:#4fb8aa; --sun:#f2c35d;
+  --warn-bg:#3a2f17; --warn:#f2c35d; --ok:#5fd09a; --bad:#ff8a80;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.15;margin:0 0 .4em}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.5em 1em;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.small{padding:.3em .75em;font-size:13px}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.ghost:hover{background:var(--panel-2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input[type=text],input[type=number],input[type=url],input[type=password],textarea,select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.55em .7em;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 20%,transparent)}
+textarea{resize:vertical}
+label.f{display:block;font-weight:700;font-size:13px;margin:.8em 0 .3em;color:var(--muted)}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:.15em .6em;border-radius:999px;background:var(--panel-2);color:var(--muted)}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:8px;font-family:Fraunces,serif;font-weight:700;font-size:20px;cursor:pointer;user-select:none}
+.brand svg{flex:none}
+.top .title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-weight:600}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
+.ai-dot.on{background:var(--ok)}
+
+/* home */
+.home{max-width:1060px;margin:0 auto;padding:40px 16px 80px}
+.hero{text-align:center;margin-bottom:34px}
+.hero h1{font-size:clamp(30px,5vw,48px)}
+.hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:17px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:28px 0}
+.path{padding:20px;cursor:pointer;text-align:left;transition:transform .12s,border-color .12s}
+.path:hover{transform:translateY(-2px);border-color:var(--accent)}
+.path .ico{font-size:28px}
+.path h3{font-size:18px;margin:.4em 0 .2em}
+.path p{margin:0;color:var(--muted);font-size:14px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.shelf .bk{cursor:pointer}
+.shelf .thumb{aspect-ratio:1;border-radius:10px;background:var(--panel-2) center/cover;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:34px;overflow:hidden}
+.shelf .bk b{display:block;margin-top:6px;font-size:14px;line-height:1.3}
+.shelf .bk small{color:var(--muted)}
+
+/* setup */
+.setup{max-width:760px;margin:0 auto;padding:32px 16px 80px}
+.setup .card{padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:620px){.grid2{grid-template-columns:1fr}}
+.styles{display:flex;flex-wrap:wrap;gap:8px}
+.styles .btn.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;color:var(--muted)}
+.drop.over{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 8%,transparent)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+
+/* studio */
+.studio{display:grid;grid-template-columns:minmax(320px,400px) 1fr;height:calc(100vh - 57px);height:calc(100dvh - 57px)}
+.chat{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel);min-height:0}
+.chat .log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:92%;padding:.6em .85em;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.msg.user{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.msg.assistant{align-self:flex-start;background:var(--panel-2);border-bottom-left-radius:4px}
+.msg.note{align-self:center;background:transparent;color:var(--muted);font-size:13px;text-align:center;padding:.2em}
+.msg .applied{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.msg .applied button{font-size:12px;border:none;background:none;color:var(--teal);cursor:pointer;padding:0;font-weight:700;text-decoration:underline}
+.typing span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--muted);animation:b 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 8px}
+.chips button{border:1px solid var(--teal);color:var(--teal);background:transparent;border-radius:999px;padding:.25em .75em;font-size:13px;cursor:pointer}
+.chips button:hover{background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.composer textarea{min-height:44px;max-height:180px;resize:none}
+.main{display:flex;flex-direction:column;min-height:0;min-width:0}
+.tabs{display:flex;gap:4px;padding:10px 16px 0;border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
+.tabs button{border:none;background:none;padding:.6em .9em;border-bottom:3px solid transparent;cursor:pointer;font-weight:700;color:var(--muted);white-space:nowrap}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs .chat-tab{display:none}
+.pane{flex:1;overflow:auto;padding:18px 16px 80px}
+@media (max-width:860px){
+  .studio{display:flex;flex-direction:column}
+  .main{order:-1;flex:1}
+  .studio.show-chat .main{flex:none}
+  .studio.show-chat .chat{flex:1}
+  .chat{border-right:none}
+  .studio:not(.show-chat) .chat{display:none}
+  .studio.show-chat .main .pane{display:none}
+  .tabs .chat-tab{display:inline-block}
+}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.toolbar .sp{flex:1}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.pg{padding:12px;display:flex;flex-direction:column;gap:8px}
+.pg .hd{display:flex;align-items:center;gap:6px}
+.pg .hd b{flex:1;font-size:13px;color:var(--muted)}
+.pg .art{position:relative;border-radius:10px;overflow:hidden;background:var(--panel-2);border:1px solid var(--line)}
+.pg .art canvas{display:block;width:100%;height:auto}
+.pg .art .busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--panel) 70%,transparent);font-weight:700}
+.pg textarea.txt{font-family:Andika,Nunito,sans-serif;min-height:70px}
+.pg details summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:700}
+.pg details textarea{margin-top:6px;font-size:13px;min-height:70px}
+.pg .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pg select{width:auto;padding:.3em .5em;font-size:13px}
+.icon-btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;width:30px;height:30px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.icon-btn:hover{border-color:var(--muted)}
+.empty{text-align:center;padding:50px 16px;color:var(--muted)}
+.section{max-width:860px}
+.section .card{padding:18px;margin-bottom:16px}
+.char{display:grid;grid-template-columns:160px 1fr 34px;gap:8px;margin-bottom:8px}
+@media (max-width:620px){.char{grid-template-columns:1fr 34px}.char input{grid-column:1/3}}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.lib .it{position:relative;cursor:pointer}
+.lib img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:2px solid var(--line);display:block}
+.lib .it:hover img{border-color:var(--teal)}
+.lib small{display:block;font-size:11px;color:var(--muted);line-height:1.3;margin-top:3px;max-height:2.6em;overflow:hidden}
+.lib .tag{position:absolute;top:6px;left:6px;font-size:10px;font-weight:800;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:1px 5px}
+
+/* preview */
+.viewer{display:flex;flex-direction:column;align-items:center;gap:14px}
+.spread{display:flex;justify-content:center;box-shadow:0 10px 40px rgba(40,20,0,.25);border-radius:4px;max-width:100%;background:#fff}
+.spread canvas{display:block;max-width:50%;height:auto}
+.spread.single canvas{max-width:100%}
+.spread.two canvas:first-child{box-shadow:inset -14px 0 18px -14px rgba(0,0,0,.35)}
+.nav{display:flex;align-items:center;gap:12px}
+.strip{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:4px}
+.strip button{border:2px solid transparent;border-radius:6px;padding:0;background:none;cursor:pointer;flex:none}
+.strip button.on{border-color:var(--accent)}
+.strip canvas{display:block;height:46px;width:auto;border-radius:4px}
+.coverwrap canvas{width:100%;height:auto;border-radius:4px;box-shadow:var(--shadow)}
+
+/* publish */
+.checks{list-style:none;padding:0;margin:0}
+.checks li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.checks li:last-child{border:none}
+.checks .s{flex:none;width:22px;text-align:center;font-weight:800}
+.checks .ok .s{color:var(--ok)} .checks .warn .s{color:var(--warn)} .checks .bad .s{color:var(--bad)}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.specs div{background:var(--panel-2);border-radius:10px;padding:10px}
+.specs b{display:block;font-size:12px;color:var(--muted)}
+.steps{padding-left:1.2em}.steps li{margin:.35em 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:none;background:var(--panel);padding:.45em .9em;cursor:pointer;font-weight:700}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.banner{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.progress{height:8px;background:var(--panel-2);border-radius:99px;overflow:hidden}
+.progress div{height:100%;background:var(--teal);width:0;transition:width .2s}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(20,10,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .card{width:min(560px,100%);max-height:90vh;overflow:auto;padding:20px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6em 1.1em;border-radius:999px;z-index:60;font-weight:600;max-width:calc(100% - 32px);text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand" id="brand" title="Back to your shelf">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7c4-2 8-2 12 1v18c-4-3-8-3-12-1z" fill="#e2603f"/><path d="M28 7c-4-2-8-2-12 1v18c4-3 8-3 12-1z" fill="#23867b"/><circle cx="24" cy="6" r="2.5" fill="#f2b33d"/></svg>
+    Storyloom
+  </div>
+  <div class="title" id="topTitle"></div>
+  <button class="btn ghost small" id="settingsBtn" title="AI connection settings"><span class="ai-dot" id="aiDot"></span> AI</button>
+</header>
+<div id="app"></div>
+<input type="file" id="filePick" accept="image/*" multiple class="hidden">
+<input type="file" id="importPick" accept="application/json,.json" class="hidden">
+
+<script>
+/* =====================================================================
+   Storyloom — make a children's picture book with an AI story partner.
+   Everything lives in the browser (IndexedDB). AI calls go to the small
+   Cloudflare Worker in ./worker (Claude for story, FLUX for pictures).
+   ===================================================================== */
+
+// Paste your deployed Worker URL here (or set it in the in-app AI settings).
+const WORKER_URL = "";
+
+const TRIMS = {
+  "8.5x8.5": { w: 8.5, h: 8.5, label: '8.5" × 8.5" square (most popular)' },
+  "8.25x8.25": { w: 8.25, h: 8.25, label: '8.25" × 8.25" square' },
+  "8x10": { w: 8, h: 10, label: '8" × 10" portrait' },
+  "8.5x11": { w: 8.5, h: 11, label: '8.5" × 11" large portrait' },
+  "6x9": { w: 6, h: 9, label: '6" × 9" chapter-book size' },
+};
+const ART_STYLES = [
+  "Soft watercolor with gentle washes and ink outlines, warm pastel palette",
+  "Bold gouache with flat shapes and a bright, cheerful palette",
+  "Crayon and coloured-pencil texture, playful and hand-drawn",
+  "Cut-paper collage with layered textures, like Eric-Carle-style tissue paper",
+  "Cozy digital painting with soft light and rich colour",
+  "Classic pen-and-ink with light watercolor tint, vintage storybook feel",
+];
+const AGES = ["0–3 (board book)", "3–5 (picture book)", "5–8 (early reader)"];
+const MIN_PAGES = 24;
+const PLATFORMS = {
+  kdp: { name: "Amazon KDP", bleedMode: "outer" },
+  lulu: { name: "Lulu", bleedMode: "all" },
+  ingram: { name: "IngramSpark", bleedMode: "all" },
+};
+const SPINE_PER_PAGE = { premium: 0.002347, standard: 0.002252 }; // KDP published formulas (inches/page)
+
+// ------------------------------------------------------------ utilities --
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = (p = "") => p + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function toast(msg, ms = 2600) {
+  const t = document.createElement("div");
+  t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.remove(), ms);
+}
+function lsGet(k, d = "") { try { return localStorage.getItem(k) ?? d; } catch { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+const workerUrl = () => (lsGet("storyloom.worker") || WORKER_URL).replace(/\/+$/, "");
+const aiOn = () => !!workerUrl();
+
+// ------------------------------------------------------------- storage --
+let dbp;
+function db() {
+  if (!dbp) dbp = new Promise((res, rej) => {
+    const r = indexedDB.open("storyloom", 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore("books", { keyPath: "id" }); r.result.createObjectStore("images"); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+  return dbp;
+}
+async function tx(store, mode, fn) {
+  const d = await db();
+  return new Promise((res, rej) => {
+    const t = d.transaction(store, mode); const s = t.objectStore(store);
+    const out = fn(s); t.oncomplete = () => res(out instanceof IDBRequest ? out.result : out); t.onerror = () => rej(t.error);
+  });
+}
+const putBook = (b) => tx("books", "readwrite", (s) => s.put(b));
+const getBooks = () => tx("books", "readonly", (s) => s.getAll());
+const delBook = (id) => tx("books", "readwrite", (s) => s.delete(id));
+const putBlob = (id, blob) => tx("images", "readwrite", (s) => s.put(blob, id));
+const getBlob = (id) => tx("images", "readonly", (s) => s.get(id));
+
+const urlCache = new Map(), imgCache = new Map();
+async function imageURL(id) {
+  if (!id) return null;
+  if (urlCache.has(id)) return urlCache.get(id);
+  const blob = await getBlob(id); if (!blob) return null;
+  const u = URL.createObjectURL(blob); urlCache.set(id, u); return u;
+}
+async function loadImage(id) {
+  if (!id) return null;
+  if (imgCache.has(id)) return imgCache.get(id);
+  const u = await imageURL(id); if (!u) return null;
+  const p = new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
+  imgCache.set(id, p); return p;
+}
+async function dataURLtoBlob(d) { return (await fetch(d)).blob(); }
+function blobToDataURL(b) { return new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); }); }
+async function downscale(id, max = 768) {
+  const im = await loadImage(id); if (!im) return null;
+  const s = Math.min(1, max / Math.max(im.width, im.height));
+  const c = document.createElement("canvas"); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+  c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.85);
+}
+
+// ---------------------------------------------------------------- state --
+let book = null;           // the open book
+let view = "home";         // home | setup | studio
+let tab = "pages";         // pages | world | preview | publish
+let setupMode = "idea";
+let busy = { chat: false, images: new Set() };
+let saveTimer;
+
+function newBook(mode) {
+  return {
+    id: uid("b_"), createdAt: Date.now(), updatedAt: Date.now(), mode,
+    title: "", subtitle: "", author: "", ageRange: AGES[1], logline: "", artStyle: "", dedication: "",
+    trim: "8.5x8.5", characters: [], pages: [],
+    cover: { illustration: "", backText: "", imageId: null },
+    listing: { description: "", keywords: [], categories: [] },
+    images: {}, chat: [],
+    publish: { platform: "kdp", paper: "premium", spineOverride: "", price: "12.99", printCost: "", rate: "60" },
+  };
+}
+function newPage(p = {}) {
+  return { id: uid("p_"), text: p.text || "", illustration: p.illustration || "", imageId: p.imageId || null, layout: p.layout || "full" };
+}
+function save(now) {
+  if (!book) return;
+  book.updatedAt = Date.now();
+  clearTimeout(saveTimer);
+  const b = book;
+  saveTimer = setTimeout(() => putBook(clone(b)).catch((e) => toast("Couldn't save: " + e.message)), now ? 0 : 400);
+}
+async function addImage(blob, meta) {
+  const id = uid("img_");
+  await putBlob(id, blob);
+  const im = await loadImage(id);
+  book.images[id] = { id, name: meta.name || id, source: meta.source, description: meta.description || "", w: im ? im.width : 0, h: im ? im.height : 0, createdAt: Date.now() };
+  save();
+  return id;
+}
+
+// ------------------------------------------------------------------ AI --
+async function api(path, body) {
+  const headers = { "content-type": "application/json" };
+  const code = lsGet("storyloom.code"); if (code) headers["X-Access-Code"] = code;
+  let r;
+  try { r = await fetch(workerUrl() + path, { method: "POST", headers, body: JSON.stringify(body) }); }
+  catch { throw new Error("Couldn't reach the AI service. Check the Worker URL in AI settings."); }
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const map = {
+      access_code: "The AI service needs an access code (AI settings).",
+      refusal: "The AI declined that one. Try rephrasing it for a young audience.",
+      too_long: "That reply ran too long. Try asking for a smaller change.",
+      rate_limited: "The AI is busy right now. Wait a moment and try again.",
+      config: "The AI service isn't fully set up: " + (data.detail || ""),
+    };
+    throw new Error(map[data.error] || data.detail || "AI error (" + r.status + ")");
+  }
+  return data;
+}
+
+function bookForAI() {
+  return {
+    title: book.title, subtitle: book.subtitle, author: book.author, ageRange: book.ageRange,
+    logline: book.logline, artStyle: book.artStyle, dedication: book.dedication, trim: book.trim,
+    characters: book.characters,
+    pages: book.pages.map((p, i) => ({ index: i, text: p.text, illustration: p.illustration, imageId: p.imageId })),
+    cover: book.cover, listing: book.listing,
+    uploadedImages: Object.values(book.images).filter((i) => i.source === "upload")
+      .map((i) => ({ imageId: i.id, file: i.name, description: i.description, placedOnPage: book.pages.findIndex((p) => p.imageId === i.id) })),
+    generatedImageCount: Object.values(book.images).filter((i) => i.source === "ai").length,
+  };
+}
+
+async function sendChat(text, opts = {}) {
+  text = text.trim();
+  if (!text || busy.chat) return;
+  book.chat.push({ role: "user", text, hidden: !!opts.hidden, label: opts.label });
+  save(); renderChat();
+  if (!aiOn()) {
+    book.chat.push({ role: "assistant", text: "I'm not connected yet, so I can't reply. Open AI settings (top right) to connect the Storyloom AI service. You can keep writing, uploading and arranging pages by hand meanwhile." });
+    save(); renderChat(); return;
+  }
+  busy.chat = true; renderChat();
+  try {
+    const history = book.chat.filter((m) => m.role === "user" || m.role === "assistant").map((m) => ({ role: m.role, text: m.text }));
+    const out = await api("/chat", { book: bookForAI(), messages: history });
+    const snapshot = clone({ ...book, chat: undefined });
+    const changes = applyUpdates(out.updates || {});
+    book.chat.forEach((m) => { if (m.undo) m.undo = null; }); // keep only the latest undo point
+    book.chat.push({ role: "assistant", text: out.reply || "(no reply)", suggestions: out.suggestions || [], changes, undo: changes.length ? snapshot : null });
+    save();
+  } catch (e) {
+    book.chat.push({ role: "note", text: e.message });
+  } finally {
+    busy.chat = false; renderChat(); renderMain();
+  }
+}
+
+function applyUpdates(u) {
+  const changes = [];
+  const validImg = (id) => (id && book.images[id] ? id : null);
+  if (u.meta) {
+    const keys = { title: "title", subtitle: "subtitle", author: "author", ageRange: "age", logline: "logline", artStyle: "art style", dedication: "dedication" };
+    for (const k in keys) if (u.meta[k] != null && u.meta[k] !== book[k]) { book[k] = u.meta[k]; changes.push(keys[k]); }
+  }
+  if (Array.isArray(u.characters)) { book.characters = u.characters.map((c) => ({ name: c.name, description: c.description })); changes.push("characters"); }
+  if (Array.isArray(u.pages)) {
+    const old = book.pages;
+    book.pages = u.pages.map((p, i) => newPage({ text: p.text, illustration: p.illustration, imageId: validImg(p.imageId), layout: old[i] ? old[i].layout : "full" }));
+    changes.push(book.pages.length + " pages");
+  }
+  if (Array.isArray(u.pageEdits) && u.pageEdits.length) {
+    let n = 0;
+    for (const e of u.pageEdits) {
+      const p = book.pages[e.index]; if (!p) continue;
+      if (e.text != null) p.text = e.text;
+      if (e.illustration != null) p.illustration = e.illustration;
+      if (e.imageId != null && validImg(e.imageId)) p.imageId = e.imageId;
+      n++;
+    }
+    if (n) changes.push(n === 1 ? "page " + (u.pageEdits[0].index + 1) : n + " page edits");
+  }
+  if (u.cover) {
+    if (u.cover.illustration != null) book.cover.illustration = u.cover.illustration;
+    if (u.cover.backText != null) book.cover.backText = u.cover.backText;
+    if (u.cover.imageId != null && validImg(u.cover.imageId)) book.cover.imageId = u.cover.imageId;
+    changes.push("cover");
+  }
+  if (u.listing) { book.listing = { description: u.listing.description, keywords: u.listing.keywords || [], categories: u.listing.categories || [] }; changes.push("store listing"); }
+  if (changes.length) renderTop();
+  return changes;
+}
+
+function undoChange(i) {
+  const m = book.chat[i]; if (!m || !m.undo) return;
+  const chat = book.chat, images = book.images, publish = book.publish; Object.assign(book, m.undo); Object.assign(book, { chat, images, publish }); m.undo = null; m.undone = true;
+  save(); renderChat(); renderMain(); renderTop(); toast("Changes undone");
+}
+
+function imagePrompt(brief) {
+  const named = book.characters.filter((c) => c.name && brief.toLowerCase().includes(c.name.toLowerCase().split(" ")[0]));
+  const chars = (named.length ? named : book.characters.slice(0, 2)).map((c) => `${c.name}: ${c.description}`).join(". ");
+  return [book.artStyle || ART_STYLES[0], chars && "Characters — " + chars, "Scene — " + brief].filter(Boolean).join(". ");
+}
+
+async function generateFor(target) {
+  // target: a page object, or "cover"
+  const isCover = target === "cover";
+  const brief = isCover ? book.cover.illustration || `Cover illustration for "${book.title}": ${book.logline}` : target.illustration;
+  if (!brief || !brief.trim()) { toast("Add an illustration brief first"); return; }
+  if (!aiOn()) { toast("Connect the AI service to generate pictures (AI settings)"); return; }
+  const key = isCover ? "cover" : target.id;
+  busy.images.add(key); renderMain();
+  try {
+    const out = await api("/image", { prompt: imagePrompt(brief) });
+    const id = await addImage(await dataURLtoBlob(out.image), { source: "ai", name: isCover ? "Cover art" : "Page art", description: brief });
+    if (isCover) book.cover.imageId = id; else target.imageId = id;
+    save();
+  } catch (e) { toast(e.message, 4000); }
+  finally { busy.images.delete(key); renderMain(); }
+}
+async function generateAllMissing() {
+  const todo = book.pages.filter((p) => !p.imageId && p.illustration.trim() && p.layout !== "text");
+  if (!todo.length) { toast("Every page with a brief already has a picture"); return; }
+  toast(`Painting ${todo.length} illustration${todo.length > 1 ? "s" : ""}…`);
+  for (const p of todo) { if (!book.pages.includes(p)) continue; await generateFor(p); }
+}
+
+async function describeUploads(ids, context) {
+  if (!aiOn() || !ids.length) return null;
+  const all = [];
+  let style = "";
+  for (let i = 0; i < ids.length; i += 8) {
+    const chunk = ids.slice(i, i + 8);
+    const images = [];
+    for (const id of chunk) images.push({ id, name: book.images[id].name, dataUrl: await downscale(id) });
+    const out = await api("/describe", { images, context });
+    style = style || out.artStyle;
+    for (const d of out.images || []) if (book.images[d.id]) { book.images[d.id].description = d.description; all.push(d); }
+    save();
+  }
+  return { style, count: all.length };
+}
+
+// ------------------------------------------------------------- uploads --
+async function importFiles(files) {
+  const ids = [];
+  for (const f of files) {
+    if (!f.type.startsWith("image/")) continue;
+    ids.push(await addImage(f, { source: "upload", name: f.name }));
+  }
+  return ids;
+}
+let filePickHandler = null;
+$("#filePick").addEventListener("change", async (e) => {
+  const files = [...e.target.files]; e.target.value = "";
+  if (filePickHandler && files.length) await filePickHandler(files);
+});
+function pickFiles(multiple, handler) { const fp = $("#filePick"); fp.multiple = multiple; filePickHandler = handler; fp.click(); }
+
+// Turn a pasted script into pages without AI: "Page 3:" markers, else blank-line paragraphs.
+function splitScript(text) {
+  const t = text.replace(/\r/g, "").trim(); if (!t) return [];
+  let parts;
+  if (/^\s*(page|pg\.?|p\.)\s*\d+\s*[:.\-–]/im.test(t)) parts = t.split(/^\s*(?:page|pg\.?|p\.)\s*\d+\s*[:.\-–]\s*/im).filter((s) => s.trim());
+  else parts = t.split(/\n\s*\n/).filter((s) => s.trim());
+  return parts.map((s) => s.trim());
+}
+
+// ------------------------------------------------------------ geometry --
+function trimOf(b) { return TRIMS[b.trim] || TRIMS["8.5x8.5"]; }
+// Sequence of printed interior pages: title, copyright, story..., blanks to reach an even count ≥ 24.
+function interior(b) {
+  const list = [{ kind: "title" }, { kind: "copyright" }, ...b.pages.map((p) => ({ kind: "story", page: p }))];
+  let pad = 0;
+  while (list.length < MIN_PAGES || list.length % 2) { list.push({ kind: "blank" }); pad++; }
+  return { list, pad };
+}
+function spineWidth(b, count) {
+  const o = parseFloat(b.publish.spineOverride);
+  if (o > 0) return o;
+  return count * (SPINE_PER_PAGE[b.publish.paper] || SPINE_PER_PAGE.premium);
+}
+function pageBleed(platform, pageNum) {
+  // returns bleed per side in inches for printed page number (1-based, odd = right-hand page)
+  const B = 0.125;
+  if (PLATFORMS[platform].bleedMode === "all") return { l: B, r: B, t: B, b: B };
+  const right = pageNum % 2 === 1;
+  return right ? { l: 0, r: B, t: B, b: B } : { l: B, r: 0, t: B, b: B };
+}
+
+// ------------------------------------------------------------ rendering --
+const BOOK_FONT = "Andika", TITLE_FONT = "Fredoka";
+const CREAM = "#fffaf1", INK = "#2d2a32";
+let fontsReady = null;
+function ensureFonts() {
+  if (!fontsReady) fontsReady = Promise.all([
+    document.fonts.load(`40px ${BOOK_FONT}`), document.fonts.load(`700 40px ${BOOK_FONT}`),
+    document.fonts.load(`700 40px ${TITLE_FONT}`), document.fonts.load(`500 40px ${TITLE_FONT}`),
+  ]).catch(() => {});
+  return fontsReady;
+}
+function coverFit(ctx, img, x, y, w, h) {
+  const s = Math.max(w / img.width, h / img.height), iw = img.width * s, ih = img.height * s;
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); ctx.restore();
+}
+function wrap(ctx, text, maxW) {
+  const lines = [];
+  for (const para of String(text).split("\n")) {
+    if (!para.trim()) { lines.push(""); continue; }
+    let line = "";
+    for (const w of para.split(/\s+/)) {
+      const t = line ? line + " " + w : w;
+      if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+function fit(ctx, text, maxW, maxH, start, min, font, weight = "") {
+  let size = start, lines, lh;
+  for (; size >= min; size *= 0.92) {
+    ctx.font = `${weight} ${size}px ${font}`; lh = size * 1.35; lines = wrap(ctx, text, maxW);
+    if (lines.length * lh <= maxH && lines.every((l) => ctx.measureText(l).width <= maxW)) break;
+  }
+  size = Math.max(size, min); ctx.font = `${weight} ${size}px ${font}`; lh = size * 1.35; lines = wrap(ctx, text, maxW);
+  return { size, lh, lines, h: lines.length * lh };
+}
+function drawLines(ctx, f, cx, y, align = "center") {
+  ctx.textAlign = align; ctx.textBaseline = "top";
+  f.lines.forEach((l, i) => ctx.fillText(l, cx, y + i * f.lh));
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function placeholder(ctx, x, y, w, h, brief, dpi) {
+  const g = ctx.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, "#f1e6d6"); g.addColorStop(1, "#e3eee9");
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+  if (!brief) return;
+  ctx.fillStyle = "#8a8090";
+  const f = fit(ctx, "🎨 " + brief, w * 0.76, h * 0.6, dpi * 0.2, dpi * 0.08, "Nunito", "italic");
+  drawLines(ctx, f, x + w / 2, y + (h - f.h) / 2.4);
+}
+
+/**
+ * Draw one interior page onto a canvas.
+ * spec: { dpi, trimW, trimH (in), bleed {l,r,t,b} (in), entry, book, pageNum, draft }
+ */
+async function drawInterior(canvas, spec) {
+  await ensureFonts();
+  const { dpi, trimW, trimH, bleed, entry, book: b } = spec;
+  const W = Math.round((trimW + bleed.l + bleed.r) * dpi), H = Math.round((trimH + bleed.t + bleed.b) * dpi);
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  const T = { x: bleed.l * dpi, y: bleed.t * dpi, w: trimW * dpi, h: trimH * dpi };
+  const safe = 0.5 * dpi;
+  ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = INK;
+
+  if (entry.kind === "blank") {
+    if (spec.draft) { ctx.fillStyle = "#c9bfb0"; ctx.font = `${dpi * 0.14}px Nunito`; ctx.textAlign = "center"; ctx.fillText("(blank page)", W / 2, H / 2); }
+    return canvas;
+  }
+  if (entry.kind === "title") {
+    const ft = fit(ctx, b.title || "Untitled", T.w - 2 * safe, T.h * 0.3, dpi * 0.7, dpi * 0.25, TITLE_FONT, "700");
+    let y = T.y + T.h * 0.3;
+    drawLines(ctx, ft, T.x + T.w / 2, y); y += ft.h + dpi * 0.15;
+    if (b.subtitle) { ctx.fillStyle = "#6f6875"; const fs = fit(ctx, b.subtitle, T.w - 2 * safe, T.h * 0.12, dpi * 0.24, dpi * 0.12, TITLE_FONT, "500"); drawLines(ctx, fs, T.x + T.w / 2, y); y += fs.h; }
+    if (b.author) { ctx.fillStyle = INK; const fa = fit(ctx, "by " + b.author, T.w - 2 * safe, T.h * 0.1, dpi * 0.2, dpi * 0.1, BOOK_FONT); drawLines(ctx, fa, T.x + T.w / 2, T.y + T.h * 0.72); }
+    return canvas;
+  }
+  if (entry.kind === "copyright") {
+    const yr = new Date(b.createdAt || Date.now()).getFullYear();
+    const ai = Object.values(b.images).some((i) => i.source === "ai");
+    if (b.dedication) { ctx.font = `italic ${dpi * 0.17}px ${BOOK_FONT}`; const fd = fit(ctx, b.dedication, T.w - 3 * safe, T.h * 0.3, dpi * 0.17, dpi * 0.1, BOOK_FONT, "italic"); drawLines(ctx, fd, T.x + T.w / 2, T.y + T.h * 0.3); }
+    const legal = `${b.title || "Untitled"}\nText copyright © ${yr} ${b.author || "the author"}.\n${ai ? "Illustrations created with AI assistance." : "Illustrations copyright © " + yr + " " + (b.author || "the illustrator") + "."}\nAll rights reserved. No part of this book may be reproduced without written permission from the author.`;
+    ctx.fillStyle = "#5d5662";
+    const fl = fit(ctx, legal, T.w - 2 * safe, T.h * 0.25, dpi * 0.09, dpi * 0.06, BOOK_FONT);
+    drawLines(ctx, fl, T.x + safe, T.y + T.h - safe - fl.h, "left");
+    return canvas;
+  }
+  // story page
+  const p = entry.page, img = await loadImage(p.imageId), text = (p.text || "").trim();
+  const layout = p.layout || "full";
+  const textW = T.w - 2 * safe - dpi * 0.3;
+  const base = dpi * (trimW < 7 ? 0.2 : 0.24);
+  if (layout === "full" || layout === "full-top" || layout === "image") {
+    if (img) coverFit(ctx, img, 0, 0, W, H); else if (spec.draft) placeholder(ctx, 0, 0, W, H, p.illustration, dpi);
+    if (text && layout !== "image") {
+      ctx.fillStyle = INK;
+      const f = fit(ctx, text, textW, T.h * 0.34, base, dpi * 0.11, BOOK_FONT);
+      const pad = dpi * 0.15, bw = Math.min(textW, Math.max(...f.lines.map((l) => ctx.measureText(l).width))) + pad * 2, bh = f.h + pad * 2;
+      const bx = T.x + (T.w - bw) / 2, by = layout === "full-top" ? T.y + safe : T.y + T.h - safe - bh;
+      ctx.fillStyle = "rgba(255,250,241,0.9)"; roundRect(ctx, bx, by, bw, bh, dpi * 0.12); ctx.fill();
+      ctx.fillStyle = INK; ctx.font = `${f.size}px ${BOOK_FONT}`; drawLines(ctx, f, T.x + T.w / 2, by + pad);
+    }
+  } else if (layout === "split") {
+    const ih = T.y + T.h * 0.64;
+    if (img) coverFit(ctx, img, 0, 0, W, ih); else if (spec.draft) placeholder(ctx, 0, 0, W, ih, p.illustration, dpi);
+    if (text) { ctx.fillStyle = INK; const area = T.y + T.h - safe - ih - dpi * 0.2; const f = fit(ctx, text, textW, area, base, dpi * 0.1, BOOK_FONT); drawLines(ctx, f, T.x + T.w / 2, ih + dpi * 0.2 + (area - f.h) / 2); }
+  } else { // text only
+    if (text) { ctx.fillStyle = INK; const f = fit(ctx, text, textW, T.h - 2 * safe, base * 1.2, dpi * 0.11, BOOK_FONT); drawLines(ctx, f, T.x + T.w / 2, T.y + (T.h - f.h) / 2); }
+  }
+  if (spec.guides) {
+    ctx.strokeStyle = "rgba(226,96,63,.8)"; ctx.setLineDash([dpi * 0.05, dpi * 0.05]); ctx.lineWidth = Math.max(1, dpi / 150);
+    ctx.strokeRect(T.x, T.y, T.w, T.h); ctx.strokeStyle = "rgba(35,134,123,.8)"; ctx.strokeRect(T.x + safe, T.y + safe, T.w - 2 * safe, T.h - 2 * safe); ctx.setLineDash([]);
+  }
+  return canvas;
+}
+
+function avgColor(img) {
+  const c = document.createElement("canvas"); c.width = c.height = 8;
+  const x = c.getContext("2d"); x.drawImage(img, 0, 0, 8, 8);
+  const d = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, bl = 0;
+  for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; bl += d[i + 2]; }
+  const n = d.length / 4; return [r / n, g / n, bl / n].map((v) => Math.round(v * 0.75));
+}
+/** Full wraparound cover: back | spine | front, with 0.125" bleed all round. */
+async function drawCover(canvas, spec) {
+  await ensureFonts();
+  const { dpi, trimW, trimH, spine, book: b } = spec, B = 0.125;
+  const W = Math.round((B * 2 + trimW * 2 + spine) * dpi), H = Math.round((trimH + 2 * B) * dpi);
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  const fx = (B + trimW + spine) * dpi, safe = 0.5 * dpi, ty = B * dpi, th = trimH * dpi, tw = trimW * dpi;
+  const img = await loadImage(b.cover.imageId || (b.pages.find((p) => p.imageId) || {}).imageId);
+  const bg = img ? avgColor(img) : [44, 92, 99];
+  ctx.fillStyle = `rgb(${bg})`; ctx.fillRect(0, 0, W, H);
+  // front
+  if (img) coverFit(ctx, img, fx, 0, W - fx, H); else if (spec.draft) placeholder(ctx, fx, 0, W - fx, H, "Cover illustration", dpi);
+  const titleF = fit(ctx, b.title || "Untitled", tw - 2 * safe, th * 0.28, dpi * 0.75, dpi * 0.3, TITLE_FONT, "700");
+  const cx = fx + tw / 2; let y = ty + safe;
+  ctx.lineJoin = "round"; ctx.lineWidth = titleF.size * 0.16; ctx.strokeStyle = "rgba(30,20,30,.85)"; ctx.fillStyle = "#fff";
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  titleF.lines.forEach((l, i) => { ctx.strokeText(l, cx, y + i * titleF.lh); ctx.fillText(l, cx, y + i * titleF.lh); });
+  y += titleF.h;
+  if (b.subtitle) { const s = fit(ctx, b.subtitle, tw - 2 * safe, th * 0.1, dpi * 0.26, dpi * 0.12, TITLE_FONT, "500"); ctx.lineWidth = s.size * 0.18; s.lines.forEach((l, i) => { ctx.strokeText(l, cx, y + i * s.lh); ctx.fillText(l, cx, y + i * s.lh); }); }
+  if (b.author) { const a = fit(ctx, b.author, tw - 2 * safe, th * 0.08, dpi * 0.26, dpi * 0.12, TITLE_FONT, "500"); const ay = ty + th - safe - a.h; ctx.lineWidth = a.size * 0.18; a.lines.forEach((l, i) => { ctx.strokeText(l, cx, ay + i * a.lh); ctx.fillText(l, cx, ay + i * a.lh); }); }
+  // back
+  const bx = B * dpi;
+  if (b.cover.backText) {
+    const f = fit(ctx, b.cover.backText, tw - 2 * safe - dpi * 0.3, th * 0.5, dpi * 0.17, dpi * 0.09, BOOK_FONT);
+    const bw = tw - 2 * safe, bh = f.h + dpi * 0.3;
+    ctx.fillStyle = "rgba(255,250,241,.92)"; roundRect(ctx, bx + safe, ty + safe, bw, bh, dpi * 0.12); ctx.fill();
+    ctx.fillStyle = INK; ctx.font = `${f.size}px ${BOOK_FONT}`; drawLines(ctx, f, bx + tw / 2, ty + safe + dpi * 0.15);
+  }
+  // barcode keep-clear area (KDP/Ingram place the ISBN barcode here)
+  ctx.fillStyle = "#fff"; ctx.fillRect(bx + tw - 0.25 * dpi - 2 * dpi, ty + th - 0.25 * dpi - 1.2 * dpi, 2 * dpi, 1.2 * dpi);
+  if (spec.draft) { ctx.fillStyle = "#999"; ctx.font = `${dpi * 0.1}px Nunito`; ctx.textAlign = "center"; ctx.fillText("barcode area", bx + tw - 1.25 * dpi, ty + th - 0.9 * dpi); }
+  if (spec.guides) {
+    ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.setLineDash([dpi * 0.05, dpi * 0.05]); ctx.lineWidth = Math.max(1, dpi / 150);
+    ctx.strokeRect(bx, ty, tw, th); ctx.strokeRect(fx, ty, tw, th); ctx.setLineDash([]);
+  }
+  return canvas;
+}
+
+// ---------------------------------------------------------------- views --
+const app = $("#app");
+function renderTop() {
+  $("#topTitle").textContent = view === "studio" && book ? (book.title || "Untitled book") : "";
+  $("#aiDot").classList.toggle("on", aiOn());
+}
+function go(v) { view = v; renderTop(); render(); window.scrollTo(0, 0); }
+function render() { if (view === "home") renderHome(); else if (view === "setup") renderSetup(); else renderStudio(); }
+
+async function renderHome() {
+  const books = (await getBooks()).sort((a, b) => b.updatedAt - a.updatedAt);
+  app.innerHTML = `
+  <div class="home">
+    <div class="hero">
+      <h1>Make a picture book together</h1>
+      <p>Talk through your story with an AI partner, develop the pictures, see the whole book come together, then export print-ready files for print-on-demand.</p>
+    </div>
+    ${aiOn() ? "" : `<div class="banner">AI isn't connected yet, so you can still write, upload, arrange, preview and export by hand. <a href="#" id="hConn">Connect AI</a></div>`}
+    <h2 style="font-size:20px">Start a new book</h2>
+    <div class="paths">
+      ${[["idea", "💡", "Just an idea", "Start from a spark. Develop the story and the illustrations together."],
+         ["story", "📝", "I have a story", "Paste your script. We'll lay it out in pages and create the art."],
+         ["art", "🎨", "I have illustrations", "Upload your pictures. We'll write the story around them."],
+         ["both", "📚", "I have both", "Paste your script and upload your art. We'll arrange and match them."]]
+        .map(([m, i, t, d]) => `<button class="card path" data-mode="${m}"><div class="ico">${i}</div><h3>${t}</h3><p>${d}</p></button>`).join("")}
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;margin:34px 0 14px">
+      <h2 style="font-size:20px;margin:0;flex:1">Your shelf</h2>
+      <button class="btn small" id="importBtn">Import project</button>
+    </div>
+    ${books.length ? `<div class="shelf">${books.map((b) => `
+      <div class="bk" data-id="${b.id}">
+        <div class="thumb" data-img="${esc(b.cover.imageId || (b.pages.find((p) => p.imageId) || {}).imageId || "")}">📖</div>
+        <b>${esc(b.title || "Untitled book")}</b>
+        <small>${b.pages.length} pages · ${new Date(b.updatedAt).toLocaleDateString()}</small>
+      </div>`).join("")}</div>` : `<p class="muted">Books you make are saved in this browser and show up here.</p>`}
+  </div>`;
+  app.querySelectorAll(".path").forEach((el) => el.onclick = () => { setupMode = el.dataset.mode; book = newBook(setupMode); go("setup"); });
+  app.querySelectorAll(".bk").forEach((el) => el.onclick = () => openBook(books.find((b) => b.id === el.dataset.id)));
+  app.querySelectorAll(".thumb[data-img]").forEach(async (el) => { const u = await imageURL(el.dataset.img); if (u) { el.style.backgroundImage = `url(${u})`; el.textContent = ""; } });
+  $("#importBtn").onclick = () => $("#importPick").click();
+  const hc = $("#hConn"); if (hc) hc.onclick = (e) => { e.preventDefault(); openSettings(); };
+}
+function openBook(b) { book = b; tab = "pages"; spreadIdx = 0; go("studio"); }
+
+function renderSetup() {
+  const m = setupMode, needScript = m === "story" || m === "both", needArt = m === "art" || m === "both";
+  const heads = { idea: "Tell us a little to begin", story: "Bring your story", art: "Bring your illustrations", both: "Bring your story and art" };
+  app.innerHTML = `
+  <div class="setup">
+    <button class="btn ghost small" id="back">← Back</button>
+    <h1 style="margin-top:12px">${heads[m]}</h1>
+    <p class="muted">Everything here can change later. Leave anything blank you haven't decided.</p>
+    <div class="card">
+      ${needScript ? `<label class="f">Your story script</label>
+        <textarea id="script" rows="10" placeholder="Paste your story. Separate pages with a blank line, or mark them like “Page 1: …”."></textarea>` : ""}
+      ${needArt ? `<label class="f">Your illustrations</label>
+        <div class="drop" id="drop">Drop images here or <b>click to choose</b><br><small>For crisp print, use at least 2700 × 2700 px for an 8.5" square page.</small></div>
+        <div class="thumbs" id="thumbs"></div>` : ""}
+      ${m === "idea" ? `<label class="f">What's the idea? (optional, you can also just start chatting)</label>
+        <textarea id="idea" rows="4" placeholder="e.g. A shy hedgehog who's afraid of the dark learns that the night is full of friends."></textarea>` : ""}
+      <div class="grid2">
+        <div><label class="f">Working title</label><input type="text" id="title" placeholder="Untitled"></div>
+        <div><label class="f">Author name</label><input type="text" id="author" placeholder="As it'll appear on the cover"></div>
+        <div><label class="f">Reader age</label><select id="age">${AGES.map((a) => `<option ${a === book.ageRange ? "selected" : ""}>${a}</option>`).join("")}</select></div>
+        <div><label class="f">Book size</label><select id="trim">${Object.entries(TRIMS).map(([k, t]) => `<option value="${k}" ${k === book.trim ? "selected" : ""}>${t.label}</option>`).join("")}</select></div>
+      </div>
+      ${needArt ? "" : `<label class="f">Illustration style</label>
+        <div class="styles" id="styles">${ART_STYLES.map((s, i) => `<button class="btn small" data-i="${i}">${esc(s.split(" with ")[0].split(",")[0])}</button>`).join("")}</div>
+        <input type="text" id="style" style="margin-top:8px" placeholder="…or describe your own (you can also decide this with the AI)">`}
+      <div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end;align-items:center">
+        <span class="muted" id="setupStatus"></span>
+        <button class="btn primary" id="startBtn">Open the studio →</button>
+      </div>
+    </div>
+  </div>`;
+  $("#back").onclick = () => { book = null; go("home"); };
+  const pending = [];
+  if (needArt) {
+    const drop = $("#drop");
+    const add = async (files) => {
+      const ids = await importFiles(files); pending.push(...ids);
+      for (const id of ids) { const im = document.createElement("img"); im.src = await imageURL(id); im.title = book.images[id].name; $("#thumbs").appendChild(im); }
+    };
+    drop.onclick = () => pickFiles(true, add);
+    drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+    drop.ondragleave = () => drop.classList.remove("over");
+    drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); add([...e.dataTransfer.files]); };
+  }
+  if (!needArt) $("#styles").querySelectorAll("button").forEach((b) => b.onclick = () => {
+    $("#styles").querySelectorAll("button").forEach((x) => x.classList.remove("on")); b.classList.add("on"); $("#style").value = ART_STYLES[b.dataset.i];
+  });
+  $("#startBtn").onclick = async () => {
+    const btn = $("#startBtn"); btn.disabled = true;
+    book.title = $("#title").value.trim(); book.author = $("#author").value.trim();
+    book.ageRange = $("#age").value; book.trim = $("#trim").value;
+    if (!needArt) book.artStyle = $("#style").value.trim();
+    const script = needScript ? $("#script").value.trim() : "";
+    const idea = m === "idea" ? $("#idea").value.trim() : "";
+    const uploads = Object.keys(book.images).filter((id) => book.images[id].source === "upload");
+    if (needScript && !script) { toast("Paste your story first"); btn.disabled = false; return; }
+    if (needArt && !uploads.length) { toast("Add at least one illustration"); btn.disabled = false; return; }
+
+    // Offline-friendly first layout, so the studio is never empty.
+    if (script) book.pages = splitScript(script).map((t) => newPage({ text: t }));
+    if (m === "art") book.pages = uploads.map((id) => newPage({ imageId: id }));
+    if (m === "both") book.pages.forEach((p, i) => { if (uploads[i]) p.imageId = uploads[i]; });
+    if (m === "art" || m === "both") book.pages.forEach((p) => (p.layout = "full"));
+
+    book.chat.push({ role: "assistant", text: {
+      idea: "Hi! I'm your story partner. Tell me about the book you're dreaming of: who's it for, and what happens? A feeling, a character, or a single scene is plenty to start.",
+      story: "I've laid your script out page by page. Let me take a proper look and suggest how to pace it and what each picture could show.",
+      art: "Your illustrations are in. I'll take a look at each one so we can build the story around them.",
+      both: "Your script and illustrations are in. I'll look at the art and match each picture to the right page.",
+    }[m] });
+    save(true);
+    tab = "pages"; spreadIdx = 0;
+    go("studio");
+
+    if (!aiOn()) return;
+    const ctxLine = [book.title && `Title: ${book.title}`, `Reader age: ${book.ageRange}`].filter(Boolean).join(". ");
+    if (needArt) {
+      book.chat.push({ role: "note", text: `Looking at ${uploads.length} illustration${uploads.length > 1 ? "s" : ""}…` }); renderChat();
+      try {
+        const d = await describeUploads(uploads, (script ? "The author also has a script. " : "") + ctxLine);
+        if (d && d.style && !book.artStyle) book.artStyle = d.style;
+        save();
+      } catch (e) { book.chat.push({ role: "note", text: "Couldn't analyse the images: " + e.message }); renderChat(); }
+    }
+    const first = {
+      idea: idea ? `Here's my idea: ${idea}` : "",
+      story: `Here is my finished story script. Please split it into picture-book pages (keep my wording), write an illustration brief for each page, define the main characters' looks${book.artStyle ? "" : " and suggest an art style"}, and tell me briefly about pacing or page-turn suggestions.\n\n${script}`,
+      art: `I've uploaded ${uploads.length} illustrations (see uploadedImages). Please look at what they show and help me build a story around them: propose a story direction and a page order using my images. ${ctxLine}`,
+      both: `Here's my finished script, and I've uploaded ${uploads.length} illustrations (see uploadedImages). Please arrange the script into pages (keep my wording), place each of my images on the page it fits, write briefs for any pages that still need a picture, and tell me what's missing or mismatched.\n\n${script}`,
+    }[m];
+    if (first) sendChat(first, { label: m === "story" ? "📝 Shared the story script" : m === "both" ? "📚 Shared the script and illustrations" : m === "art" ? "🎨 Shared the illustrations" : null });
+  };
+}
+
+// --------------------------------------------------------------- studio --
+function renderStudio() {
+  app.innerHTML = `
+  <div class="studio" id="studio">
+    <aside class="chat">
+      <div class="log" id="log"></div>
+      <div class="chips" id="chips"></div>
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="Talk about your story…"></textarea>
+        <button class="btn primary" id="sendBtn" type="submit">Send</button>
+      </form>
+    </aside>
+    <section class="main">
+      <nav class="tabs" id="tabs">
+        <button class="chat-tab" data-t="chat">💬 Chat</button>
+        <button data-t="pages">Pages</button>
+        <button data-t="world">Story & style</button>
+        <button data-t="preview">Preview</button>
+        <button data-t="publish">Publish</button>
+      </nav>
+      <div class="pane" id="pane"></div>
+    </section>
+  </div>`;
+  const input = $("#input");
+  input.addEventListener("input", () => { input.style.height = "auto"; input.style.height = Math.min(180, input.scrollHeight) + "px"; });
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#composer").requestSubmit(); } });
+  $("#composer").onsubmit = (e) => { e.preventDefault(); const v = input.value; input.value = ""; input.style.height = "auto"; sendChat(v); };
+  $("#tabs").onclick = (e) => {
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.t === "chat") { $("#studio").classList.add("show-chat"); markTabs("chat"); return; }
+    $("#studio").classList.remove("show-chat"); tab = t.dataset.t; renderMain();
+  };
+  renderChat(); renderMain();
+}
+function markTabs(active) { document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === active)); }
+
+function renderChat() {
+  const log = $("#log"); if (!log) return;
+  log.innerHTML = book.chat.map((m, i) => {
+    if (m.role === "note") return `<div class="msg note">${esc(m.text)}</div>`;
+    if (m.role === "user" && m.label) return `<div class="msg user">${esc(m.label)}</div>`;
+    const applied = m.changes && m.changes.length
+      ? `<span class="applied">✓ Updated ${esc(m.changes.join(", "))}${m.undo ? ` · <button data-undo="${i}">Undo</button>` : m.undone ? " · undone" : ""}</span>` : "";
+    return `<div class="msg ${m.role}">${esc(m.text)}${applied}</div>`;
+  }).join("") + (busy.chat ? `<div class="msg assistant typing"><span></span><span></span><span></span></div>` : "");
+  log.querySelectorAll("[data-undo]").forEach((b) => b.onclick = () => undoChange(+b.dataset.undo));
+  log.scrollTop = log.scrollHeight;
+  const last = [...book.chat].reverse().find((m) => m.role === "assistant");
+  const sugg = !busy.chat && last && last === book.chat[book.chat.length - 1] ? last.suggestions || [] : [];
+  $("#chips").innerHTML = sugg.map((s) => `<button>${esc(s)}</button>`).join("");
+  $("#chips").querySelectorAll("button").forEach((b) => b.onclick = () => sendChat(b.textContent));
+  $("#sendBtn").disabled = busy.chat;
+}
+
+function renderMain() {
+  const pane = $("#pane"); if (!pane) return;
+  markTabs($("#studio").classList.contains("show-chat") ? "chat" : tab);
+  const keep = pane.scrollTop;
+  if (tab === "pages") renderPages(pane);
+  else if (tab === "world") renderWorld(pane);
+  else if (tab === "preview") renderPreview(pane);
+  else renderPublish(pane);
+  pane.scrollTop = keep;
+}
+
+const thumbDpi = 34;
+async function paintThumb(canvas, entry, pageNum) {
+  const t = trimOf(book);
+  await drawInterior(canvas, { dpi: thumbDpi, trimW: t.w, trimH: t.h, bleed: { l: 0, r: 0, t: 0, b: 0 }, entry, book, pageNum, draft: true });
+}
+
+function renderPages(pane) {
+  const missing = book.pages.filter((p) => !p.imageId && p.layout !== "text").length;
+  pane.innerHTML = `
+    <div class="toolbar">
+      <button class="btn small" id="addPage">+ Add page</button>
+      <button class="btn small" id="uploadMany">⬆ Upload art</button>
+      <button class="btn small" id="genAll" ${missing ? "" : "disabled"}>🎨 Paint missing pictures${missing ? ` (${missing})` : ""}</button>
+      <span class="sp"></span>
+      <span class="pill">${book.pages.length} story pages · ${interior(book).list.length} printed</span>
+    </div>
+    ${book.pages.length ? "" : `<div class="empty card"><h3>No pages yet</h3><p>Chat with your story partner and ask for a first draft, or add pages yourself.</p></div>`}
+    <div class="pages" id="pagesGrid">
+      ${book.pages.map((p, i) => `
+      <div class="card pg" data-id="${p.id}">
+        <div class="hd"><b>Page ${i + 1}</b>
+          <button class="icon-btn" data-a="up" title="Move earlier" ${i ? "" : "disabled"}>↑</button>
+          <button class="icon-btn" data-a="down" title="Move later" ${i < book.pages.length - 1 ? "" : "disabled"}>↓</button>
+          <button class="icon-btn" data-a="dup" title="Duplicate">⧉</button>
+          <button class="icon-btn" data-a="del" title="Delete page">🗑</button>
+        </div>
+        <div class="art"><canvas></canvas>${busy.images.has(p.id) ? `<div class="busy">Painting…</div>` : ""}</div>
+        <textarea class="txt" data-f="text" placeholder="Words on this page">${esc(p.text)}</textarea>
+        <details ${p.imageId ? "" : "open"}><summary>Illustration brief</summary>
+          <textarea data-f="illustration" placeholder="What the picture shows">${esc(p.illustration)}</textarea></details>
+        <div class="row">
+          <button class="btn small" data-a="gen" ${busy.images.has(p.id) ? "disabled" : ""}>🎨 ${p.imageId ? "Repaint" : "Paint"}</button>
+          <button class="btn small" data-a="upload">⬆</button>
+          <button class="btn small" data-a="lib" title="Choose from your images">🖼</button>
+          ${p.imageId ? `<button class="btn small ghost" data-a="clear" title="Remove picture">✕</button>` : ""}
+          <span style="flex:1"></span>
+          <select data-f="layout" title="Layout">
+            ${[["full", "Text over art (bottom)"], ["full-top", "Text over art (top)"], ["split", "Art above text"], ["image", "Art only"], ["text", "Text only"]].map(([v, l]) => `<option value="${v}" ${p.layout === v ? "selected" : ""}>${l}</option>`).join("")}
+          </select>
+        </div>
+      </div>`).join("")}
+    </div>`;
+  const grid = $("#pagesGrid");
+  grid.querySelectorAll(".pg").forEach((el) => {
+    const i = book.pages.findIndex((p) => p.id === el.dataset.id), p = book.pages[i];
+    paintThumb(el.querySelector("canvas"), { kind: "story", page: p }, i + 3);
+    let t;
+    el.querySelectorAll("[data-f]").forEach((f) => f.addEventListener(f.tagName === "SELECT" ? "change" : "input", () => {
+      p[f.dataset.f] = f.value; save();
+      clearTimeout(t); t = setTimeout(() => paintThumb(el.querySelector("canvas"), { kind: "story", page: p }, i + 3), 250);
+    }));
+    el.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => pageAction(b.dataset.a, i));
+  });
+  $("#addPage").onclick = () => { book.pages.push(newPage()); save(); renderMain(); setTimeout(() => { const pane = $("#pane"); pane.scrollTop = pane.scrollHeight; }, 50); };
+  $("#genAll").onclick = generateAllMissing;
+  $("#uploadMany").onclick = () => pickFiles(true, async (files) => {
+    const ids = await importFiles(files);
+    let placed = 0;
+    for (const id of ids) { const p = book.pages.find((x) => !x.imageId); if (p) { p.imageId = id; placed++; } else book.pages.push(newPage({ imageId: id })); }
+    save(); renderMain(); toast(`Added ${ids.length} image${ids.length > 1 ? "s" : ""}`);
+    if (aiOn()) {
+      try { await describeUploads(ids, "Additional illustrations for the book."); book.chat.push({ role: "note", text: `Your story partner has looked at ${ids.length} new image${ids.length > 1 ? "s" : ""}.` }); renderChat(); } catch {}
+    }
+  });
+}
+
+function pageAction(a, i) {
+  const p = book.pages[i];
+  if (a === "up" && i > 0) [book.pages[i - 1], book.pages[i]] = [book.pages[i], book.pages[i - 1]];
+  else if (a === "down" && i < book.pages.length - 1) [book.pages[i + 1], book.pages[i]] = [book.pages[i], book.pages[i + 1]];
+  else if (a === "dup") book.pages.splice(i + 1, 0, newPage({ ...p }));
+  else if (a === "del") { if (!confirm(`Delete page ${i + 1}?`)) return; book.pages.splice(i, 1); }
+  else if (a === "clear") p.imageId = null;
+  else if (a === "gen") return generateFor(p);
+  else if (a === "upload") return pickFiles(false, async (files) => {
+    const [id] = await importFiles(files); if (!id) return; p.imageId = id; save(); renderMain();
+    if (aiOn()) describeUploads([id], `Illustration for page ${i + 1}: ${p.text}`).catch(() => {});
+  });
+  else if (a === "lib") return openLibrary((id) => { p.imageId = id; save(); renderMain(); });
+  save(); renderMain();
+}
+
+async function openLibrary(onPick) {
+  const imgs = Object.values(book.images).sort((a, b) => b.createdAt - a.createdAt);
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="card"><div style="display:flex;align-items:center;margin-bottom:12px"><h3 style="flex:1;margin:0">Your images</h3><button class="btn small ghost" data-x>Close</button></div>
+    ${imgs.length ? `<div class="lib">${imgs.map((im) => `<div class="it" data-id="${im.id}"><span class="tag">${im.source === "ai" ? "AI" : "Yours"}</span><img alt=""><small>${esc(im.description || im.name)}</small></div>`).join("")}</div>` : `<p class="muted">No images yet. Upload some or paint one from a page.</p>`}</div>`;
+  document.body.appendChild(m);
+  m.onclick = (e) => { if (e.target === m || e.target.dataset.x !== undefined) m.remove(); };
+  m.querySelectorAll(".it").forEach(async (el) => { el.querySelector("img").src = await imageURL(el.dataset.id); el.onclick = () => { m.remove(); onPick(el.dataset.id); }; });
+}
+
+function renderWorld(pane) {
+  pane.innerHTML = `<div class="section">
+    <div class="card">
+      <h3>The book</h3>
+      <div class="grid2">
+        <div><label class="f">Title</label><input type="text" data-k="title" value="${esc(book.title)}"></div>
+        <div><label class="f">Subtitle</label><input type="text" data-k="subtitle" value="${esc(book.subtitle)}"></div>
+        <div><label class="f">Author</label><input type="text" data-k="author" value="${esc(book.author)}"></div>
+        <div><label class="f">Reader age</label><select data-k="ageRange">${AGES.map((a) => `<option ${a === book.ageRange ? "selected" : ""}>${a}</option>`).join("")}</select></div>
+      </div>
+      <label class="f">One-line story (logline)</label><input type="text" data-k="logline" value="${esc(book.logline)}" placeholder="Who wants what, and what's in the way?">
+      <label class="f">Dedication</label><input type="text" data-k="dedication" value="${esc(book.dedication)}" placeholder="For…">
+      <label class="f">Book size</label><select data-k="trim">${Object.entries(TRIMS).map(([k, t]) => `<option value="${k}" ${k === book.trim ? "selected" : ""}>${t.label}</option>`).join("")}</select>
+    </div>
+    <div class="card">
+      <h3>Art style</h3>
+      <p class="muted" style="margin-top:0">Sent with every illustration so the pictures feel like one book.</p>
+      <textarea data-k="artStyle" rows="2" placeholder="Medium, palette and feel">${esc(book.artStyle)}</textarea>
+      <div class="styles" style="margin-top:8px">${ART_STYLES.map((s, i) => `<button class="btn small" data-style="${i}">${esc(s.split(" with ")[0].split(",")[0])}</button>`).join("")}</div>
+    </div>
+    <div class="card">
+      <h3>Characters</h3>
+      <p class="muted" style="margin-top:0">Precise looks keep characters consistent from page to page (species, age, colours, clothing, one stand-out detail).</p>
+      <div id="chars">${book.characters.map((c, i) => `<div class="char" data-i="${i}"><input type="text" data-c="name" value="${esc(c.name)}" placeholder="Name"><input type="text" data-c="description" value="${esc(c.description)}" placeholder="What they look like"><button class="icon-btn" data-delc>✕</button></div>`).join("")}</div>
+      <button class="btn small" id="addChar">+ Add character</button>
+    </div>
+    <div class="card">
+      <h3>Cover</h3>
+      <div class="grid2" style="align-items:start">
+        <div>
+          <div class="art" style="border-radius:10px;overflow:hidden;position:relative"><canvas id="coverThumb" style="width:100%;display:block"></canvas>${busy.images.has("cover") ? `<div class="busy" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.6);font-weight:700">Painting…</div>` : ""}</div>
+          <div class="row" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+            <button class="btn small" id="coverGen" ${busy.images.has("cover") ? "disabled" : ""}>🎨 Paint cover</button>
+            <button class="btn small" id="coverUp">⬆ Upload</button>
+            <button class="btn small" id="coverLib">🖼 Choose</button>
+          </div>
+        </div>
+        <div>
+          <label class="f" style="margin-top:0">Cover illustration brief</label><textarea id="coverBrief" rows="4" placeholder="The front-cover scene. Leave space at the top for the title.">${esc(book.cover.illustration)}</textarea>
+          <label class="f">Back-cover blurb</label><textarea id="coverBack" rows="5" placeholder="A short teaser for parents and kids">${esc(book.cover.backText)}</textarea>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Project</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small" id="exportProj">⬇ Download project file</button>
+        <button class="btn small" id="delBook" style="color:var(--bad)">Delete this book</button>
+      </div>
+      <p class="muted" style="margin-bottom:0;font-size:13px">Books are saved in this browser only. Download the project file to back it up or move it to another device.</p>
+    </div>
+  </div>`;
+  pane.querySelectorAll("[data-k]").forEach((el) => el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => { book[el.dataset.k] = el.value; save(); renderTop(); if (el.dataset.k === "title") paintCoverThumb(); }));
+  pane.querySelectorAll("[data-style]").forEach((b) => b.onclick = () => { book.artStyle = ART_STYLES[b.dataset.style]; save(); renderMain(); });
+  pane.querySelectorAll(".char").forEach((row) => {
+    const c = book.characters[row.dataset.i];
+    row.querySelectorAll("[data-c]").forEach((f) => f.oninput = () => { c[f.dataset.c] = f.value; save(); });
+    row.querySelector("[data-delc]").onclick = () => { book.characters.splice(row.dataset.i, 1); save(); renderMain(); };
+  });
+  $("#addChar").onclick = () => { book.characters.push({ name: "", description: "" }); save(); renderMain(); };
+  $("#coverBrief").oninput = (e) => { book.cover.illustration = e.target.value; save(); };
+  $("#coverBack").oninput = (e) => { book.cover.backText = e.target.value; save(); };
+  $("#coverGen").onclick = () => generateFor("cover");
+  $("#coverUp").onclick = () => pickFiles(false, async (f) => { const [id] = await importFiles(f); if (id) { book.cover.imageId = id; save(); renderMain(); } });
+  $("#coverLib").onclick = () => openLibrary((id) => { book.cover.imageId = id; save(); renderMain(); });
+  $("#exportProj").onclick = exportProject;
+  $("#delBook").onclick = async () => { if (!confirm(`Delete “${book.title || "Untitled"}”? This can't be undone.`)) return; await delBook(book.id); book = null; go("home"); };
+  paintCoverThumb();
+}
+async function paintCoverThumb() {
+  const c = $("#coverThumb"); if (!c) return;
+  const t = trimOf(book), tmp = document.createElement("canvas"), dpi = 40;
+  await drawCover(tmp, { dpi, trimW: t.w, trimH: t.h, spine: 0, book, draft: true });
+  const fx = (0.125 + t.w) * dpi, fw = t.w * dpi, fh = t.h * dpi;
+  c.width = fw; c.height = fh; c.getContext("2d").drawImage(tmp, fx, 0.125 * dpi, fw, fh, 0, 0, fw, fh);
+}
+
+// -------------------------------------------------------------- preview --
+let spreadIdx = 0;
+function spreads() {
+  const { list } = interior(book);
+  const s = [{ type: "front" }, { type: "pages", items: [null, 0] }];
+  for (let i = 1; i < list.length; i += 2) s.push({ type: "pages", items: [i, i + 1 < list.length ? i + 1 : null] });
+  s.push({ type: "back" });
+  return { s, list };
+}
+async function renderPreview(pane) {
+  const { s, list } = spreads();
+  spreadIdx = Math.min(spreadIdx, s.length - 1);
+  pane.innerHTML = `<div class="viewer">
+    <div class="nav"><button class="btn" id="prev">←</button><span class="muted" id="spreadLabel"></span><button class="btn" id="next">→</button></div>
+    <div class="spread" id="spread"></div>
+    <div class="strip" id="strip"></div>
+    <p class="muted" style="font-size:13px;text-align:center;max-width:560px">This is how the printed book reads, spread by spread. Arrow keys flip pages. Blank pages at the end pad the book to the ${MIN_PAGES}-page print minimum (and an even count).</p>
+  </div>`;
+  const t = trimOf(book), maxW = Math.min(pane.clientWidth - 32, 1100);
+  const showSpread = async () => {
+    const sp = s[spreadIdx], el = $("#spread"); if (!el) return;
+    el.innerHTML = ""; el.className = "spread " + (sp.type === "pages" ? "two" : "single");
+    const dpi = Math.max(30, Math.min(140, sp.type === "pages" ? maxW / 2 / t.w : Math.min(maxW, 560) / t.w));
+    const label = $("#spreadLabel");
+    if (sp.type === "front" || sp.type === "back") {
+      const tmp = document.createElement("canvas");
+      await drawCover(tmp, { dpi, trimW: t.w, trimH: t.h, spine: 0, book, draft: true });
+      const c = document.createElement("canvas"), fw = t.w * dpi, fh = t.h * dpi;
+      c.width = fw; c.height = fh;
+      c.getContext("2d").drawImage(tmp, sp.type === "front" ? (0.125 + t.w) * dpi : 0.125 * dpi, 0.125 * dpi, fw, fh, 0, 0, fw, fh);
+      el.appendChild(c); label.textContent = sp.type === "front" ? "Front cover" : "Back cover";
+    } else {
+      for (const idx of sp.items) {
+        const c = document.createElement("canvas");
+        if (idx == null) { c.width = t.w * dpi; c.height = t.h * dpi; const x = c.getContext("2d"); x.fillStyle = "#efe7da"; x.fillRect(0, 0, c.width, c.height); }
+        else await drawInterior(c, { dpi, trimW: t.w, trimH: t.h, bleed: { l: 0, r: 0, t: 0, b: 0 }, entry: list[idx], book, pageNum: idx + 1, draft: true });
+        el.appendChild(c);
+      }
+      label.textContent = sp.items.filter((x) => x != null).map((x) => "p. " + (x + 1)).join(" – ");
+    }
+    $("#strip").querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === spreadIdx));
+    const on = $("#strip").children[spreadIdx]; if (on) on.scrollIntoView({ block: "nearest", inline: "center" });
+  };
+  $("#prev").onclick = () => { if (spreadIdx > 0) { spreadIdx--; showSpread(); } };
+  $("#next").onclick = () => { if (spreadIdx < s.length - 1) { spreadIdx++; showSpread(); } };
+  const strip = $("#strip");
+  s.forEach((sp, i) => {
+    const b = document.createElement("button"), c = document.createElement("canvas"); b.appendChild(c); strip.appendChild(b);
+    b.onclick = () => { spreadIdx = i; showSpread(); };
+    c.width = 1; c.height = 1;
+  });
+  showSpread();
+  // tiny thumbnails, painted lazily
+  for (let i = 0; i < s.length; i++) {
+    if (tab !== "preview") return;
+    const sp = s[i], c = strip.children[i] && strip.children[i].firstChild; if (!c) return;
+    const dpi = 8;
+    if (sp.type === "pages") {
+      c.width = t.w * dpi * 2; c.height = t.h * dpi; const x = c.getContext("2d"); x.fillStyle = "#efe7da"; x.fillRect(0, 0, c.width, c.height);
+      for (let k = 0; k < 2; k++) { const idx = sp.items[k]; if (idx == null) continue; const pc = document.createElement("canvas"); await drawInterior(pc, { dpi, trimW: t.w, trimH: t.h, bleed: { l: 0, r: 0, t: 0, b: 0 }, entry: list[idx], book, draft: true }); x.drawImage(pc, k * t.w * dpi, 0); }
+    } else {
+      const tmp = document.createElement("canvas"); await drawCover(tmp, { dpi, trimW: t.w, trimH: t.h, spine: 0, book, draft: true });
+      c.width = t.w * dpi; c.height = t.h * dpi;
+      c.getContext("2d").drawImage(tmp, sp.type === "front" ? (0.125 + t.w) * dpi : 0.125 * dpi, 0.125 * dpi, t.w * dpi, t.h * dpi, 0, 0, c.width, c.height);
+    }
+  }
+}
+document.addEventListener("keydown", (e) => {
+  if (view !== "studio" || tab !== "preview" || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if (e.key === "ArrowRight") { const n = $("#next"); if (n) n.click(); }
+  if (e.key === "ArrowLeft") { const p = $("#prev"); if (p) p.click(); }
+});
+
+// -------------------------------------------------------------- publish --
+function readiness() {
+  const { list, pad } = interior(book), t = trimOf(book), items = [];
+  const add = (level, text) => items.push({ level, text });
+  add(book.title ? "ok" : "bad", book.title ? `Title: “${book.title}”` : "Add a title (Story & style tab)");
+  add(book.author ? "ok" : "bad", book.author ? `Author: ${book.author}` : "Add the author name");
+  add(book.pages.length ? "ok" : "bad", `${book.pages.length} story pages → ${list.length} printed pages${pad ? ` (incl. ${pad} blank at the end)` : ""}`);
+  if (pad > 3) add("warn", `${pad} blank pages are padding the book. Consider adding pages, splitting spreads, or an “About the author” page.`);
+  const noArt = book.pages.filter((p) => !p.imageId && p.layout !== "text");
+  add(noArt.length ? "bad" : "ok", noArt.length ? `${noArt.length} page${noArt.length > 1 ? "s need" : " needs"} a picture (pages ${noArt.map((p) => book.pages.indexOf(p) + 1).join(", ")})` : "Every page has its picture");
+  const low = [];
+  book.pages.forEach((p, i) => {
+    const im = p.imageId && book.images[p.imageId]; if (!im || !im.w) return;
+    const coverIn = p.layout === "split" ? Math.max(t.w + 0.25, (t.h * 0.64 + 0.125) * im.w / im.h) : Math.max(t.w + 0.25, (t.h + 0.25) * im.w / im.h);
+    const dpi = Math.round(im.w / coverIn); if (dpi < 250) low.push({ i: i + 1, dpi });
+  });
+  if (low.length) add("warn", `${low.length} picture${low.length > 1 ? "s are" : " is"} below 250 DPI at this size (lowest ${Math.min(...low.map((l) => l.dpi))} DPI, pages ${low.map((l) => l.i).join(", ")}). They'll print softer. AI pictures are 1024 px; for sharp print, upscale them (e.g. with an AI upscaler) and re-upload, or upload high-res art.`);
+  else if (book.pages.some((p) => p.imageId)) add("ok", "Picture resolution looks print-ready");
+  add(book.cover.imageId ? "ok" : "warn", book.cover.imageId ? "Cover art chosen" : "No cover art yet, so the first page picture will be used");
+  add(book.cover.backText ? "ok" : "warn", book.cover.backText ? "Back-cover blurb written" : "Add a back-cover blurb (Story & style → Cover)");
+  if (Object.values(book.images).some((i) => i.source === "ai")) add("warn", "Contains AI-generated images: platforms like KDP ask you to disclose AI-generated content when you publish.");
+  return { items, list };
+}
+
+function renderPublish(pane) {
+  const P = book.publish, t = trimOf(book), { items, list } = readiness();
+  const spine = spineWidth(book, list.length);
+  const bleedAll = PLATFORMS[P.platform].bleedMode === "all";
+  const pw = (t.w + (bleedAll ? 0.25 : 0.125)).toFixed(3), ph = (t.h + 0.25).toFixed(3);
+  const cw = (t.w * 2 + spine + 0.25).toFixed(3), ch = (t.h + 0.25).toFixed(3);
+  const price = parseFloat(P.price) || 0, cost = parseFloat(P.printCost), rate = (parseFloat(P.rate) || 0) / 100;
+  const royalty = isFinite(cost) ? price * rate - cost : null;
+  const steps = {
+    kdp: [
+      `Go to <a href="https://kdp.amazon.com" target="_blank" rel="noopener">kdp.amazon.com</a> → <b>Create</b> → <b>Paperback</b>.`,
+      `Enter the title, author and the description & keywords below. Answer the AI-content question honestly.`,
+      `Get a free KDP ISBN (or use your own).`,
+      `Print options: ink <b>${P.paper === "premium" ? "Premium color" : "Standard color"}</b>, trim <b>${t.w}" × ${t.h}"</b>, bleed <b>Bleed</b>, cover finish to taste.`,
+      `Upload the <b>interior PDF</b> and the <b>cover PDF</b> from this page, then launch the previewer and check every page.`,
+      `Set your list price. KDP shows the exact printing cost; enter it in the calculator here.`,
+      `Order a proof copy before you publish. Colours on paper differ from screens.`,
+    ],
+    lulu: [
+      `Go to <a href="https://www.lulu.com" target="_blank" rel="noopener">lulu.com</a> → <b>Create</b> → <b>Print Book</b>.`,
+      `Choose trim <b>${t.w}" × ${t.h}"</b>, full-colour interior, and your binding (paperback or hardcover).`,
+      `Upload the <b>interior PDF</b>. For the cover, use Lulu's cover template for your page count; check its spine width and enter it below to re-export the cover PDF to match.`,
+      `Set your price. To sell from your own website, connect <b>Lulu Direct</b> to Shopify or WooCommerce: Lulu prints and ships each order.`,
+      `Order a proof copy before going live.`,
+    ],
+    ingram: [
+      `Sign in to <a href="https://www.ingramspark.com" target="_blank" rel="noopener">IngramSpark</a> → <b>Add a new title</b> → Print.`,
+      `You'll need your own ISBN (e.g. from Bowker in the US).`,
+      `Pick trim <b>${t.w}" × ${t.h}"</b> and a colour interior. Generate their cover template, note the spine width and enter it below.`,
+      `Upload the <b>interior PDF</b> and <b>cover PDF</b>. Set wholesale discount and returns, which decide bookstore availability.`,
+      `Order a proof before releasing to distribution.`,
+    ],
+  }[P.platform];
+
+  pane.innerHTML = `<div class="section">
+    <div class="card">
+      <h3>Where will you sell it?</h3>
+      <div class="seg" id="plat">${Object.entries(PLATFORMS).map(([k, v]) => `<button data-v="${k}" class="${P.platform === k ? "on" : ""}">${v.name}</button>`).join("")}</div>
+      <p class="muted" style="font-size:13px;margin-bottom:0">All three print one copy at a time as orders come in. No stock, no upfront printing cost. You'll upload the files below to your account there and set the price.</p>
+    </div>
+
+    <div class="card">
+      <h3>Is it ready?</h3>
+      <ul class="checks">${items.map((i) => `<li class="${i.level}"><span class="s">${i.level === "ok" ? "✓" : i.level === "warn" ? "!" : "✕"}</span><span>${esc(i.text)}</span></li>`).join("")}</ul>
+    </div>
+
+    <div class="card">
+      <h3>Print files</h3>
+      <div class="specs">
+        <div><b>Trim size</b>${t.w}" × ${t.h}"</div>
+        <div><b>Interior page (with bleed)</b>${pw}" × ${ph}"</div>
+        <div><b>Printed pages</b>${list.length}</div>
+        <div><b>Full cover (with bleed)</b>${cw}" × ${ch}"</div>
+      </div>
+      <div class="grid2" style="margin-top:6px">
+        <div>${P.platform === "kdp" ? `<label class="f">Interior ink</label><select id="paper"><option value="premium" ${P.paper === "premium" ? "selected" : ""}>Premium color</option><option value="standard" ${P.paper === "standard" ? "selected" : ""}>Standard color</option></select>` : ""}</div>
+        <div><label class="f">Spine width (inches)</label><input type="number" step="0.001" min="0" id="spine" value="${esc(P.spineOverride)}" placeholder="${spine.toFixed(4)} (estimated)"></div>
+      </div>
+      <p class="muted" style="font-size:13px">${P.platform === "kdp" ? "Spine is calculated with KDP's published per-page formula." : "Paste the spine width from the platform's cover template for an exact match; the placeholder is an estimate."} Books under ~79 pages are too thin for spine text, so the spine is left as plain colour.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="dlInterior">⬇ Interior PDF</button>
+        <button class="btn primary" id="dlCover">⬇ Cover PDF</button>
+        <button class="btn" id="dlProof">⬇ Screen proof (for sharing)</button>
+      </div>
+      <div id="pdfProg" class="hidden" style="margin-top:12px"><div class="progress"><div></div></div><small class="muted" id="pdfMsg"></small></div>
+      <div class="coverwrap" style="margin-top:14px"><canvas id="fullCover"></canvas><small class="muted">Wraparound cover: back · spine · front. Dashed lines show the trim.</small></div>
+    </div>
+
+    <div class="card">
+      <h3>Price & royalty</h3>
+      <div class="grid2">
+        <div><label class="f">List price ($)</label><input type="number" step="0.01" id="price" value="${esc(P.price)}"></div>
+        <div><label class="f">Printing cost per copy ($)</label><input type="number" step="0.01" id="cost" value="${esc(P.printCost)}" placeholder="from the platform's calculator"></div>
+        <div><label class="f">Royalty rate (%)</label><input type="number" step="1" id="rate" value="${esc(P.rate)}"></div>
+        <div><label class="f">You earn per copy</label><div style="font-size:26px;font-weight:800;font-family:Fraunces,serif;color:${royalty == null ? "var(--muted)" : royalty > 0 ? "var(--ok)" : "var(--bad)"}">${royalty == null ? "—" : "$" + royalty.toFixed(2)}</div></div>
+      </div>
+      <p class="muted" style="font-size:13px;margin-bottom:0">Earnings = price × rate − printing cost. KDP pays 60% on Amazon; Lulu and IngramSpark work differently, so adjust the rate. Printing cost depends on page count, ink and trim, and the platform shows the exact figure when you upload.</p>
+    </div>
+
+    <div class="card">
+      <h3>Store listing</h3>
+      <label class="f">Description</label><textarea id="lDesc" rows="5">${esc(book.listing.description)}</textarea>
+      <label class="f">Keywords (comma-separated, up to 7 on KDP)</label><input type="text" id="lKeys" value="${esc(book.listing.keywords.join(", "))}">
+      <label class="f">Categories</label><input type="text" id="lCats" value="${esc(book.listing.categories.join(", "))}">
+      <button class="btn small" id="aiListing" style="margin-top:10px" ${busy.chat ? "disabled" : ""}>✨ Write it with my story partner</button>
+    </div>
+
+    <div class="card">
+      <h3>Steps on ${PLATFORMS[P.platform].name}</h3>
+      <ol class="steps">${steps.map((s) => `<li>${s}</li>`).join("")}</ol>
+    </div>
+  </div>`;
+
+  $("#plat").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; P.platform = b.dataset.v; save(); renderMain(); };
+  const paper = $("#paper"); if (paper) paper.onchange = () => { P.paper = paper.value; save(); renderMain(); };
+  $("#spine").onchange = (e) => { P.spineOverride = e.target.value; save(); renderMain(); };
+  for (const [id, k] of [["price", "price"], ["cost", "printCost"], ["rate", "rate"]]) $("#" + id).onchange = (e) => { P[k] = e.target.value; save(); renderMain(); };
+  $("#lDesc").oninput = (e) => { book.listing.description = e.target.value; save(); };
+  $("#lKeys").oninput = (e) => { book.listing.keywords = e.target.value.split(",").map((s) => s.trim()).filter(Boolean); save(); };
+  $("#lCats").oninput = (e) => { book.listing.categories = e.target.value.split(",").map((s) => s.trim()).filter(Boolean); save(); };
+  $("#aiListing").onclick = () => {
+    sendChat(`Please write my ${PLATFORMS[P.platform].name} store listing: a warm, parent-facing description (about 150 words), up to 7 search keywords, and 2-3 suggested categories. If the back-cover blurb is empty, write one too.`, { label: "✨ Asked for the store listing" });
+    if (matchMedia("(max-width:860px)").matches) { $("#studio").classList.add("show-chat"); markTabs("chat"); }
+  };
+  $("#dlInterior").onclick = () => exportInterior();
+  $("#dlCover").onclick = () => exportCover();
+  $("#dlProof").onclick = () => exportInterior(true);
+  (async () => {
+    const c = $("#fullCover"); if (!c) return;
+    const dpi = Math.min(70, (pane.clientWidth - 70) / (t.w * 2 + spine + 0.25));
+    await drawCover(c, { dpi, trimW: t.w, trimH: t.h, spine, book, draft: true, guides: true });
+  })();
+}
+
+function fileBase() { return (book.title || "storybook").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "storybook"; }
+function showProg(on, frac = 0, msg = "") {
+  const p = $("#pdfProg"); if (!p) return;
+  p.classList.toggle("hidden", !on); p.querySelector(".progress div").style.width = (frac * 100).toFixed(0) + "%"; $("#pdfMsg").textContent = msg;
+}
+async function exportInterior(proof = false) {
+  if (!window.jspdf) { toast("PDF library didn't load. Check your connection."); return; }
+  const { list } = interior(book), t = trimOf(book), P = book.publish;
+  const dpi = proof ? 110 : 300;
+  const first = proof ? { l: 0, r: 0, t: 0, b: 0 } : pageBleed(P.platform, 1);
+  const pw = t.w + first.l + first.r, ph = t.h + first.t + first.b;
+  const doc = new jspdf.jsPDF({ unit: "in", format: [pw, ph], orientation: pw > ph ? "landscape" : "portrait", compress: true });
+  const c = document.createElement("canvas");
+  try {
+    for (let i = 0; i < list.length; i++) {
+      showProg(true, i / list.length, `Rendering page ${i + 1} of ${list.length}…`);
+      const bleed = proof ? first : pageBleed(P.platform, i + 1);
+      await drawInterior(c, { dpi, trimW: t.w, trimH: t.h, bleed, entry: list[i], book, pageNum: i + 1, draft: false });
+      if (i) doc.addPage([pw, ph], pw > ph ? "landscape" : "portrait");
+      doc.addImage(c.toDataURL("image/jpeg", proof ? 0.82 : 0.93), "JPEG", 0, 0, pw, ph, undefined, "FAST");
+      await sleep(0);
+    }
+    showProg(true, 1, "Saving…");
+    doc.save(`${fileBase()}-${proof ? "proof" : "interior"}.pdf`);
+    toast(proof ? "Screen proof downloaded" : `Interior PDF downloaded (${list.length} pages at 300 DPI)`);
+  } catch (e) { toast("Export failed: " + e.message, 5000); }
+  finally { showProg(false); }
+}
+async function exportCover() {
+  if (!window.jspdf) { toast("PDF library didn't load. Check your connection."); return; }
+  const { list } = interior(book), t = trimOf(book), spine = spineWidth(book, list.length);
+  const W = t.w * 2 + spine + 0.25, H = t.h + 0.25;
+  showProg(true, 0.3, "Rendering cover…");
+  try {
+    const c = document.createElement("canvas");
+    await drawCover(c, { dpi: 300, trimW: t.w, trimH: t.h, spine, book, draft: false });
+    const doc = new jspdf.jsPDF({ unit: "in", format: [W, H], orientation: W > H ? "landscape" : "portrait", compress: true });
+    doc.addImage(c.toDataURL("image/jpeg", 0.93), "JPEG", 0, 0, W, H, undefined, "FAST");
+    doc.save(`${fileBase()}-cover.pdf`);
+    toast(`Cover PDF downloaded (${W.toFixed(3)}" × ${H.toFixed(3)}")`);
+  } catch (e) { toast("Export failed: " + e.message, 5000); }
+  finally { showProg(false); }
+}
+
+// ------------------------------------------------------ project file i/o --
+async function exportProject() {
+  const out = clone(book); out.imageData = {};
+  for (const id of Object.keys(book.images)) { const b = await getBlob(id); if (b) out.imageData[id] = await blobToDataURL(b); }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: "application/json" }));
+  a.download = `${fileBase()}.storyloom.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$("#importPick").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!data || !Array.isArray(data.pages)) throw new Error("not a Storyloom project");
+    const imgs = data.imageData || {}; delete data.imageData;
+    const b = Object.assign(newBook(data.mode || "idea"), data);
+    b.id = uid("b_"); // import as a copy
+    for (const [id, d] of Object.entries(imgs)) await putBlob(id, await dataURLtoBlob(d));
+    await putBook(b); toast("Imported “" + (b.title || "Untitled") + "”"); renderHome();
+  } catch (err) { toast("Couldn't import: " + err.message, 4000); }
+});
+
+// ------------------------------------------------------------- settings --
+function openSettings() {
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="card">
+    <h3>AI connection</h3>
+    <p class="muted" style="margin-top:0">Storyloom's AI runs through a small Cloudflare Worker you deploy (see <code>storyloom/README.md</code>). It uses Claude for the story conversation and FLUX for illustrations.</p>
+    <label class="f">Worker URL</label><input type="url" id="sUrl" value="${esc(lsGet("storyloom.worker") || WORKER_URL)}" placeholder="https://storyloom-api.your-name.workers.dev">
+    <label class="f">Access code (only if you set one on the Worker)</label><input type="password" id="sCode" value="${esc(lsGet("storyloom.code"))}">
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="btn ghost" data-x>Cancel</button><button class="btn primary" id="sSave">Save</button></div>
+  </div>`;
+  document.body.appendChild(m);
+  m.onclick = (e) => { if (e.target === m || e.target.dataset.x !== undefined) m.remove(); };
+  $("#sSave", m).onclick = () => { lsSet("storyloom.worker", $("#sUrl", m).value.trim()); lsSet("storyloom.code", $("#sCode", m).value.trim()); m.remove(); renderTop(); render(); toast(aiOn() ? "AI connected" : "AI disconnected"); };
+}
+$("#settingsBtn").onclick = openSettings;
+$("#brand").onclick = () => { if (book) save(true); book = null; go("home"); };
+window.addEventListener("beforeunload", () => { if (book) putBook(clone(book)); });
+
+renderTop(); render();
+</script>
+</body>
+</html>

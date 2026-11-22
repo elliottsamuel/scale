@@ -81,6 +81,11 @@ Other self-contained single-file apps, each served from its own folder:
 - [`perch/`](perch/) — **Perch**, a wellness app that helps you arrive at a
   healthy vantage point on a health or healing goal — name it, feel it, and
   build the plan. Served at `/perch/`.
+- [`storyloom/`](storyloom/) — **Storyloom**, make a children's picture book
+  with an AI story partner: develop the story and illustrations together (or
+  bring your own script and art), preview the whole book, and export
+  print-ready PDFs for print-on-demand (KDP, Lulu, IngramSpark).
+  Served at `/storyloom/`.
 - [`currents/`](currents/) — **Currents**, Currents/Circles/Drops from the
   Mystic Method, read live from Notion through a small Cloudflare Worker.
   Served at `/currents/`.
