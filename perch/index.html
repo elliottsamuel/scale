@@ -62,6 +62,8 @@ p{margin:0}
 .top .grow{flex:1}
 .mark{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:.01em;background:none;border:0;padding:0}
 .mark svg{width:34px;height:30px}
+.mark{transition:transform .9s ease;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.mark.hold{transform:scale(.88)}
 .ibtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;box-shadow:var(--shadow)}
 .ibtn svg{width:20px;height:20px}
 .callbtn{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:22px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);font-weight:700;font-size:15px}
@@ -1040,7 +1042,7 @@ function sheetHTML(){
   if (s.name === "settings") return sheetSettings();
   if (s.name === "read") return sheetRead();
   if (s.name === "ptg") return sheetPTG();
-  if (s.name === "reset") return shead("Start fresh?", "This erases everything Perch has stored on this device. It can’t be undone.") + '<div class="actions"><button class="btn ghost" data-act="closeSheet">Keep everything</button><button class="btn" style="background:#A2574A" data-act="reset">Erase and start fresh</button></div>';
+  if (s.name === "reset") return shead("Start over?", "This erases everything Perch has stored on this device and takes you back to the welcome. It can’t be undone.") + '<div class="actions"><button class="btn ghost" data-act="closeSheet">Keep everything</button><button class="btn" style="background:#A2574A" data-act="reset">Erase and start fresh</button></div>';
   return "";
 }
 
@@ -1589,6 +1591,21 @@ document.addEventListener("click", function(e){
   var el = e.target.closest("[data-act]"); if (!el || el.disabled) return;
   act(el.getAttribute("data-act"), el);
 });
+/* hidden reset: press and hold the Perch logo */
+var holdTimer = null, held = false;
+document.addEventListener("pointerdown", function(e){
+  var m = e.target.closest && e.target.closest(".mark"); if (!m) return;
+  held = false; m.classList.add("hold");
+  holdTimer = setTimeout(function(){ held = true; m.classList.remove("hold"); try { navigator.vibrate && navigator.vibrate(15); } catch(x){} openSheet({ name:"reset" }); }, 1000);
+});
+var holdXY = null;
+document.addEventListener("pointerdown", function(e){ holdXY = [e.clientX, e.clientY]; }, true);
+function holdCancel(){ clearTimeout(holdTimer); var m = document.querySelector(".mark.hold"); if (m) m.classList.remove("hold"); }
+document.addEventListener("pointerup", holdCancel, true);
+document.addEventListener("pointercancel", holdCancel, true);
+document.addEventListener("pointermove", function(e){ if (holdXY && Math.abs(e.clientX - holdXY[0]) + Math.abs(e.clientY - holdXY[1]) > 14) holdCancel(); }, true);
+document.addEventListener("contextmenu", function(e){ if (e.target.closest && e.target.closest(".mark")) e.preventDefault(); });
+document.addEventListener("click", function(e){ if (held && e.target.closest && e.target.closest(".mark")){ e.stopImmediatePropagation(); e.preventDefault(); held = false; } }, true);
 document.addEventListener("visibilitychange", function(){ if (!document.hidden && !ui.sheet && !ui.flow) render(); });
 
 var undoFn = null;
@@ -1678,7 +1695,7 @@ function act(a, el){
     case "saveSettings": var dp2 = ui.draft; Object.assign(S.profile, { name:(dp2.name || "").trim(), careFor:dp2.careFor, careName:(dp2.careName || "").trim(), homeDate:dp2.homeDate, stage:dp2.homeDate ? "" : S.profile.stage }); save(); closeSheet(function(){ toast("Saved."); }); break;
     case "replay": ui.sheet = null; ui.flow = { name:"onboard", step:0, hist:[] }; ui.draft = { name:S.profile.name, careFor:S.profile.careFor, careName:S.profile.careName, when:"" }; renderLayer(); break;
     case "resetAsk": openSheet({ name:"reset" }); break;
-    case "reset": S = blank(); save(); ui = { tab:"nest", filter:"all", sheet:null, flow:null, draft:{} }; render(); break;
+    case "reset": S = blank(); save(); ui = { tab:"nest", filter:"all", sheet:null, flow:null, draft:{} }; render(); window.scrollTo(0, 0); break;
 
     /* flows */
     case "fnext": ui.flow.step++; renderLayer(); break;
