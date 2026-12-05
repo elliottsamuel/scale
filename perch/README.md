@@ -18,21 +18,21 @@ domains of post-traumatic growth, and the roadmap.
   home, a promise (no overdue, no streaks), and how Perch is arranged.
 - **Settle in**: a 5-minute guided lift of the essentials out of discharge
   papers: who to call, warning signs, medicines, follow-ups, pharmacy.
-- **Today**: the day's plan brought to you; medicine doses logged with a
-  timestamp ("Given 8:12 AM"); "Waiting for you · no rush" instead of overdue;
-  quick question capture for the next appointment; **Enough for today**,
-  where the invisible work counts too.
+- **Three places**: **Nest** (where you land: a breath, one thing for today,
+  practices, "Enough for today"), **Branches** (everything to do: today's
+  plan, dose logging, waiting-for-you, questions to ask, the coming-home
+  checklist, all branches) and **Birdsong** (ask a question, gatherings,
+  guides, growth).
 - **Who to call**: 911, after-hours line, care team, pharmacy and warning
   signs, one tap from every screen.
-- **Branches**: five kinds of care: Care, Connection, Rest, Plans, Spirit.
-  Each has its own kinds, suggestions and form. Appointments have **five
-  intentions** (Share, Ask, Understand, Leave with, Feel) and an
-  **appointment mode** for taking notes during the visit and reflecting after.
-- **Nest**: text-guided practices (Landing, A minute to breathe), **A softer
-  voice** (self-compassion), and a teaser for the full 12-practice program.
-- **Birdsong**: a coming-home checklist, seven guides (discharge papers,
-  medicines, appointments, guilt, letting people help, post-traumatic
-  growth…), and a "Gatherings are coming" community teaser.
+- **Branches** come in five kinds: Care, Connection, Rest, Plans, Spirit.
+  Medicines have a type-ahead list with dose dropdowns (common strengths,
+  with a "check the label" note), daily frequency or "as needed."
+  Appointments have **five intentions** and an **appointment mode**.
+- **Ask a question**: type it, or be guided (topic → starter phrases → your
+  own words), then choose who it's for: care team (pick or add a provider,
+  then attach to an appointment, add one, or add a call reminder),
+  pharmacist, friends or family, the Birdsong community, or "not sure yet."
 - **Growth reflection**: the post-traumatic growth invitation and explainer,
   a 3-minute reflection, and results drawn as a watercolour branch.
 - **Preview with an example family** (on the welcome screen) for demos.

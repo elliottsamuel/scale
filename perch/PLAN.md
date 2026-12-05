@@ -49,12 +49,13 @@ Every design decision is checked against one question: *Would this make an exhau
 
 ## 3. The world (cosmology)
 
-The look is like a Beatrix Potter book: watercolour washes, ink lines, cream paper, a small bird on a branch. Warm and unclinical.
+The look is like a Beatrix Potter book: watercolour washes, ink lines, cream paper, a small bird on a branch. Light, warm and unclinical.
 
-- **Today**: your perch. The day's plan, brought to you.
-- **Branches**: the things that hold your life up. Each to-do is a *branch*.
-- **Nest**: a place to rest. Guided practices (from Christina's library, unbranded) and the self-compassion practice.
-- **Birdsong**: gentle knowledge now, and community soon.
+Perch has three places:
+
+- **Nest** (where you land): *right now.* A breath, the one thing that matters today, guided practices, and "Enough for today."
+- **Branches**: *everything you need to do.* Today's plan, medicines and doses, appointments, questions to ask, the coming-home checklist, and all branches by type. Nothing is ever overdue.
+- **Birdsong**: *connection and knowledge.* Ask a question (a guided flow that helps you word it and get it to the right person), gatherings (coming soon), guides for coming home, and growth.
 
 ## 4. The five branches ↔ the five domains of post-traumatic growth
 
