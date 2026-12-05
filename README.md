@@ -76,6 +76,9 @@ Other self-contained single-file apps, each served from its own folder:
 - [`mystic-muscle/`](mystic-muscle/) — **Mystic Muscle**, a launch page and
   interactive early-preview demo for a workout app built on the Mystic Method.
   Served at `/mystic-muscle/`.
+- [`perch/`](perch/): **Perch**, the MVP of a gentle companion for coming home
+  from the hospital (medicines, appointments, who to call, and a kinder voice
+  for the hard days). Served at `/perch/`. See `perch/PLAN.md`.
 - [`birdsong/`](birdsong/) — **Birdsong**, a bird-watching life-list app.
   Served at `/birdsong/`.
 - [`perch/`](perch/) — **Perch**, a wellness app that helps you arrive at a
