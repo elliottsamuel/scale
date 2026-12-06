@@ -168,7 +168,14 @@ input:focus,textarea:focus{outline:none;border-color:var(--act)}
 .fill{display:block;margin:0 auto 10px;width:min(100%,360px);height:auto}
 @keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.screen{animation:fade .4s ease both}
+.screen{animation:screenIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chip,.opt,.btn,.scale button,.tab,.chk i,.addmini,.give,.ibtn,.callbtn,.invite,.practice,.bitem,.article{transition:background-color .28s ease,border-color .28s ease,color .28s ease,transform .16s ease,box-shadow .28s ease,opacity .28s ease}
+.chip:active,.opt:active,.btn:active,.give:active,.invite:active,.practice:active,.bitem:active,.addmini:active{transform:scale(.975)}
+.chk.on i{animation:pop .4s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.rbody b,.one p,.check b{transition:color .35s ease}
+details[open]>summary~*{animation:appear .35s ease both}
 #layer.still .veil:not(.out),#layer.still .sheet:not(.out),#layer.still .flow:not(.out){animation:none}
 
 /* option cards */
@@ -794,10 +801,41 @@ function render(){
 function renderMain(){
   if (["nest","branches","song"].indexOf(ui.tab) < 0) ui.tab = "nest";
   var v = ui.tab === "branches" ? viewBranches() : ui.tab === "song" ? viewSong() : viewNest();
-  APP.innerHTML = '<div class="screen">' + v + '</div>' + tabbar();
+  var html = '<div class="screen">' + v + '</div>' + tabbar();
+  if (lastTab === ui.tab && APP.querySelector(".screen")){ var tpl = document.createElement("div"); tpl.innerHTML = html; morphChildren(APP, tpl); }
+  else { APP.innerHTML = html; lastTab = ui.tab; }
 }
 var lastLayerKey = "";
-var lastLayerKey = "", lastStepKey = "", seenK = {};
+var lastLayerKey = "", lastStepKey = "", lastTab = null;
+function keyOf(n){ return n.nodeType === 1 ? (n.getAttribute("data-k") || n.id || "") : ""; }
+function sameNode(a, b){ return a.nodeType === b.nodeType && (a.nodeType !== 1 || (a.tagName === b.tagName && keyOf(a) === keyOf(b))); }
+function morph(from, to){
+  if (from.nodeType !== 1){ if (from.nodeValue !== to.nodeValue) from.nodeValue = to.nodeValue; return; }
+  var fa = from.attributes, ta = to.attributes, i;
+  for (i = fa.length - 1; i >= 0; i--){ var n = fa[i].name; if (!to.hasAttribute(n) && !(n === "open" && from.tagName === "DETAILS")) from.removeAttribute(n); }
+  for (i = 0; i < ta.length; i++) if (from.getAttribute(ta[i].name) !== ta[i].value) from.setAttribute(ta[i].name, ta[i].value);
+  var focused = document.activeElement === from;
+  if (from.tagName === "TEXTAREA"){ if (!focused && from.value !== to.value) from.value = to.value; return; }
+  if (from.tagName === "INPUT"){ var tv = to.getAttribute("value") || ""; if (!focused && from.value !== tv && from.type !== "checkbox") from.value = tv; return; }
+  morphChildren(from, to);
+  if (from.tagName === "SELECT" && !focused) from.value = to.value;
+}
+function morphChildren(from, to){
+  var oc = from.firstChild, nc = to.firstChild;
+  while (nc){
+    var next = nc.nextSibling;
+    if (oc && sameNode(oc, nc)){ morph(oc, nc); oc = oc.nextSibling; }
+    else {
+      var k = keyOf(nc), match = null;
+      if (k) for (var x = oc; x; x = x.nextSibling) if (sameNode(x, nc)){ match = x; break; }
+      if (match){ while (oc !== match){ var r = oc; oc = oc.nextSibling; from.removeChild(r); } morph(match, nc); oc = match.nextSibling; }
+      else if (oc && !k && !keyOf(oc) && oc.nodeType === 1 && nc.nodeType === 1){ from.replaceChild(nc, oc); nc.classList.add("enter"); oc = nc.nextSibling; }
+      else { from.insertBefore(nc, oc); if (nc.nodeType === 1) nc.classList.add("enter"); }
+    }
+    nc = next;
+  }
+  while (oc){ var r2 = oc; oc = oc.nextSibling; from.removeChild(r2); }
+}
 function stepKey(){
   var a = ui.sheet ? [ui.sheet.name, ui.sheet.step || "", ui.sheet.id || "", ui.sheet.answer || "", ui.sheet.type || "", ui.sheet.kind || ""].join(":") : "";
   return a + "|" + (ui.flow ? ui.flow.name + ":" + ui.flow.step : "");
@@ -813,12 +851,9 @@ function renderLayer(){
   if (ui.sheet) h += '<div class="veil" data-act="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div class="sc' + (sk.split("|")[0] !== lastStepKey.split("|")[0] && sameLayer && lastStepKey.split("|")[0] ? anim : "") + '">' + sheetHTML() + '</div></div>';
   if (ui.toast) h += '<div class="toast" role="status"><span>' + esc(ui.toast.msg) + '</span>' + (ui.toast.undo ? '<button data-act="undo">Undo</button>' : '') + '</div>';
   LAYER.className = sameLayer ? "still" : "";
-  LAYER.innerHTML = h;
-  var nsh = $(".sheet"), nfl = $(".flow");
-  if (sameStep){ if (nsh) nsh.scrollTop = sTop; if (nfl) nfl.scrollTop = fTop; }
-  var now = {};
-  LAYER.querySelectorAll("[data-k]").forEach(function(el){ var k = el.getAttribute("data-k"); now[k] = 1; if (sameStep && !seenK[k]) el.classList.add("enter"); });
-  seenK = now; lastLayerKey = key; lastStepKey = sk;
+  if (sameStep && LAYER.firstChild){ var tpl = document.createElement("div"); tpl.innerHTML = h; morphChildren(LAYER, tpl); }
+  else LAYER.innerHTML = h;
+  lastLayerKey = key; lastStepKey = sk;
   document.body.style.overflow = (ui.sheet || ui.flow) ? "hidden" : "";
 }
 function openSheet(s){ ui.sheet = s; renderLayer(); }
@@ -857,7 +892,8 @@ function topbar(){
 /* ============================================================
    TODAY
    ============================================================ */
-function rowHTML(it, d){
+function rowHTML(it, d){ return rowInner(it, d).replace('<div class="row', '<div data-k="r-' + it.b.id + (it.slot ? "-" + it.slot.replace(/\W/g, "") : "") + '" class="row'); }
+function rowInner(it, d){
   var b = it.b, T = TYPES[b.type], sub = "";
   var tm = it.time ? fmtTime(it.time).split(" ") : null;
   var tcell = '<div class="tm">' + (tm ? tm[0] + '<small>' + tm[1] + '</small>' : '<small>Any time</small>') + '</div>';
@@ -887,11 +923,11 @@ function viewNest(){
   h += '<div class="sec"><button class="breath" data-act="play" data-v="minute"><span class="orbmini"><i></i></span><span><b>Take one slow breath</b><span>Arrive here, in this moment. Just a minute.</span></span></button></div>';
   h += '<div class="sec"><div class="sech"><h2>One thing for today</h2></div>';
   if (one){
-    h += '<div class="card one' + (one.done ? " done" : "") + '"><button class="chk' + (one.done ? " on" : "") + '" data-act="oneDone" aria-pressed="' + !!one.done + '" aria-label="' + (one.done ? "Mark not done" : "Mark done") + '"><i>' + (one.done ? ic("check") : "") + '</i></button><p>' + esc(one.text) + '</p><button class="link" data-act="oneClear">Change</button></div>' +
+    h += '<div data-k="one-set" class="card one' + (one.done ? " done" : "") + '"><button class="chk' + (one.done ? " on" : "") + '" data-act="oneDone" aria-pressed="' + !!one.done + '" aria-label="' + (one.done ? "Mark not done" : "Mark done") + '"><i>' + (one.done ? ic("check") : "") + '</i></button><p>' + esc(one.text) + '</p><button class="link" data-act="oneClear">Change</button></div>' +
       '<p class="it soft" style="margin-top:10px;font-size:18px">' + (one.done ? "You did the one thing. Anything more today is a gift, not a requirement." : "Everything else can wait.") + '</p>';
   } else {
     var opts = planFor(d).filter(function(it){ return !isMed(it.b) && !isDone(it.b, d); }).slice(0, 3);
-    h += '<div class="card"><p class="soft">If today could only hold one thing, what would you like it to be?</p>' +
+    h += '<div data-k="one-pick" class="card"><p class="soft">If today could only hold one thing, what would you like it to be?</p>' +
       (opts.length ? '<div class="chips" style="margin-top:12px">' + opts.map(function(it){ return '<button class="chip sug" data-act="oneSet" data-id="' + it.b.id + '">' + esc(it.b.title) + '</button>'; }).join("") + '</div>' : '') +
       '<div class="mini" style="grid-template-columns:minmax(0,1fr) auto;margin-top:12px"><input type="text" id="oneIn" placeholder="' + (opts.length ? "Or in your own words" : "In your own words") + '" aria-label="Your one thing" enterkeyhint="done"><button class="btn" style="min-height:50px;padding:0 18px" data-act="oneSet">Set</button></div></div>';
   }
@@ -902,7 +938,7 @@ function viewNest(){
   h += '<button class="practice" data-act="compassion"><span class="ill" style="background:#F3DFD7">' + vignette("heart", "#F3DFD7") + '</span><span><b>When it all feels heavy</b><span>A few quiet minutes to speak to yourself the way you’d speak to someone you love.</span><em>3 minutes · reflective</em></span></button>';
   h += '<div class="program"><h3>More practices are on their way</h3><p class="soft" style="margin-top:6px;font-size:15px">Twelve guided practices for the road home: for sleepless nights, waiting rooms, and the moments fear visits.</p>' +
     (S.notify.program ? '<p class="it" style="font-size:18px;margin-top:12px">We’ll let you know the moment they arrive.</p>' : '<div style="margin-top:14px"><button class="btn ghost" data-act="notify" data-v="program">Let me know when they’re here</button></div>') + '</div></div>';
-  if (S.kindWords.length) h += '<div class="sec"><div class="sech"><h2>Words you’ve given yourself</h2></div>' + S.kindWords.slice(-2).reverse().map(function(w){ return '<div class="kind">“' + esc(w.text) + '”<small>' + esc(fmtDay(w.date, true)) + '</small></div>'; }).join("") + '</div>';
+  if (S.kindWords.length) h += '<div data-k="sec-kind" class="sec"><div class="sech"><h2>Words you’ve given yourself</h2></div>' + S.kindWords.slice(-2).reverse().map(function(w){ return '<div class="kind">“' + esc(w.text) + '”<small>' + esc(fmtDay(w.date, true)) + '</small></div>'; }).join("") + '</div>';
   h += '<div class="sec" style="text-align:center;padding:10px 0 4px">' + (closed ?
     '<p class="it" style="font-size:20px;color:var(--ink2)">You closed the day. Rest well.</p><button class="link" data-act="enough">Look back at today</button>' :
     '<p class="it" style="font-size:20px;color:var(--ink2);margin-bottom:12px">Whenever you’re ready, you can call it a day.</p><button class="btn ghost" data-act="enough">' + ic("moon") + 'Enough for today</button>') + '</div>';
@@ -920,7 +956,8 @@ function whenLabel(b){
   if (b.repeat) return r[1] + (b.time ? " · " + fmtTime(b.time) : "");
   return fmtDay(b.date) + (b.time ? " · " + fmtTime(b.time) : "");
 }
-function bitem(b){
+function bitem(b){ return bitemInner(b).replace('<button class="bitem', '<button data-k="b-' + b.id + '" class="bitem'); }
+function bitemInner(b){
   var T = TYPES[b.type], t = today();
   var past = !b.repeat && !isMed(b) && b.date && (isDone(b, b.date) || b.date < t);
   var sub = b.kind === "appt" ? (b.role || "Appointment") : isMed(b) ? (b.dose || "Medicine") : b.person ? "With " + b.person : (T.kinds[b.kind] || {}).name || T.name;
@@ -929,22 +966,22 @@ function bitem(b){
 function viewBranches(){
   var d = today(), plan = planFor(d), wait = waiting(), any = whenever(), h = topbar();
   h += '<div class="pagehead"><h1>Branches</h1><p class="it" style="font-size:19px;color:var(--ink2);margin-top:6px">Everything you need to do, held in one place. Nothing here is ever overdue.</p></div>';
-  if (!S.settled) h += '<div class="sec"><button class="invite" data-act="homecoming"><span class="ill">' + vignette("papers", "#EFE3C8") + '</span><span><b>Settle in from your discharge papers</b><span>Lift out who to call, your medicines and follow-ups. About five minutes.</span></span></button></div>';
+  if (!S.settled) h += '<div data-k="sec-settle" class="sec"><button class="invite" data-act="homecoming"><span class="ill">' + vignette("papers", "#EFE3C8") + '</span><span><b>Settle in from your discharge papers</b><span>Lift out who to call, your medicines and follow-ups. About five minutes.</span></span></button></div>';
   if (!S.branches.length){
-    h += '<div class="sec"><div class="card" style="text-align:center;padding:26px 20px"><span class="fill" style="width:84px;margin-bottom:6px">' + vignette("seed", "#E3EBDA") + '</span><h3>Your branches will grow here</h3><p class="soft" style="margin:6px 0 16px">Appointments, medicines, calls to make, and the small kindnesses too.</p><button class="btn" data-act="add">' + ic("plus") + 'Add your first branch</button></div></div>';
+    h += '<div data-k="sec-empty" class="sec"><div class="card" style="text-align:center;padding:26px 20px"><span class="fill" style="width:84px;margin-bottom:6px">' + vignette("seed", "#E3EBDA") + '</span><h3>Your branches will grow here</h3><p class="soft" style="margin:6px 0 16px">Appointments, medicines, calls to make, and the small kindnesses too.</p><button class="btn" data-act="add">' + ic("plus") + 'Add your first branch</button></div></div>';
   } else {
-    h += '<div class="sec"><div class="sech"><h2>Today</h2><span class="faint">' + esc(parse(d).toLocaleDateString(undefined, {weekday:"long", month:"short", day:"numeric"})) + '</span></div><div class="card"><div class="rows">' +
+    h += '<div data-k="sec-today" class="sec"><div class="sech"><h2>Today</h2><span class="faint">' + esc(parse(d).toLocaleDateString(undefined, {weekday:"long", month:"short", day:"numeric"})) + '</span></div><div class="card"><div class="rows">' +
       (plan.length ? plan.map(function(it){ return rowHTML(it, d); }).join("") : '<div class="empty"><p>Nothing planned today.</p><p class="faint" style="margin-top:4px">That’s allowed.</p></div>') + '</div></div></div>';
-    if (wait.length) h += '<div class="sec"><div class="sech"><h2>Waiting for you</h2></div><p class="soft" style="margin:-4px 0 10px">No rush. These are still here when you’re ready.</p><div class="card">' +
-      wait.map(function(b){ return '<div class="person wait"><div><b><i class="dot" style="background:' + TYPES[b.type].color + '"></i>' + esc(b.title) + '</b><span>Planned for ' + esc(/^[TY]/.test(fmtDay(b.date)) ? fmtDay(b.date).toLowerCase() : fmtDay(b.date)) + '</span></div><div class="chips"><button class="chip" data-act="moveToday" data-id="' + b.id + '">Move to today</button><button class="chip sug" data-act="release" data-id="' + b.id + '">Set it down</button></div></div>'; }).join("") + '</div></div>';
+    if (wait.length) h += '<div data-k="sec-wait" class="sec"><div class="sech"><h2>Waiting for you</h2></div><p class="soft" style="margin:-4px 0 10px">No rush. These are still here when you’re ready.</p><div class="card">' +
+      wait.map(function(b){ return '<div data-k="w-' + b.id + '" class="person wait"><div><b><i class="dot" style="background:' + TYPES[b.type].color + '"></i>' + esc(b.title) + '</b><span>Planned for ' + esc(/^[TY]/.test(fmtDay(b.date)) ? fmtDay(b.date).toLowerCase() : fmtDay(b.date)) + '</span></div><div class="chips"><button class="chip" data-act="moveToday" data-id="' + b.id + '">Move to today</button><button class="chip sug" data-act="release" data-id="' + b.id + '">Set it down</button></div></div>'; }).join("") + '</div></div>';
   }
-  h += '<div class="sec"><button class="invite" data-act="ask"><span class="ill">' + vignette("q", "#E1EAF0") + '</span><span><b>Have a question for someone?</b><span>We’ll help you put it into words, and get it to the right person.</span></span></button></div>';
+  h += '<div data-k="sec-ask" class="sec"><button class="invite" data-act="ask"><span class="ill">' + vignette("q", "#E1EAF0") + '</span><span><b>Have a question for someone?</b><span>We’ll help you put it into words, and get it to the right person.</span></span></button></div>';
   var qs = S.questions.filter(function(q){ return !q.asked && !q.branchId && q.to !== "community"; });
-  if (qs.length) h += '<div class="sec"><div class="sech"><h2>Questions to ask</h2></div><div class="card">' + qs.map(function(q){
-    return '<div class="check"><button class="chk" data-act="qAsked" data-id="' + q.id + '" aria-label="Mark asked"><i></i></button><div><b>' + esc(q.text) + '</b><span class="faint">' + esc(q.person ? "For " + q.person : q.to === "pharmacy" ? "For your pharmacist" : "Not sure who yet") + '</span></div><span></span></div>'; }).join("") + '</div></div>';
+  if (qs.length) h += '<div data-k="sec-qs" class="sec"><div class="sech"><h2>Questions to ask</h2></div><div class="card">' + qs.map(function(q){
+    return '<div data-k="q-' + q.id + '" class="check"><button class="chk" data-act="qAsked" data-id="' + q.id + '" aria-label="Mark asked"><i></i></button><div><b>' + esc(q.text) + '</b><span class="faint">' + esc(q.person ? "For " + q.person : q.to === "pharmacy" ? "For your pharmacist" : "Not sure who yet") + '</span></div><span></span></div>'; }).join("") + '</div></div>';
   var hc = S.homecoming || {}, hcDone = HOMECOMING.filter(function(x, i){ return hc[i]; }).length;
   var recent = !S.profile.homeDate || diffDays(S.profile.homeDate, d) < 21;
-  if (recent && hcDone < HOMECOMING.length) h += '<div class="sec"><details class="card cl"><summary><span><b class="serif" style="font-size:21px;font-weight:500">Coming home checklist</b><span class="faint" style="display:block">' + hcDone + ' of ' + HOMECOMING.length + ' tended · the things that matter most at first</span></span>' + ic("next") + '</summary><div style="margin-top:8px">' +
+  if (recent && hcDone < HOMECOMING.length) h += '<div data-k="sec-hc" class="sec"><details data-k="sec-hc" class="card cl"><summary><span><b class="serif" style="font-size:21px;font-weight:500">Coming home checklist</b><span class="faint" style="display:block">' + hcDone + ' of ' + HOMECOMING.length + ' tended · the things that matter most at first</span></span>' + ic("next") + '</summary><div style="margin-top:8px">' +
     HOMECOMING.map(function(x, i){ var on = !!hc[i];
       return '<div class="check"><button class="chk' + (on ? " on" : "") + '" data-act="hc" data-i="' + i + '" aria-pressed="' + on + '" aria-label="Tended"><i>' + (on ? ic("check") : "") + '</i></button><b' + (on ? ' style="color:var(--ink3)"' : '') + '>' + esc(x.t) + '</b>' +
         (x.act ? '<button class="xbtn" data-act="' + x.act + '" aria-label="Open">' + ic("next") + '</button>' : '<button class="xbtn" data-act="hcAdd" data-i="' + i + '" aria-label="Add to branches">' + ic("plus") + '</button>') + '</div>'; }).join("") + '</div></details></div>';
@@ -955,14 +992,14 @@ function viewBranches(){
       active.sort(function(a, c){ return (nextOccurrence(a) || "9999").localeCompare(nextOccurrence(c) || "9999") || (a.time || "99").localeCompare(c.time || "99"); });
       return { k:k, active:active, rest:list.filter(function(b){ return active.indexOf(b) < 0; }) };
     }).filter(function(g){ return g.active.length || g.rest.length; });
-    h += '<div class="sec"><div class="sech"><h2>All branches</h2></div>';
+    h += '<div data-k="sec-all" class="sec"><div class="sech"><h2>All branches</h2></div>';
     if (groups.length > 1) h += '<div class="filter" role="tablist" style="margin-top:0">' + [["all","All"]].concat(groups.map(function(g){ return [g.k, TYPES[g.k].name]; })).map(function(f){
       return '<button class="chip' + (ui.filter === f[0] ? " on" : "") + '" data-act="filter" data-v="' + f[0] + '" role="tab" aria-selected="' + (ui.filter === f[0]) + '">' + f[1] + '</button>'; }).join("") + '</div>';
     groups.filter(function(g){ return ui.filter === "all" || ui.filter === g.k || !groups.some(function(x){ return x.k === ui.filter; }); }).forEach(function(g){
       var T = TYPES[g.k];
-      h += '<div class="typehead">' + leafMark(g.k) + '<div class="grow"><h2>' + T.name + '</h2><p>' + T.blurb + '</p></div><button class="addmini" data-act="add" data-type="' + g.k + '" aria-label="Add a ' + T.name + ' branch">' + ic("plus") + 'Add</button></div>';
+      h += '<div data-k="th-' + g.k + '" class="typehead">' + leafMark(g.k) + '<div class="grow"><h2>' + T.name + '</h2><p>' + T.blurb + '</p></div><button class="addmini" data-act="add" data-type="' + g.k + '" aria-label="Add a ' + T.name + ' branch">' + ic("plus") + 'Add</button></div>';
       h += g.active.map(bitem).join("");
-      if (g.rest.length) h += '<details style="margin-top:8px"><summary class="faint" style="cursor:pointer;padding:8px 2px">Finished and set down (' + g.rest.length + ')</summary>' + g.rest.map(bitem).join("") + '</details>';
+      if (g.rest.length) h += '<details data-k="rest-' + g.k + '" style="margin-top:8px"><summary class="faint" style="cursor:pointer;padding:8px 2px">Finished and set down (' + g.rest.length + ')</summary>' + g.rest.map(bitem).join("") + '</details>';
     });
     h += '</div>';
   }
@@ -1619,7 +1656,7 @@ function act(a, el){
     case "closeSheet": closeSheet(); break;
     case "closeFlow": var tb = el.getAttribute("data-tab"); if (tb){ ui.tab = tb; window.scrollTo(0, 0); } closeFlow(); break;
     case "undo": if (undoFn){ undoFn(); undoFn = null; save(); } ui.toast = null; render(); break;
-    case "exitDemo": S = blank(); save(); ui = { tab:"nest", filter:"all", sheet:null, flow:null, draft:{} }; render(); window.scrollTo(0, 0); break;
+    case "exitDemo": lastTab = null; S = blank(); save(); ui = { tab:"nest", filter:"all", sheet:null, flow:null, draft:{} }; render(); window.scrollTo(0, 0); break;
 
     /* add / edit */
     case "add":
@@ -1695,12 +1732,12 @@ function act(a, el){
     case "saveSettings": var dp2 = ui.draft; Object.assign(S.profile, { name:(dp2.name || "").trim(), careFor:dp2.careFor, careName:(dp2.careName || "").trim(), homeDate:dp2.homeDate, stage:dp2.homeDate ? "" : S.profile.stage }); save(); closeSheet(function(){ toast("Saved."); }); break;
     case "replay": ui.sheet = null; ui.flow = { name:"onboard", step:0, hist:[] }; ui.draft = { name:S.profile.name, careFor:S.profile.careFor, careName:S.profile.careName, when:"" }; renderLayer(); break;
     case "resetAsk": openSheet({ name:"reset" }); break;
-    case "reset": S = blank(); save(); ui = { tab:"nest", filter:"all", sheet:null, flow:null, draft:{} }; render(); window.scrollTo(0, 0); break;
+    case "reset": lastTab = null; S = blank(); save(); ui = { tab:"nest", filter:"all", sheet:null, flow:null, draft:{} }; render(); window.scrollTo(0, 0); break;
 
     /* flows */
     case "fnext": ui.flow.step++; renderLayer(); break;
     case "fback": ui.dir = "back"; if (ui.flow.hist && ui.flow.hist.length) ui.flow.step = ui.flow.hist.pop(); else ui.flow.step = Math.max(0, ui.flow.step - 1); renderLayer(); break;
-    case "example": seedExample(); ui.tab = "nest"; var fx = $(".flow"); ui.flow = null; renderMain(); if (fx){ fx.classList.add("out"); setTimeout(function(){ renderLayer(); toast("Meet Jordan, caring for Maya at home."); }, 270); } else renderLayer(); break;
+    case "example": lastTab = null; seedExample(); ui.tab = "nest"; var fx = $(".flow"); ui.flow = null; renderMain(); if (fx){ fx.classList.add("out"); setTimeout(function(){ renderLayer(); toast("Meet Jordan, caring for Maya at home."); }, 270); } else renderLayer(); break;
     case "finishOnboard":
       var on = ui.draft, P = S.profile;
       P.name = (on.name || "").trim(); P.careFor = on.careFor || "self"; P.careName = (on.careName || "").trim();
