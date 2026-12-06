@@ -18,11 +18,11 @@ domains of post-traumatic growth, and the roadmap.
   home, a promise (no overdue, no streaks), and how Perch is arranged.
 - **Settle in**: a 5-minute guided lift of the essentials out of discharge
   papers: who to call, warning signs, medicines, follow-ups, pharmacy.
-- **Three places**: **Nest** (where you land: a breath, one thing for today,
-  practices, "Enough for today"), **Branches** (everything to do: today's
+- **Three places**: **Nest** (where you land: a check-in with a feelings
+  wheel and tools for what you find, practices, "Enough for today"), **Branches** (everything to do: today's
   plan, dose logging, waiting-for-you, questions to ask, the coming-home
-  checklist, all branches) and **Birdsong** (ask a question, gatherings,
-  guides, growth).
+  checklist, all branches) and **Birdsong** (ask a question, guides,
+  growth).
 - **Who to call**: 911, after-hours line, care team, pharmacy and warning
   signs, one tap from every screen.
 - **Branches** come in five kinds: Care, Connection, Rest, Plans, Spirit.
