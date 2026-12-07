@@ -53,9 +53,9 @@ The look is like a Beatrix Potter book: watercolour washes, ink lines, cream pap
 
 Perch has three places:
 
-- **Nest** (where you land): *right now.* A breath, the one thing that matters today, guided practices, and "Enough for today."
+- **Nest** (where you land): *right now.* It opens with a **check-in**: "How are you, right now?" on a watercolour feelings wheel (hopeful, calm, tired, sad, worried, frustrated). Tap a petal to find more precise words and how strong it feels, or tap "Not sure?" to start from the body. Perch then validates the feeling ("Of course you're tired.") and offers a few tools matched to it: breathing, five-senses grounding, writing, a softer voice, reaching out, adding rest to today. A small week of coloured dots shows how your days have felt, never as a score. Below that are guided practices and "Enough for today."
 - **Branches**: *everything you need to do.* Today's plan, medicines and doses, appointments, questions to ask, the coming-home checklist, and all branches by type. Nothing is ever overdue.
-- **Birdsong**: *connection and knowledge.* Ask a question (a guided flow that helps you word it and get it to the right person), gatherings (coming soon), guides for coming home, and growth.
+- **Birdsong**: *connection and knowledge.* Ask a question (a guided flow that helps you word it and get it to the right person), guides for coming home, and growth.
 
 ## 4. The five branches ↔ the five domains of post-traumatic growth
 

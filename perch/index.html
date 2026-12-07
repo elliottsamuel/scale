@@ -346,6 +346,24 @@ select:focus{outline:none;border-color:var(--act)}
 .breath>span>span{display:block;color:var(--ink2);font-size:14.5px;margin-top:3px}
 .orbmini{position:relative;width:64px;height:64px}
 .orbmini i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--rest) 50%,#fff),color-mix(in srgb,var(--care) 45%,#fff));transform:scale(.55);animation:breathe 10s ease-in-out infinite}
+.checkin{margin-top:22px;padding:22px 18px 18px;border-radius:28px;background:linear-gradient(170deg,color-mix(in srgb,var(--sky1) 70%,var(--card)),var(--card) 60%);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center}
+.checkin h2{font-size:clamp(28px,7.5vw,34px)}
+.checkin>p{font-family:var(--serif);font-size:18px;color:var(--ink2);margin:8px auto 0;max-width:22em;line-height:1.35}
+.wheel{display:block;width:min(100%,330px);height:auto;margin:10px auto 0;overflow:visible}
+.wheel .pet{cursor:pointer;outline:none}
+.wheel .pet path{transition:opacity .3s ease}
+.wheel .pet:hover path,.wheel .pet:focus-visible path{opacity:.95}
+.wheel .pet:focus-visible text{text-decoration:underline}
+.wheel text{font-family:var(--sans);font-weight:800;font-size:15px;fill:var(--ink);pointer-events:none}
+.wheel .core{animation:corebreathe 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes corebreathe{0%,100%{transform:scale(.9)}50%{transform:scale(1.06)}}
+.felt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.felt span{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:18px;font-weight:700;font-size:15px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:18px auto 4px;max-width:300px}
+.week div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--ink3);font-weight:700}
+.week i{width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--line2)}
+.week i.f{border:0}
+.fam{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-1px;margin-right:8px}
 .one{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px}
 .one p{font-family:var(--serif);font-size:21px;line-height:1.25}
 .one.done p{color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--line2)}
@@ -434,7 +452,7 @@ function partOfDay(){ var h = new Date().getHours(); return h < 5 ? "night" : h 
 function blank(){
   return { v:1, profile:{ name:"", careFor:"", careName:"", homeDate:"", stage:"", onboarded:false, example:false },
     team:[], afterHours:"", signs:[], pharmacy:{ name:"", phone:"" }, settled:false,
-    branches:[], questions:[], days:{}, surveys:[], ptgAnswer:"", kindWords:[], notify:{}, homecoming:{} };
+    branches:[], questions:[], checkins:[], days:{}, surveys:[], ptgAnswer:"", kindWords:[], notify:{}, homecoming:{} };
 }
 var S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch(e){ S = blank(); }
@@ -618,6 +636,57 @@ function showSugg(input){
 }
 function dateField(path, val){
   return '<div class="datewrap"><input type="date" required data-f="' + path + '" value="' + esc(val || "") + '" aria-label="Date"><span>Choose a date</span>' + ic("cal") + '</div>';
+}
+
+/* ---------- feelings: a gentle wheel for naming what's here ---------- */
+var FEEL = {
+  hopeful:{ n:"Hopeful", c:"#E9C77C", words:["Grateful","Encouraged","Proud","Connected","Loved","Joyful"], body:"Light, warm, open",
+    head:"Hold onto this.", say:"Hope is worth noticing, especially now. It can be something to come back to on harder days.",
+    tools:[["savor","Write down what’s bringing it","So you can return to it later"],["reach","Share it with someone","Good feelings grow when they’re shared"]] },
+  calm:{ n:"Calm", c:"#A2C39C", words:["Steady","Relieved","Grounded","Accepting","Quiet","Safe"], body:"Soft, settled, easy",
+    head:"Let yourself have this.", say:"Calm moments can be rare right now. Noticing what’s helping makes it easier to find your way back here.",
+    tools:[["savor","Notice what’s helping","A few words, to remember it by"],["landing","Stay with it a little longer","Landing, three quiet minutes"]] },
+  tired:{ n:"Tired", c:"#CDB89A", words:["Drained","Numb","Foggy","Burnt out","Heavy","Depleted"], body:"Drained, slow, foggy",
+    head:"Of course you’re tired.", say:"You’ve been carrying so much. Tiredness isn’t weakness. It’s your body asking for care.",
+    tools:[["rest","Give yourself some rest","We’ll add 20 minutes of rest to today"],["enough","Lower the bar today","See what you’ve already carried"],["breathe","A minute to breathe","Even one minute counts"]] },
+  sad:{ n:"Sad", c:"#ABA5CC", words:["Heartbroken","Lonely","Grieving","Discouraged","Tender","Disappointed"], body:"Heavy, aching, teary",
+    head:"Sadness is welcome here.", say:"It often means something matters deeply. You don’t have to hurry through it, or explain it.",
+    tools:[["landing","Landing","Three quiet minutes, just for you"],["compassion","A softer voice","Speak to yourself as you would to a friend"],["reach","Reach out to someone","Let someone in, even a little"]] },
+  worried:{ n:"Worried", c:"#9FB8CC", words:["Anxious","Overwhelmed","On edge","Uncertain","Scared","Helpless"], body:"Tight, restless, racing",
+    head:"Worry makes sense right now.", say:"So much is uncertain, and you care so much. You don’t have to solve all of it this minute.",
+    tools:[["breathe","A minute to breathe","A longer breath out tells your body it’s safe"],["ground","Five senses","Come back to the room you’re in"],["write","Write the worry down","Move it out of your head and onto the page"]] },
+  frustrated:{ n:"Frustrated", c:"#DD9E8A", words:["Angry","Resentful","Irritated","Powerless","Unheard","Impatient"], body:"Hot, tense, clenched",
+    head:"Frustration is a signal, not a failing.", say:"It often shows up when something feels unfair or out of your hands. You’re allowed to feel it.",
+    tools:[["breathe","A minute to breathe","Let the breath out be long and slow"],["write","Write what you wish you could say","No one will ever see it"],["compassion","A softer voice","If some of it is aimed at yourself"]] }
+};
+var FEEL_ORDER = ["hopeful","calm","tired","sad","worried","frustrated"];
+var BODY = ["Chest","Throat","Stomach","Shoulders","Head","Hands","Nowhere in particular"];
+function wheelSVG(){
+  var h = '<svg class="wheel" viewBox="0 0 320 320" role="group" aria-label="Feelings wheel">';
+  FEEL_ORDER.forEach(function(k, i){
+    var a = i * 60, F = FEEL[k], rad = (a - 90) * Math.PI / 180, lx = 160 + Math.cos(rad) * 98, ly = 160 + Math.sin(rad) * 98 + 5;
+    h += '<g class="pet" role="button" tabindex="0" aria-label="' + F.n + '" data-act="feelPick" data-v="' + k + '">' +
+      '<path transform="rotate(' + a + ' 160 160)" d="M160 160 C100 122 98 36 160 14 C222 36 220 122 160 160 Z" fill="' + F.c + '" opacity=".72" style="mix-blend-mode:multiply" filter="url(#wc)"/>' +
+      '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle">' + F.n + '</text></g>';
+  });
+  return h + '<circle class="core" cx="160" cy="160" r="26" fill="#FFFCF5" opacity=".92"/><text x="160" y="165" text-anchor="middle" style="font-family:var(--serif);font-weight:500;font-size:17px;fill:var(--ink2)">now</text></svg>';
+}
+function checkinCard(){
+  var d = today(), todays = S.checkins.filter(function(c){ return c.date === d; });
+  var h = '<div class="checkin" data-k="checkin">';
+  if (!todays.length){
+    h += '<h2>How are you, right now?</h2><p>Take a breath, and notice what’s here. Tap the feeling that’s closest. There’s no wrong answer.</p>' + wheelSVG() +
+      '<button class="link" data-act="feelUnsure">Not sure? We can find it together</button>';
+  } else {
+    h += '<h2>Thank you for checking in</h2><p>Today you’ve noticed:</p><div class="felt">' + todays.map(function(c){ var F = FEEL[c.fam];
+      return '<span style="background:color-mix(in srgb,' + F.c + ' 38%,var(--card))">' + esc(F.n + (c.words.length ? " · " + c.words.join(", ").toLowerCase() : "")) + '</span>'; }).join("") + '</div>';
+  }
+  var days = "";
+  for (var i = 6; i >= 0; i--){ var dd = addDays(d, -i), cs = S.checkins.filter(function(c){ return c.date === dd; }), last = cs[cs.length - 1];
+    days += '<div><i class="' + (last ? "f" : "") + '"' + (last ? ' style="background:' + FEEL[last.fam].c + '"' : '') + ' title="' + (last ? FEEL[last.fam].n : "") + '"></i>' + parse(dd).toLocaleDateString(undefined, {weekday:"narrow"}) + '</div>'; }
+  if (S.checkins.length) h += '<div class="week" aria-label="Your week of check-ins">' + days + '</div>';
+  if (todays.length) h += '<div style="margin-top:12px"><button class="btn ghost" data-act="feelAgain">Check in again</button></div>';
+  return h + '</div>';
 }
 
 /* ============================================================
@@ -917,23 +986,14 @@ function rowInner(it, d){
 }
 
 function viewNest(){
-  var d = today(), day = S.days[d] || {}, one = day.one, closed = day.closed;
+  var d = today(), day = S.days[d] || {}, closed = day.closed;
   var h = topbar() + '<div class="scene">' + sceneNest() + '</div>';
   h += '<div class="hello"><div class="date">' + esc(parse(d).toLocaleDateString(undefined, {weekday:"long", month:"long", day:"numeric"})) + '</div><h1>' + esc(greeting()) + '</h1><p>' + esc(dayCountLine()) + '</p></div>';
-  h += '<div class="sec"><button class="breath" data-act="play" data-v="minute"><span class="orbmini"><i></i></span><span><b>Take one slow breath</b><span>Arrive here, in this moment. Just a minute.</span></span></button></div>';
-  h += '<div class="sec"><div class="sech"><h2>One thing for today</h2></div>';
-  if (one){
-    h += '<div data-k="one-set" class="card one' + (one.done ? " done" : "") + '"><button class="chk' + (one.done ? " on" : "") + '" data-act="oneDone" aria-pressed="' + !!one.done + '" aria-label="' + (one.done ? "Mark not done" : "Mark done") + '"><i>' + (one.done ? ic("check") : "") + '</i></button><p>' + esc(one.text) + '</p><button class="link" data-act="oneClear">Change</button></div>' +
-      '<p class="it soft" style="margin-top:10px;font-size:18px">' + (one.done ? "You did the one thing. Anything more today is a gift, not a requirement." : "Everything else can wait.") + '</p>';
-  } else {
-    var opts = planFor(d).filter(function(it){ return !isMed(it.b) && !isDone(it.b, d); }).slice(0, 3);
-    h += '<div data-k="one-pick" class="card"><p class="soft">If today could only hold one thing, what would you like it to be?</p>' +
-      (opts.length ? '<div class="chips" style="margin-top:12px">' + opts.map(function(it){ return '<button class="chip sug" data-act="oneSet" data-id="' + it.b.id + '">' + esc(it.b.title) + '</button>'; }).join("") + '</div>' : '') +
-      '<div class="mini" style="grid-template-columns:minmax(0,1fr) auto;margin-top:12px"><input type="text" id="oneIn" placeholder="' + (opts.length ? "Or in your own words" : "In your own words") + '" aria-label="Your one thing" enterkeyhint="done"><button class="btn" style="min-height:50px;padding:0 18px" data-act="oneSet">Set</button></div></div>';
-  }
-  h += '</div>';
+  h += checkinCard();
   h += '<div class="sec"><div class="sech"><h2>Practices</h2></div>';
-  var lp = PRACTICES.landing;
+  var lp = PRACTICES.landing, mp = PRACTICES.minute, gp = PRACTICES.ground;
+  h += '<button class="practice" data-act="play" data-v="minute"><span class="ill" style="background:' + mp.tint + '">' + vignette(mp.ill, mp.tint) + '</span><span><b>' + mp.title + '</b><span>' + mp.sub + '</span><em>' + mp.len + '</em></span></button>';
+  h += '<button class="practice" data-act="play" data-v="ground"><span class="ill" style="background:' + gp.tint + '">' + vignette(gp.ill, gp.tint) + '</span><span><b>' + gp.title + '</b><span>' + gp.sub + '</span><em>' + gp.len + '</em></span></button>';
   h += '<button class="practice" data-act="play" data-v="landing"><span class="ill" style="background:' + lp.tint + '">' + vignette(lp.ill, lp.tint) + '</span><span><b>' + lp.title + '</b><span>' + lp.sub + '</span><em>' + lp.len + (NEST_AUDIO.landing ? " · guided audio" : " · gently guided") + '</em></span></button>';
   h += '<button class="practice" data-act="compassion"><span class="ill" style="background:#F3DFD7">' + vignette("heart", "#F3DFD7") + '</span><span><b>When it all feels heavy</b><span>A few quiet minutes to speak to yourself the way you’d speak to someone you love.</span><em>3 minutes · reflective</em></span></button>';
   h += '<div class="program"><h3>More practices are on their way</h3><p class="soft" style="margin-top:6px;font-size:15px">Twelve guided practices for the road home: for sleepless nights, waiting rooms, and the moments fear visits.</p>' +
@@ -976,9 +1036,9 @@ function viewBranches(){
       wait.map(function(b){ return '<div data-k="w-' + b.id + '" class="person wait"><div><b><i class="dot" style="background:' + TYPES[b.type].color + '"></i>' + esc(b.title) + '</b><span>Planned for ' + esc(/^[TY]/.test(fmtDay(b.date)) ? fmtDay(b.date).toLowerCase() : fmtDay(b.date)) + '</span></div><div class="chips"><button class="chip" data-act="moveToday" data-id="' + b.id + '">Move to today</button><button class="chip sug" data-act="release" data-id="' + b.id + '">Set it down</button></div></div>'; }).join("") + '</div></div>';
   }
   h += '<div data-k="sec-ask" class="sec"><button class="invite" data-act="ask"><span class="ill">' + vignette("q", "#E1EAF0") + '</span><span><b>Have a question for someone?</b><span>We’ll help you put it into words, and get it to the right person.</span></span></button></div>';
-  var qs = S.questions.filter(function(q){ return !q.asked && !q.branchId && q.to !== "community"; });
+  var qs = S.questions.filter(function(q){ return !q.asked && !q.branchId; });
   if (qs.length) h += '<div data-k="sec-qs" class="sec"><div class="sech"><h2>Questions to ask</h2></div><div class="card">' + qs.map(function(q){
-    return '<div data-k="q-' + q.id + '" class="check"><button class="chk" data-act="qAsked" data-id="' + q.id + '" aria-label="Mark asked"><i></i></button><div><b>' + esc(q.text) + '</b><span class="faint">' + esc(q.person ? "For " + q.person : q.to === "pharmacy" ? "For your pharmacist" : "Not sure who yet") + '</span></div><span></span></div>'; }).join("") + '</div></div>';
+    return '<div data-k="q-' + q.id + '" class="check"><button class="chk" data-act="qAsked" data-id="' + q.id + '" aria-label="Mark asked"><i></i></button><div><b>' + esc(q.text) + '</b><span class="faint">' + esc(q.person ? "For " + q.person : q.to === "pharmacy" ? "For your pharmacist" : q.to === "community" ? "For others who’ve been here" : "Not sure who yet") + '</span></div><span></span></div>'; }).join("") + '</div></div>';
   var hc = S.homecoming || {}, hcDone = HOMECOMING.filter(function(x, i){ return hc[i]; }).length;
   var recent = !S.profile.homeDate || diffDays(S.profile.homeDate, d) < 21;
   if (recent && hcDone < HOMECOMING.length) h += '<div data-k="sec-hc" class="sec"><details data-k="sec-hc" class="card cl"><summary><span><b class="serif" style="font-size:21px;font-weight:500">Coming home checklist</b><span class="faint" style="display:block">' + hcDone + ' of ' + HOMECOMING.length + ' tended · the things that matter most at first</span></span>' + ic("next") + '</summary><div style="margin-top:8px">' +
@@ -1015,6 +1075,8 @@ var PRACTICES = {
   minute:{ title:"A minute to breathe", sub:"Follow the circle. Breathe in as it grows, out as it softens.", len:"1 minute", ill:"breath", tint:"#D9E4D4",
     script:[[0,"Breathe in as the circle grows…"],[4,"…and out as it softens."],[10,"In…"],[14,"…and out, slowly."],[20,"Let your shoulders drop a little."],[30,"In…"],[34,"…and out."],[40,"Nothing else needs you for these few breaths."],[50,"One more. In… and all the way out."],[58,"Thank you for pausing."]], end:62 }
 };
+PRACTICES.ground = { title:"Five senses", sub:"When worry races ahead, come back to the room you’re in.", len:"2 minutes", ill:"seed", tint:"#E5ECD9",
+  script:[[0,"Let’s come back to right here."],[7,"Look around slowly. Find five things you can see. Name them quietly to yourself."],[27,"Now notice four things you can feel. Your feet on the floor. Your clothes. The air."],[47,"Listen for three things you can hear, near or far."],[64,"Notice two things you can smell, or simply the air moving in and out."],[80,"And one thing you can taste."],[92,"Take one slow breath. You are here, in this room, in this moment."],[106,"Whatever comes next, you’ll meet it from here."]], end:116 };
 var PROGRAM = ["Sleep, after the hospital","The waiting room","When fear visits at 3am","Hands that care","Coming back to your body","Holding hope","Grief for the life before","Rest without earning it","Letting others in","Gratitude, gently","Morning on the perch","The long road home"];
 
 
@@ -1050,10 +1112,6 @@ var ARTICLES = [
 function viewSong(){
   var h = topbar() + '<div class="scene">' + sceneSong() + '</div><div class="hello"><h1>Birdsong</h1><p>Connection and gentle knowledge. You don’t have to figure this out alone.</p></div>';
   h += '<div class="sec"><button class="invite" data-act="ask"><span class="ill">' + vignette("q", "#E1EAF0") + '</span><span><b>Have a question?</b><span>We’ll help you put it into words, and find the right person to ask.</span></span></button></div>';
-  var cq = S.questions.filter(function(q){ return q.to === "community"; });
-  h += '<div class="sec"><div class="program" style="background:linear-gradient(160deg,color-mix(in srgb,var(--conn) 18%,var(--card)),color-mix(in srgb,var(--plan) 14%,var(--card)))"><h3>Gatherings are coming</h3><p class="soft" style="margin-top:6px;font-size:15px">Small, gently hosted circles of people who are coming home too: parents, patients, and the people who love them. A place to be understood without having to explain.</p>' +
-    (cq.length ? '<div style="margin-top:12px"><b style="font-size:15px">Saved for the first circle</b><ul class="signs">' + cq.map(function(q){ return '<li>' + esc(q.text) + '</li>'; }).join("") + '</ul></div>' : '') +
-    '<div style="margin-top:14px">' + (S.notify.circles ? '<p class="it" style="font-size:18px">You’re on the list. We’ll save you a seat.</p>' : '<button class="btn ghost" data-act="notify" data-v="circles">Save me a seat</button>') + '</div></div></div>';
   h += '<div class="sec"><div class="sech"><h2>Guides for coming home</h2></div><div class="card" style="padding:4px 18px">' + ARTICLES.map(function(a){ return '<button class="article" data-act="read" data-v="' + a.id + '"><span><b>' + a.t + '</b><span>' + a.s + '</span></span>' + ic("next") + '</button>'; }).join("") + '</div></div>';
   h += '<div class="sec"><div class="sech"><h2>Growth</h2></div>';
   if (S.surveys.length){ var last = S.surveys[S.surveys.length - 1];
@@ -1278,7 +1336,7 @@ function sheetPTG(){
    ============================================================ */
 function flowHTML(){
   var f = ui.flow;
-  return ({ onboard:flowOnboard, homecoming:flowHome, survey:flowSurvey, results:flowResults, compassion:flowCompassion, enough:flowEnough, appt:flowAppt, player:flowPlayer, ask:flowAsk })[f.name]();
+  return ({ onboard:flowOnboard, homecoming:flowHome, survey:flowSurvey, results:flowResults, compassion:flowCompassion, enough:flowEnough, appt:flowAppt, player:flowPlayer, ask:flowAsk, checkin:flowCheckin })[f.name]();
 }
 function ftop(n, total, closeAct, back){
   var bars = ""; for (var i = 0; i < total; i++) bars += '<i class="' + (i <= n ? "on" : "") + '"></i>';
@@ -1472,6 +1530,29 @@ function flowAppt(){
   return '<div class="body" style="text-align:center"><span class="fill" style="width:110px">' + vignette("nest", "#E6D7BE") + '</span><h1>Well done.</h1><p class="lede">Appointments take more out of us than most people realize. If you can, give yourself a few quiet minutes before the next thing.</p></div><div class="foot"><button class="btn wide" data-act="play" data-v="minute">A minute to breathe</button><button class="btn ghost wide" data-act="closeFlow">Close</button></div>';
 }
 
+/* ---------- check-in: name it, then tend to it ---------- */
+function flowCheckin(){
+  var st = ui.flow.step, d = ui.draft, F = FEEL[d.fam] || {};
+  var top = '<div class="top">' + (ui.flow.hist.length && st !== "done" ? '<button class="ibtn" data-act="fback" aria-label="Back">' + ic("back") + '</button>' : '<span style="width:44px"></span>') + '<span class="grow"></span><button class="ibtn" data-act="closeFlow" aria-label="Close">' + ic("x") + '</button></div>';
+  if (st === "wheel") return top + '<div class="body" style="text-align:center"><h1>How are you, right now?</h1><p class="lede">Tap the feeling that’s closest.</p>' + wheelSVG() + '<button class="link" data-act="feelUnsure">Not sure? We can find it together</button></div>';
+  if (st === "unsure") return top + '<div class="body" style="justify-content:flex-start"><h1>That’s okay.</h1><p class="lede">Feelings can be hard to name, especially in the middle of so much. Let’s start with your body.</p>' +
+    '<div class="field"><span class="lab">Where do you notice something?</span><div class="chips">' + BODY.map(function(b){ var on = d.body.indexOf(b) >= 0; return '<button class="chip' + (on ? " on" : "") + '" data-act="feelBody" data-v="' + b + '" aria-pressed="' + on + '">' + b + '</button>'; }).join("") + '</div></div>' +
+    '<div class="field"><span class="lab">Does it feel more like…</span><div class="opts">' + FEEL_ORDER.map(function(k){ var G = FEEL[k];
+      return '<button class="opt" data-act="feelPick" data-v="' + k + '"><span><b><i class="fam" style="background:' + G.c + '"></i>' + G.body + '</b><span>' + G.n + '</span></span></button>'; }).join("") + '</div></div></div>';
+  if (st === "words") return top + '<div class="body" style="justify-content:flex-start"><p class="faint" style="font-weight:700"><i class="fam" style="background:' + F.c + '"></i>' + F.n + '</p><h1 style="margin-top:6px">Which words fit a little better?</h1><p class="lede">Choose any that feel true. The more specific, the easier it is to be with.</p>' +
+    '<div class="chips" style="margin-top:18px">' + F.words.map(function(w){ var on = d.words.indexOf(w) >= 0; return '<button class="chip' + (on ? " on" : "") + '" data-act="feelWord" data-v="' + w + '" aria-pressed="' + on + '">' + w + '</button>'; }).join("") + '</div>' +
+    '<div class="field" style="margin-top:28px"><span class="lab">How strong is it right now?</span><div class="scale scale5">' + [1,2,3,4,5].map(function(n){ var on = d.level === n; return '<button class="' + (on ? "on" : "") + '" data-act="feelLevel" data-v="' + n + '" aria-pressed="' + on + '">' + n + '</button>'; }).join("") + '</div><div class="ends"><span>A little</span><span>A lot</span></div></div>' +
+    '</div><div class="foot"><button class="btn wide" data-act="feelSave">Continue</button><button class="btn quiet" data-act="feelGo" data-v="wheel">It’s a different feeling</button></div>';
+  if (st === "tend") return top + '<div class="body" style="justify-content:flex-start"><p class="faint" style="font-weight:700"><i class="fam" style="background:' + F.c + '"></i>' + esc(F.n + (d.words.length ? " · " + d.words.join(", ").toLowerCase() : "")) + '</p><h1 style="margin-top:6px">' + F.head + '</h1><p class="lede">' + F.say + '</p>' +
+    '<p class="soft" style="margin-top:12px">Naming a feeling, as you just did, can help it feel a little less overwhelming.</p><h3 style="margin:24px 0 10px">What might help right now?</h3><div class="opts">' +
+    F.tools.map(function(t){ return '<button class="opt" data-act="feelTool" data-v="' + t[0] + '"><span class="sw" style="background:' + F.c + '">' + ic(t[0] === "reach" ? "heart" : t[0] === "rest" || t[0] === "enough" ? "moon" : t[0] === "write" || t[0] === "savor" ? "feather" : "leaf") + '</span><span><b>' + t[1] + '</b><span>' + t[2] + '</span></span></button>'; }).join("") +
+    '</div></div><div class="foot"><button class="btn quiet" data-act="feelTool" data-v="done">Nothing more right now, thank you</button></div>';
+  if (st === "write"){ var sv = d.tool === "savor";
+    return top + '<div class="body" style="justify-content:flex-start"><h1>' + (sv ? "What’s helping right now?" : "Let it out.") + '</h1><p class="lede">' + (sv ? "A few words is plenty. You’ll find them in your check-ins." : "No one will see this but you. There’s no wrong way to write it.") + '</p>' +
+      '<div class="field"><textarea data-f="note" style="min-height:180px" placeholder="' + (sv ? "Write what’s bringing this feeling" : "Write whatever is here") + '" aria-label="Your words">' + esc(d.note) + '</textarea></div></div><div class="foot"><button class="btn wide" data-act="feelNote">Save</button></div>'; }
+  return '<div class="body" style="text-align:center"><span class="fill" style="width:110px">' + vignette("nest", "#E6D7BE") + '</span><h1>Thank you for checking in.</h1><p class="lede">Feelings move like weather. Whatever is here now won’t be here forever, and you can check in again any time.</p></div><div class="foot"><button class="btn wide" data-act="closeFlow">Back to the Nest</button></div>';
+}
+
 /* ---------- ask a question: shape it, then get it to the right person ---------- */
 var TOPICS = [["meds","Medicines","plus"],["symptoms","Symptoms, or how things are going","heart"],["daily","Eating, sleeping and everyday care","leaf"],["activity","Activity, school or work","today"],["equip","Equipment and supplies","branch"],["money","Insurance and bills","feather"],["feelings","Feelings and coping","nest"],["other","Something else","q"]];
 var STARTERS = {
@@ -1485,7 +1566,7 @@ var STARTERS = {
   other:["Can you help me understand…","Who should I ask about…","What happens next with…"]
 };
 var TOPIC_HINT = { meds:"Questions about medicines are often best for your pharmacist or your care team.", symptoms:"Questions about symptoms are best for your care team.", daily:"Your care team can best answer questions about everyday care.", activity:"Your care team can tell you what’s safe right now.", equip:"Your care team or the supply company can usually help.", money:"Your insurance company, or the hospital’s social worker, can often help.", feelings:"People who’ve been through this can help, and so can your care team.", other:"" };
-var ASK_WHO = [["team","My care team","A doctor, nurse or clinic","plus","var(--care)"],["pharmacy","My pharmacist","Medicines, doses and side effects","leaf","var(--plan)"],["friend","Friends or family","Someone close to us","heart","var(--conn)"],["community","Others who’ve been here","Birdsong circles, gathering soon","song","var(--spirit)"],["unsure","I’m not sure yet","Keep it safe for now","feather","var(--rest)"]];
+var ASK_WHO = [["team","My care team","A doctor, nurse or clinic","plus","var(--care)"],["pharmacy","My pharmacist","Medicines, doses and side effects","leaf","var(--plan)"],["friend","Friends or family","Someone close to us","heart","var(--conn)"],["community","Others who’ve been here","We’ll keep it for when community opens","song","var(--spirit)"],["unsure","I’m not sure yet","Keep it safe for now","feather","var(--rest)"]];
 function themWord(){ return who() === "self" ? "I" : (S.profile.careName || (who() === "child" ? "my child" : "they")); }
 function shortName(n){ return String(n || "").split(",")[0].trim(); }
 function sameProvider(a, b){
@@ -1560,7 +1641,7 @@ function askFinish(){
     q.person = d.friend.trim();
     mk({ type:"conn", kind:"reach", title:"Ask " + q.person + (d.how ? " (" + d.how.toLowerCase() + ")" : ""), person:q.person, notes:text });
     where = "We’ve added “Ask " + q.person + "” to your Connection branches.";
-  } else if (d.to === "community") where = "Birdsong circles are gathering soon. We’ll keep your question ready for the first one.";
+  } else if (d.to === "community") where = "We’ll keep it safe in your questions, ready for when you can ask others who’ve been here.";
   else where = "It’s safe in your questions, in Branches, whenever you decide who to ask.";
   S.questions.push(q); save(); d.where = where; return true;
 }
@@ -1620,7 +1701,7 @@ document.addEventListener("focusin", function(e){ if (e.target.getAttribute && e
 document.addEventListener("focusout", function(e){ var el = e.target; if (el.getAttribute && el.getAttribute("data-combo")) setTimeout(function(){ var b = el.parentNode && el.parentNode.querySelector(".sugg"); if (b) b.hidden = true; }, 180); });
 document.addEventListener("mousedown", function(e){ if (e.target.closest && e.target.closest(".sugg")) e.preventDefault(); });
 document.addEventListener("keydown", function(e){
-  if (e.key === "Enter" && e.target.id === "oneIn"){ e.preventDefault(); act("oneSet", e.target); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("pet")){ e.preventDefault(); act("feelPick", e.target); }
   if (e.key === "Enter" && e.target.id === "extraIn"){ e.preventDefault(); act("extraAdd", e.target); }
   if (e.key === "Escape"){ if (ui.sheet) closeSheet(); else if (ui.flow && ui.flow.name !== "onboard") closeFlow(); }
 });
@@ -1779,6 +1860,37 @@ function act(a, el){
     case "read": openSheet({ name:"read", id:v }); break;
     case "hc": var hi = el.getAttribute("data-i"); S.homecoming[hi] = !S.homecoming[hi]; save(); renderMain(); var det = APP.querySelector("details.cl"); if (det) det.open = true; break;
 
+    /* check-in */
+    case "feelPick":
+      if (ui.flow && ui.flow.name === "checkin"){ ui.draft.fam = v; ui.draft.words = []; ui.flow.hist.push(ui.flow.step); ui.flow.step = "words"; renderLayer(); }
+      else openFlow({ name:"checkin", step:"words", hist:["wheel"] }, { fam:v, words:[], level:0, body:[], note:"", tool:"", rec:"" });
+      break;
+    case "feelUnsure":
+      if (ui.flow && ui.flow.name === "checkin"){ ui.flow.hist.push(ui.flow.step); ui.flow.step = "unsure"; renderLayer(); }
+      else openFlow({ name:"checkin", step:"unsure", hist:["wheel"] }, { fam:"", words:[], level:0, body:[], note:"", tool:"", rec:"" });
+      break;
+    case "feelAgain": openFlow({ name:"checkin", step:"wheel" }, { fam:"", words:[], level:0, body:[], note:"", tool:"", rec:"" }); break;
+    case "feelGo": ui.flow.hist.push(ui.flow.step); ui.flow.step = v; renderLayer(); break;
+    case "feelWord": var fw = ui.draft.words, fi = fw.indexOf(v); if (fi >= 0) fw.splice(fi, 1); else fw.push(v); renderLayer(); break;
+    case "feelBody": var fb = ui.draft.body, bi = fb.indexOf(v); if (bi >= 0) fb.splice(bi, 1); else fb.push(v); renderLayer(); break;
+    case "feelLevel": ui.draft.level = +v; renderLayer(); break;
+    case "feelSave":
+      var fd = ui.draft, rec = { id:uid(), date:t, ts:Date.now(), fam:fd.fam, words:fd.words.slice(), level:fd.level, body:fd.body.slice(), note:"" };
+      S.checkins.push(rec); fd.rec = rec.id; save(); renderMain(); ui.flow.hist.push(ui.flow.step); ui.flow.step = "tend"; renderLayer(); break;
+    case "feelTool":
+      ui.draft.tool = v;
+      if (v === "write" || v === "savor"){ ui.flow.hist.push(ui.flow.step); ui.flow.step = "write"; renderLayer(); }
+      else if (v === "breathe" || v === "landing" || v === "ground"){ var pv = v === "breathe" ? "minute" : v; closeFlow(function(){ startPlayer(pv); }); }
+      else if (v === "compassion") openFlow({ name:"compassion", step:0 }, { weight:"", words:"" });
+      else if (v === "enough") openFlow({ name:"enough" }, { extras:((S.days[t] || {}).extras || []).slice(), rested:false });
+      else if (v === "reach"){ closeFlow(function(){ ui.draft = newDraft("conn", "reach"); openSheet({ name:"add", step:"form", type:"conn", kind:"reach" }); }); }
+      else if (v === "rest"){ S.branches.push({ id:uid(), created:Date.now(), type:"rest", kind:"rest", title:"Rest for 20 minutes", date:t, time:"", repeat:"", notes:"Because you’re tired, and that matters.", done:{}, log:{} }); save(); renderMain(); ui.flow.hist.push(ui.flow.step); ui.flow.step = "done"; renderLayer(); toast("Added to today’s branches. Rest is part of the plan."); }
+      else { ui.flow.hist.push(ui.flow.step); ui.flow.step = "done"; renderLayer(); }
+      break;
+    case "feelNote":
+      var nr = S.checkins.filter(function(c){ return c.id === ui.draft.rec; })[0]; if (nr) nr.note = (ui.draft.note || "").trim(); save();
+      ui.flow.hist.push(ui.flow.step); ui.flow.step = "done"; renderLayer(); break;
+
     /* ask a question */
     case "ask": ui.sheet = null; openFlow({ name:"ask", step:"start" }, askDraft()); break;
     case "askGo": if (el.getAttribute("data-need") && !(ui.draft.text || "").trim()){ toast("Write a few words first, or let’s find it together."); break; } ui.flow.hist.push(ui.flow.step); ui.flow.step = v; renderLayer(); break;
@@ -1807,6 +1919,7 @@ function act(a, el){
 function seedExample(){
   var t = today(), y = addDays(t, -1), now = new Date(), at = function(h, m){ var d = new Date(); d.setHours(h, m, 0, 0); return d.getTime(); };
   S = blank();
+  S.checkins = [];
   S.profile = { name:"Jordan", careFor:"child", careName:"Maya", homeDate:addDays(t, -2), stage:"", onboarded:true, example:true };
   S.team = [{ name:"Dr. Ortiz, pediatric cardiology", phone:"(555) 214-0187", role:"Specialist" }, { name:"Cardiac nurse line", phone:"(555) 214-0190", role:"Nurse" }];
   S.afterHours = "(555) 214-0100";
@@ -1824,7 +1937,7 @@ function seedExample(){
   var ap = B({ type:"care", kind:"appt", title:"Appointment with Dr. Ortiz", with:"Dr. Ortiz", role:"Specialist", date:addDays(t, 3), time:"10:30", location:"Children’s Heart Clinic, 3rd floor",
     intentions:[{k:"share",text:"She’s been more tired in the afternoons, and her appetite is still low.",feel:[]},{k:"ask",text:"When can she go back to daycare?",feel:[]},{k:"understand",text:"Why the furosemide dose is different from before the surgery.",feel:[]},{k:"decide",text:"A clear plan for weaning off the antibiotic.",feel:[]},{k:"feel",text:"I want to feel reassured, and clear.",feel:["Reassured","Clear"]}] });
   S.questions.push({ id:uid(), text:"Is it okay for her to sleep on her side yet?", branchId:ap.id, to:"team", person:"Dr. Ortiz", created:Date.now() });
-  S.days[t] = { one:{ text:"Call insurance about home nurse coverage", done:false } };
+  S.checkins = [{ id:uid(), date:addDays(t,-3), ts:0, fam:"worried", words:["Overwhelmed"], level:4, body:[], note:"" },{ id:uid(), date:addDays(t,-2), ts:0, fam:"tired", words:["Drained"], level:3, body:[], note:"" },{ id:uid(), date:addDays(t,-1), ts:0, fam:"hopeful", words:["Relieved","Grateful"], level:3, body:[], note:"" }];
   B({ type:"care", kind:"pickup", title:"Pick up the furosemide refill", pharmacy:"Westside Pharmacy", date:addDays(t, 1), time:"16:00" });
   B({ type:"plan", kind:"money", title:"Call insurance about home nurse coverage", time:"11:00", steps:[{t:"Find the member ID card",done:true},{t:"Ask what’s covered for home nursing"},{t:"Write down the reference number"}] });
   B({ type:"plan", kind:"work", title:"Return the daycare director’s call", date:y });
