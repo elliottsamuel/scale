@@ -76,7 +76,7 @@ Other self-contained single-file apps, each served from its own folder:
 - [`midlife-mystic/`](midlife-mystic/): **Midlife Mystic**, the link-in-bio
   landing page ("We help artists with marketing"), built to drive
   consultation requests. Served at `/midlife-mystic/`. To go live, set
-  `FORM_ENDPOINT`, `VIDEO_URL` and `GUIDE_URL` at the top of its `<script>`.
+  `FORM_ENDPOINT` and `VIDEO_URL` at the top of its `<script>`.
 - [`mystic-muscle/`](mystic-muscle/) — **Mystic Muscle**, a launch page and
   interactive early-preview demo for a workout app built on the Mystic Method.
   Served at `/mystic-muscle/`.

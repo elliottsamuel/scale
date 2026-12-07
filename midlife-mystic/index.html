@@ -4,46 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Midlife Mystic helps artists with marketing. If nothing about your work is superficial, we consider you an artist. Request a consultation.">
-<meta name="theme-color" content="#0B0A09">
-<meta property="og:title" content="Midlife Mystic — we help artists with marketing">
-<meta property="og:description" content="Marketing is the most superficial layer of your work. If you're an artist, nothing about your work is superficial.">
-<title>Midlife Mystic — we help artists with marketing</title>
+<meta name="theme-color" content="#0B0A0C">
+<meta property="og:title" content="Midlife Mystic: we help artists with marketing">
+<meta property="og:description" content="Marketing is the most superficial layer of your work. If you’re an artist, nothing about your work is superficial.">
+<meta property="og:image" content="avatar.jpg">
+<title>Midlife Mystic: we help artists with marketing</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --ink:#0B0A09;
-    --ink-2:#141210;
-    --ink-3:#1D1A17;
-    --bone:#EEE7DA;
-    --muted:#A69C8D;
-    --faint:#6F675C;
-    --edge:rgba(238,231,218,.12);
-    --edge-strong:rgba(238,231,218,.26);
-    --ember:#FF5A1F;
-    --ember-soft:#FF8A4C;
-    --gold:#F2C46D;
+    --ink:#0B0A0C;
+    --ink-2:#141216;
+    --ink-3:#1E1B21;
+    --bone:#F1EBE0;
+    --muted:#BCB2A6;
+    --faint:#7C7369;
+    --edge:rgba(241,235,224,.12);
+    --edge-strong:rgba(241,235,224,.26);
+    /* pulled from the Midlife Mystic avatar */
+    --sun:#F7E04A;
+    --sun-deep:#B8A41C;
+    --pink:#FF4F9A;
+    --tang:#FF7A2E;
+    --teal:#6CCBBE;
+    --violet:#6B4BFF;
     --font-display:"Instrument Serif",Georgia,"Times New Roman",serif;
-    --font-body:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --font-body:"Jost","Futura","Century Gothic",system-ui,sans-serif;
     --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     --pad:clamp(1.25rem,5vw,3rem);
     --max:1120px;
+    --radius:7px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   html,body{margin:0;background:var(--ink)}
   body{
-    color:var(--bone);font-family:var(--font-body);font-size:1.0625rem;line-height:1.6;
+    color:var(--bone);font-family:var(--font-body);font-weight:300;font-size:1.19rem;line-height:1.6;
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
   }
-  ::selection{background:var(--ember);color:var(--ink)}
+  ::selection{background:var(--pink);color:var(--ink)}
   a{color:inherit}
-  img{max-width:100%}
+  img{max-width:100%;display:block}
 
-  /* film grain over everything */
+  /* film grain */
   body::after{
     content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;opacity:.07;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -55,40 +61,45 @@
   }
 
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-  .mono{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-  .serif{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em}
-  .ember{color:var(--ember)}
+  .mono{font-family:var(--font-mono);font-weight:400;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
   .balance{text-wrap:balance}
   .pretty{text-wrap:pretty}
+  .sun{color:var(--sun)}
 
-  /* ---------- buttons ---------- */
+  /* ---------- buttons: a pressable key, not a pill ---------- */
   .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:.6em;
-    font:500 1rem/1 var(--font-body);text-decoration:none;cursor:pointer;
-    padding:1.05rem 1.5rem;border-radius:999px;border:1px solid transparent;
-    transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease;
+    --face:var(--sun);--lip:var(--sun-deep);--label:var(--ink);
+    position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.7em;
+    font:500 1.02rem/1 var(--font-body);letter-spacing:.015em;text-decoration:none;cursor:pointer;
+    padding:1.05rem 1.4rem;border-radius:var(--radius);border:0;color:var(--label);background:var(--face);
+    box-shadow:0 4px 0 0 var(--lip),inset 0 1px 0 rgba(255,255,255,.45);
+    transform:translateY(0);transition:transform .12s ease,box-shadow .12s ease,filter .2s ease;
     -webkit-tap-highlight-color:transparent;
   }
-  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-  .btn-primary{background:var(--ember);color:var(--ink);box-shadow:0 0 0 0 rgba(255,90,31,.5)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 40px -8px rgba(255,90,31,.65)}
-  .btn-ghost{border-color:var(--edge-strong);color:var(--bone);background:transparent}
-  .btn-ghost:hover{border-color:var(--bone);transform:translateY(-2px)}
-  .btn .arrow{transition:transform .25s ease}
-  .btn:hover .arrow{transform:translateX(4px)}
-  .btn-lg{padding:1.25rem 1.9rem;font-size:1.08rem}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:translateY(4px);box-shadow:0 0 0 0 var(--lip),inset 0 1px 0 rgba(255,255,255,.3)}
+  .btn:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+  .btn .arrow{font-family:var(--font-mono);font-weight:400;transition:transform .2s ease}
+  .btn:hover .arrow{transform:translateX(3px)}
+  .btn-ghost{
+    --label:var(--bone);background:var(--ink-2);
+    box-shadow:0 4px 0 0 #050406,inset 0 0 0 1px var(--edge-strong),inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .btn-ghost:active{box-shadow:0 0 0 0 #050406,inset 0 0 0 1px var(--edge-strong)}
+  .btn-lg{padding:1.2rem 1.7rem;font-size:1.1rem}
 
   /* ---------- nav ---------- */
   .nav{
     position:fixed;inset:0 0 auto 0;z-index:50;
-    padding:max(.9rem,env(safe-area-inset-top)) var(--pad) .9rem;
+    padding:max(.9rem,env(safe-area-inset-top)) var(--pad) 1rem;
     display:flex;align-items:center;justify-content:space-between;gap:1rem;
     transition:background .3s ease,border-color .3s ease;border-bottom:1px solid transparent;
   }
-  .nav.scrolled{background:rgba(11,10,9,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--edge)}
+  .nav.scrolled{background:rgba(11,10,12,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--edge)}
   .wordmark{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--font-mono);font-size:.74rem;letter-spacing:.26em;text-transform:uppercase}
   .wordmark .sigil{width:22px;height:22px;flex:none}
-  .nav .btn{padding:.7rem 1.05rem;font-size:.88rem}
+  .nav .btn{padding:.72rem 1rem;font-size:.95rem;box-shadow:0 3px 0 0 var(--lip),inset 0 1px 0 rgba(255,255,255,.45)}
+  .nav .btn:active{transform:translateY(3px);box-shadow:none}
   .nav .short{display:none}
   @media(max-width:480px){.nav .long{display:none}.nav .short{display:inline}}
 
@@ -100,11 +111,11 @@
   }
   .eclipse .corona{
     position:absolute;inset:0;border-radius:50%;
-    background:conic-gradient(from 0deg,var(--ember),var(--gold) 18%,transparent 32%,var(--ember-soft) 48%,transparent 62%,var(--ember) 78%,var(--gold) 90%,var(--ember));
-    filter:blur(38px);opacity:.75;animation:spin 28s linear infinite;
+    background:conic-gradient(from 0deg,var(--sun),var(--tang) 14%,var(--pink) 28%,transparent 38%,var(--violet) 50%,var(--teal) 62%,transparent 72%,var(--pink) 84%,var(--sun));
+    filter:blur(40px);opacity:.72;animation:spin 30s linear infinite;
   }
-  .eclipse .ring{position:absolute;inset:11%;border-radius:50%;box-shadow:0 0 0 1px rgba(242,196,109,.35),0 0 60px 10px rgba(255,90,31,.35)}
-  .eclipse .void{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 42% 40%,#15120f 0%,var(--ink) 62%)}
+  .eclipse .ring{position:absolute;inset:11%;border-radius:50%;box-shadow:0 0 0 1px rgba(247,224,74,.35),0 0 60px 10px rgba(255,79,154,.28)}
+  .eclipse .void{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 42% 40%,#16131a 0%,var(--ink) 62%)}
   @keyframes spin{to{transform:rotate(360deg)}}
 
   .hero-inner{position:relative;z-index:1;width:100%}
@@ -112,16 +123,16 @@
     font-family:var(--font-display);font-weight:400;margin:1.1rem 0 0;
     font-size:clamp(3.4rem,12.5vw,9.5rem);line-height:.9;letter-spacing:-.025em;
   }
-  .hero h1 em{font-style:italic;color:var(--ember)}
+  .hero h1 em{font-style:italic;color:var(--pink)}
   .hero h1 .strike{position:relative;color:var(--faint);white-space:nowrap}
   .hero h1 .strike::after{
-    content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.07em;background:var(--bone);
+    content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.07em;background:var(--sun);
     transform-origin:left;transform:scaleX(0);animation:strike 1s .9s cubic-bezier(.7,0,.2,1) forwards;
   }
   @keyframes strike{to{transform:scaleX(1)}}
-  .hero .sub{max-width:34rem;margin:2rem 0 0;font-size:clamp(1.12rem,2.4vw,1.35rem);line-height:1.5;color:var(--muted)}
-  .hero .sub b{color:var(--bone);font-weight:500}
-  .hero .ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.25rem}
+  .hero .sub{max-width:35rem;margin:2rem 0 0;font-size:clamp(1.22rem,2.6vw,1.5rem);line-height:1.5;color:var(--muted)}
+  .hero .sub b{color:var(--bone);font-weight:400}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
   @media(max-width:520px){.hero .ctas .btn{width:100%}}
   .scrollcue{position:absolute;left:var(--pad);bottom:1.4rem;z-index:1}
 
@@ -129,80 +140,88 @@
   .marquee{border-block:1px solid var(--edge);overflow:hidden;padding:1.05rem 0;background:var(--ink-2)}
   .marquee-track{display:flex;gap:2.5rem;width:max-content;animation:marquee 46s linear infinite}
   .marquee span{font-family:var(--font-display);font-style:italic;font-size:clamp(1.3rem,3vw,1.85rem);white-space:nowrap;color:var(--bone)}
-  .marquee i{font-style:normal;color:var(--ember)}
+  .marquee i{font-style:normal}
+  .marquee span:nth-child(4n+2) i{color:var(--sun)}
+  .marquee span:nth-child(4n) i{color:var(--pink)}
   @keyframes marquee{to{transform:translateX(-50%)}}
 
   /* ---------- sections ---------- */
   section{position:relative}
   .block{padding:clamp(5rem,12vw,9rem) 0}
   .label{display:flex;align-items:center;gap:.9rem;margin-bottom:2rem}
-  .label .num{color:var(--ember)}
+  .label .num{color:var(--sun)}
   .label .rule{flex:1;height:1px;background:var(--edge)}
   .big{font-family:var(--font-display);font-weight:400;font-size:clamp(2.3rem,6.4vw,4.8rem);line-height:1.02;letter-spacing:-.02em;margin:0}
-  .big em{font-style:italic;color:var(--ember)}
-  .body{max-width:38rem;color:var(--muted);font-size:clamp(1.05rem,1.9vw,1.2rem)}
+  .big em{font-style:italic;color:var(--pink)}
+  .body{max-width:39rem;color:var(--muted);font-size:clamp(1.17rem,2vw,1.32rem);line-height:1.62}
   .body p{margin:1.25rem 0 0}
-  .body strong{color:var(--bone);font-weight:500}
+  .body strong{color:var(--bone);font-weight:400}
   .two{display:grid;gap:2.5rem}
-  @media(min-width:900px){.two{grid-template-columns:1.15fr 1fr;gap:5rem;align-items:end}}
+  .two.flow{gap:0}
+  @media(min-width:900px){.two{grid-template-columns:1.15fr 1fr;gap:5rem;align-items:end}.two.flow{gap:5rem;align-items:start}}
 
-  /* artist definition card */
+  /* artist definition */
   .definition{
-    margin-top:3rem;padding:clamp(1.5rem,4vw,2.5rem);border:1px solid var(--edge);border-radius:18px;
+    margin-top:3rem;padding:clamp(1.5rem,4vw,2.5rem);border:1px solid var(--edge);border-radius:12px;
     background:linear-gradient(180deg,var(--ink-2),var(--ink));max-width:44rem;
   }
   .definition .word{font-family:var(--font-display);font-size:clamp(2rem,5vw,2.8rem);line-height:1}
-  .definition .pos{font-family:var(--font-display);font-style:italic;color:var(--faint);margin-left:.4rem}
+  .definition .pos{font-family:var(--font-display);font-style:italic;color:var(--faint);margin-left:.4rem;font-size:1.2rem}
   .definition ol{margin:1.2rem 0 0;padding-left:1.4rem;color:var(--muted)}
-  .definition li{margin:.5rem 0}
+  .definition li{margin:.55rem 0}
   .definition li::marker{color:var(--faint);font-family:var(--font-mono);font-size:.8em}
   .definition li.ours{color:var(--bone)}
-  .definition li.ours::marker{color:var(--ember)}
+  .definition li.ours::marker{color:var(--sun)}
   .definition .old{text-decoration:line-through;text-decoration-color:var(--faint)}
 
   /* the edge */
   .edge-section{background:var(--ink-2);border-block:1px solid var(--edge)}
-  .poles{display:grid;gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:18px;overflow:hidden;margin-top:3rem}
+  .poles{display:grid;gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:12px;overflow:hidden;margin-top:3rem}
   @media(min-width:760px){.poles{grid-template-columns:1fr 1.2fr 1fr}}
-  .pole{background:var(--ink);padding:1.6rem 1.5rem}
-  .pole h3{font-family:var(--font-display);font-weight:400;font-size:1.7rem;margin:.6rem 0 .4rem;line-height:1.05}
-  .pole p{margin:0;color:var(--muted);font-size:.98rem}
+  .pole{background:var(--ink);padding:1.7rem 1.5rem}
+  .pole h3{font-family:var(--font-display);font-weight:400;font-size:1.8rem;margin:.6rem 0 .45rem;line-height:1.05}
+  .pole p{margin:0;color:var(--muted);font-size:1.06rem}
   .pole.dim h3{color:var(--faint)}
-  .pole.lit{background:radial-gradient(120% 140% at 50% 0%,rgba(255,90,31,.18),var(--ink) 70%)}
+  .pole.lit{background:radial-gradient(120% 140% at 50% 0%,rgba(255,79,154,.2),rgba(247,224,74,.05) 45%,var(--ink) 75%)}
   .pole.lit h3{color:var(--bone)}
-  .pole.lit h3 em{color:var(--ember)}
+  .pole.lit h3 em{color:var(--pink)}
 
   /* quote */
   .quote{margin:0;max-width:56rem}
   .quote blockquote{margin:0;font-family:var(--font-display);font-size:clamp(2.4rem,7vw,5.4rem);line-height:1;letter-spacing:-.02em}
-  .quote blockquote em{color:var(--ember)}
+  .quote blockquote em{color:var(--pink)}
   .quote figcaption{margin-top:1.5rem}
   .truths{display:grid;gap:1px;background:var(--edge);border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);margin-top:3.5rem}
   @media(min-width:760px){.truths{grid-template-columns:repeat(3,1fr)}}
   .truth{background:var(--ink);padding:1.8rem 1.4rem 1.8rem 0}
   @media(min-width:760px){.truth{padding:2rem 2rem 2rem 0}.truth+.truth{padding-left:2rem}}
-  .truth h3{font-family:var(--font-display);font-weight:400;font-size:1.65rem;line-height:1.1;margin:.7rem 0 .5rem}
-  .truth p{margin:0;color:var(--muted);font-size:.98rem}
+  .truth h3{font-family:var(--font-display);font-weight:400;font-size:1.75rem;line-height:1.1;margin:.7rem 0 .5rem}
+  .truth p{margin:0;color:var(--muted);font-size:1.06rem}
 
   /* founder / ego death */
-  .titles{list-style:none;padding:0;margin:0 0 2rem;display:flex;flex-wrap:wrap;gap:.5rem .6rem}
-  .titles li{
-    font-family:var(--font-display);font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.15;color:var(--faint);position:relative;
+  .founder-top{display:grid;gap:2rem;align-items:center}
+  @media(min-width:900px){.founder-top{grid-template-columns:300px 1fr;gap:4rem}}
+  .portrait{
+    width:min(100%,300px);aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;
+    box-shadow:0 0 0 1px var(--edge-strong),0 30px 80px -30px rgba(255,79,154,.45);
   }
+  .portrait img{width:100%;height:100%;object-fit:cover}
+  .titles{list-style:none;padding:0;margin:0 0 1.5rem;display:flex;flex-wrap:wrap;gap:.4rem .6rem}
+  .titles li{font-family:var(--font-display);font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.15;color:var(--faint);position:relative}
   .titles li::after{
-    content:"";position:absolute;left:-3%;right:-3%;top:55%;height:2px;background:var(--ember);
+    content:"";position:absolute;left:-3%;right:-3%;top:55%;height:2px;background:var(--pink);
     transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.7,0,.2,1);
   }
   .titles.on li::after{transform:scaleX(1)}
-  .titles li:nth-child(2)::after{transition-delay:.15s}
-  .titles li:nth-child(3)::after{transition-delay:.3s}
-  .titles li:nth-child(4)::after{transition-delay:.45s}
-  .titles li:nth-child(5)::after{transition-delay:.6s}
+  .titles li:nth-child(3)::after{transition-delay:.15s}
+  .titles li:nth-child(5)::after{transition-delay:.3s}
+  .titles li:nth-child(7)::after{transition-delay:.45s}
+  .titles li:nth-child(9)::after{transition-delay:.6s}
   .titles li.sep{color:var(--edge-strong)}
   .titles li.sep::after{display:none}
   .remains{font-family:var(--font-display);font-style:italic;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1;color:var(--bone);margin:0;opacity:0;transform:translateY(12px);transition:opacity .8s 1s ease,transform .8s 1s ease}
   .titles.on + .remains{opacity:1;transform:none}
-  .remains em{color:var(--ember)}
+  .remains em{color:var(--sun)}
 
   /* method */
   .method{background:var(--ink-2);border-block:1px solid var(--edge);overflow:hidden}
@@ -210,42 +229,35 @@
   .proof{list-style:none;padding:0;margin:3rem 0 0;border-top:1px solid var(--edge)}
   .proof li{display:grid;grid-template-columns:2.6rem 1fr;gap:1rem;align-items:baseline;padding:1.35rem 0;border-bottom:1px solid var(--edge)}
   .proof .n{font-family:var(--font-mono);font-size:.75rem;color:var(--faint);letter-spacing:.1em}
-  .proof .t{font-family:var(--font-display);font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.1}
-  .proof li.mystic .t{font-style:italic;color:var(--ember)}
-  .proof li.mystic .n{color:var(--ember)}
-  .method-cta{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
-  .method-cta .note{color:var(--faint);font-size:.9rem}
+  .proof .t{font-family:var(--font-display);font-size:clamp(1.55rem,3.6vw,2.3rem);line-height:1.1}
+  .proof li.mystic .t{font-style:italic;color:var(--pink)}
+  .proof li.mystic .n{color:var(--pink)}
+  .method-cta{margin-top:2.75rem;display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center}
+  .method-cta .note{color:var(--faint);font-size:1rem}
 
   /* guide */
   .guide{
-    display:grid;gap:2rem;align-items:center;border:1px solid var(--edge);border-radius:22px;padding:clamp(1.5rem,5vw,3rem);
-    background:radial-gradient(90% 120% at 100% 0%,rgba(242,196,109,.12),transparent 60%),var(--ink);
+    display:grid;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--ink);
   }
-  @media(min-width:820px){.guide{grid-template-columns:auto 1fr auto}}
-  .book{
-    width:132px;aspect-ratio:3/4;border-radius:4px 10px 10px 4px;position:relative;
-    background:linear-gradient(160deg,#211c17,#0d0b09);border:1px solid var(--edge-strong);
-    box-shadow:inset 6px 0 0 rgba(255,255,255,.04),18px 22px 40px -12px rgba(0,0,0,.8);
-    display:flex;flex-direction:column;justify-content:space-between;padding:.9rem .8rem;transform:rotate(-4deg);
-  }
-  .book .t{font-family:var(--font-display);font-size:1.3rem;line-height:.95}
-  .book .t em{color:var(--ember)}
-  .book .s{font-family:var(--font-mono);font-size:.5rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
-  .guide h3{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,4.5vw,3rem);line-height:1;margin:.6rem 0 .6rem}
-  .guide h3 em{color:var(--ember)}
-  .guide p{margin:0;color:var(--muted);max-width:30rem}
+  @media(min-width:820px){.guide{grid-template-columns:minmax(260px,380px) 1fr}}
+  .guide .cover{background:#6FC4B9;display:flex;align-items:center;justify-content:center}
+  .guide .cover img{width:100%;height:100%;object-fit:cover;max-height:440px}
+  .guide .copy{padding:clamp(1.6rem,5vw,3rem);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .guide h3{font-family:var(--font-display);font-weight:400;font-size:clamp(2.1rem,4.5vw,3.1rem);line-height:1;margin:.7rem 0 .7rem}
+  .guide h3 em{color:var(--teal)}
+  .guide p{margin:0 0 1.75rem;color:var(--muted);max-width:30rem;font-size:clamp(1.12rem,1.9vw,1.25rem)}
 
   /* final cta */
-  .final{text-align:left;padding:clamp(6rem,14vw,11rem) 0;overflow:hidden}
+  .final{padding:clamp(6rem,14vw,11rem) 0;overflow:hidden}
   .final .eclipse{left:50%;right:auto;top:50%;transform:translate(-50%,-50%);width:min(140vw,980px);opacity:.55}
   .final .big{font-size:clamp(2.8rem,8.5vw,6.6rem);max-width:15ch}
   .final .body{margin-top:1.5rem}
   .final .btn{margin-top:2.5rem}
-  .fineprint{margin-top:1.25rem;color:var(--faint);font-size:.88rem}
+  .fineprint{margin-top:1.4rem;color:var(--faint);font-size:1rem}
 
   footer{border-top:1px solid var(--edge);padding:2.5rem 0 max(2.5rem,env(safe-area-inset-bottom))}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center}
-  footer p{margin:0;color:var(--faint);font-size:.85rem}
+  footer p{margin:0;color:var(--faint);font-size:1rem}
 
   /* reveal */
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -253,60 +265,60 @@
 
   /* ---------- consultation dialog ---------- */
   dialog{
-    padding:0;border:1px solid var(--edge-strong);border-radius:22px;background:var(--ink-2);color:var(--bone);
+    padding:0;border:1px solid var(--edge-strong);border-radius:14px;background:var(--ink-2);color:var(--bone);
     width:min(640px,calc(100vw - 1.5rem));max-height:calc(100svh - 1.5rem);overflow:auto;
-    box-shadow:0 40px 120px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,90,31,.08);
+    box-shadow:0 40px 120px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,79,154,.08);
   }
-  dialog::backdrop{background:rgba(5,4,3,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  dialog::backdrop{background:rgba(5,4,6,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   dialog[open]{animation:rise .45s cubic-bezier(.2,.7,.2,1)}
   @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
   .dlg-head{position:sticky;top:0;z-index:2;background:var(--ink-2);padding:1.3rem 1.5rem 1rem;border-bottom:1px solid var(--edge);display:flex;justify-content:space-between;align-items:center;gap:1rem}
   .steps{display:flex;gap:.35rem;flex:1;max-width:220px}
-  .steps i{flex:1;height:3px;border-radius:3px;background:var(--edge-strong);transition:background .3s ease}
-  .steps i.on{background:var(--ember)}
-  .x{background:none;border:1px solid var(--edge);color:var(--muted);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.1rem;line-height:1}
+  .steps i{flex:1;height:3px;border-radius:2px;background:var(--edge-strong);transition:background .3s ease}
+  .steps i.on{background:var(--sun)}
+  .x{background:none;border:1px solid var(--edge);color:var(--muted);width:38px;height:38px;border-radius:var(--radius);cursor:pointer;font-size:1rem;line-height:1}
   .x:hover{color:var(--bone);border-color:var(--bone)}
   form{padding:1.5rem}
   .step{display:none}
   .step.on{display:block;animation:fade .4s ease}
   @keyframes fade{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
   .step h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,5vw,2.5rem);line-height:1.02;margin:.4rem 0 .5rem}
-  .step h2 em{color:var(--ember)}
-  .step .hint{color:var(--muted);margin:0 0 1.4rem;font-size:.98rem}
-  .field{margin-bottom:1.1rem}
-  .field label,.field .q{display:block;font-size:.9rem;font-weight:500;margin-bottom:.45rem}
-  .field .opt{color:var(--faint);font-weight:400}
-  input[type=text],input[type=email],input[type=url],textarea,select{
-    width:100%;font:inherit;font-size:1rem;color:var(--bone);background:var(--ink);border:1px solid var(--edge-strong);
-    border-radius:12px;padding:.85rem .95rem;transition:border-color .2s ease,box-shadow .2s ease;appearance:none;-webkit-appearance:none;
+  .step h2 em{color:var(--pink)}
+  .step .hint{color:var(--muted);margin:0 0 1.4rem;font-size:1.1rem}
+  .step .hint a{color:var(--bone)}
+  .field{margin-bottom:1.15rem}
+  .field label,.field .q{display:block;font-size:1.02rem;font-weight:400;margin-bottom:.5rem}
+  .field .opt{color:var(--faint)}
+  input[type=text],input[type=email],textarea{
+    width:100%;font:inherit;font-weight:400;font-size:1.05rem;color:var(--bone);background:var(--ink);border:1px solid var(--edge-strong);
+    border-radius:var(--radius);padding:.85rem .95rem;transition:border-color .2s ease,box-shadow .2s ease;appearance:none;-webkit-appearance:none;
   }
   textarea{min-height:120px;resize:vertical;line-height:1.5}
-  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ember);box-shadow:0 0 0 3px rgba(255,90,31,.18)}
-  input::placeholder,textarea::placeholder{color:var(--faint)}
+  input:focus,textarea:focus{outline:none;border-color:var(--sun);box-shadow:0 0 0 3px rgba(247,224,74,.16)}
+  input::placeholder,textarea::placeholder{color:var(--faint);font-weight:300}
   .chips{display:flex;flex-wrap:wrap;gap:.5rem}
   .chip{position:relative}
   .chip input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
-  .chip span{display:inline-block;padding:.6rem .9rem;border:1px solid var(--edge-strong);border-radius:999px;font-size:.92rem;color:var(--muted);transition:all .2s ease;user-select:none}
-  .chip input:checked + span{background:var(--ember);border-color:var(--ember);color:var(--ink)}
-  .chip input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px}
+  .chip span{display:inline-block;padding:.6rem .9rem;border:1px solid var(--edge-strong);border-radius:var(--radius);font-size:1rem;font-weight:400;color:var(--muted);transition:all .15s ease;user-select:none}
+  .chip input:checked + span{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+  .chip input:focus-visible + span{outline:2px solid var(--pink);outline-offset:2px}
   .chip:hover span{border-color:var(--bone);color:var(--bone)}
   .chip input:checked:hover + span{color:var(--ink)}
   .row2{display:grid;gap:0 1rem}
   @media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
-  .err{color:var(--ember-soft);font-size:.88rem;min-height:1.2em;margin:.2rem 0 0}
-  .dlg-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--edge)}
-  .dlg-foot .btn{padding:.9rem 1.3rem}
+  .err{color:var(--pink);font-size:1rem;min-height:1.2em;margin:.2rem 0 0}
+  .dlg-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.5rem;padding:1.25rem 0 .3rem;border-top:1px solid var(--edge)}
+  .dlg-foot .btn{padding:.95rem 1.3rem}
   .back{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:.5rem 0}
   .back:hover{color:var(--bone)}
   .back[hidden]{display:block;visibility:hidden}
-  .done{text-align:left;padding:.5rem 0 1rem}
   .done .seal{width:64px;height:64px;margin-bottom:1.2rem}
 
-  /* small toast for not-yet-live links */
+  /* toast */
   .toast{
-    position:fixed;left:50%;bottom:max(1.25rem,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:80;
-    background:var(--bone);color:var(--ink);padding:.85rem 1.2rem;border-radius:14px;font-size:.95rem;max-width:calc(100vw - 2rem);
-    visibility:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s .4s;box-shadow:0 20px 50px -10px rgba(0,0,0,.6)
+    position:fixed;left:50%;bottom:max(1.25rem,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:80;visibility:hidden;
+    background:var(--bone);color:var(--ink);font-weight:400;padding:.9rem 1.2rem;border-radius:10px;font-size:1rem;max-width:calc(100vw - 2rem);
+    transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s .4s;box-shadow:0 20px 50px -10px rgba(0,0,0,.6)
   }
   .toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 
@@ -319,13 +331,16 @@
 </head>
 <body>
 
-<!-- reusable sigil: an eclipse with a crack of light -->
+<!-- sigil: an eclipse with a crack of light -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7E04A"/><stop offset=".5" stop-color="#FF4F9A"/><stop offset="1" stop-color="#6CCBBE"/>
+    </linearGradient>
     <symbol id="sigil" viewBox="0 0 48 48">
       <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/>
-      <circle cx="24" cy="24" r="14" fill="none" stroke="#FF5A1F" stroke-width="2"/>
-      <circle cx="27" cy="22" r="13" fill="#0B0A09"/>
+      <circle cx="24" cy="24" r="14" fill="none" stroke="url(#sg)" stroke-width="2.2"/>
+      <circle cx="27" cy="22" r="13" fill="#0B0A0C"/>
       <path d="M24 3v8M24 37v8M3 24h8M37 24h8" stroke="currentColor" stroke-width="1.5" opacity=".45"/>
     </symbol>
   </defs>
@@ -336,7 +351,7 @@
     <svg class="sigil"><use href="#sigil"/></svg>
     Midlife Mystic
   </a>
-  <button class="btn btn-primary" data-consult><span class="long">Request a consultation</span><span class="short">Let's talk</span><span class="arrow" aria-hidden="true">→</span></button>
+  <button class="btn" data-consult><span class="long">Request a consultation</span><span class="short">Let’s talk</span><span class="arrow" aria-hidden="true">→</span></button>
 </header>
 
 <main id="top">
@@ -345,11 +360,11 @@
   <section class="hero">
     <div class="eclipse" aria-hidden="true"><div class="corona"></div><div class="ring"></div><div class="void"></div></div>
     <div class="wrap hero-inner">
-      <p class="mono">Midlife Mystic &nbsp;/&nbsp; a marketing practice</p>
+      <p class="mono">A new approach to marketing</p>
       <h1 class="balance">We help <em>artists</em> with <span class="strike">marketing.</span></h1>
-      <p class="sub pretty">Marketing is the most superficial layer of your work. <b>The thing is, if you're an artist, nothing about your work is superficial.</b> We close that gap, so the world finally sees what you actually made.</p>
+      <p class="sub pretty">Marketing is the most superficial layer of your work. <b>The thing is, if you’re an artist, nothing about your work is superficial.</b> We close that gap, so the world finally sees what you actually made.</p>
       <div class="ctas">
-        <button class="btn btn-primary btn-lg" data-consult>Request a consultation <span class="arrow" aria-hidden="true">→</span></button>
+        <button class="btn btn-lg" data-consult>Request a consultation <span class="arrow" aria-hidden="true">→</span></button>
         <a class="btn btn-ghost btn-lg" href="#method">Learn the Mystic Method, free</a>
       </div>
     </div>
@@ -377,7 +392,7 @@
       <div class="label reveal"><span class="mono num">01</span><span class="mono">Who we work with</span><span class="rule"></span></div>
       <h2 class="big balance reveal">If nothing about your work is superficial, we consider you an <em>artist.</em></h2>
       <div class="body reveal">
-        <p>Painter or founder. Filmmaker or physician. A studio of one or a company of four thousand. If you make something that comes from somewhere real, and it deserves to reach more people than it does, <strong>we'd be honored to help you have a bigger impact.</strong></p>
+        <p>Painter or founder. Filmmaker or physician. A studio of one or a company of four thousand. If you make something that comes from somewhere real, and it deserves to reach more people than it does, <strong>we’d be honored to help you have a bigger impact.</strong></p>
       </div>
       <div class="definition reveal" aria-label="Definition of artist">
         <span class="word">artist</span><span class="pos">noun</span>
@@ -393,18 +408,19 @@
   <!-- ============ 02 THE EDGE ============ -->
   <section class="block edge-section">
     <div class="wrap">
-      <div class="label reveal"><span class="mono num">02</span><span class="mono">The moment we're in</span><span class="rule"></span></div>
+      <div class="label reveal"><span class="mono num">02</span><span class="mono">The moment we’re in</span><span class="rule"></span></div>
       <div class="two">
-        <h2 class="big balance reveal">Let's not pretend everything is <em>fine.</em></h2>
+        <h2 class="big balance reveal">Let’s not pretend everything is <em>fine.</em></h2>
         <div class="body reveal">
-          <p>We're living through a genuinely critical time. The worries are real. Be loudly optimistic and you sound delusional. Panic and you sound like everyone else.</p>
-          <p><strong>The narrow path between the two is the most honest place to stand, and the hardest place to market from.</strong> That's where we work.</p>
+          <p>We’re living through a genuinely critical time. The worries are real. Be loudly optimistic and you sound delusional. Panic and you sound like everyone else.</p>
+          <p><strong>The narrow path between the two is the most honest place to stand, and the hardest place to market from.</strong> That’s where we work.</p>
         </div>
       </div>
-      <div class="poles">
-        <div class="pole dim reveal"><span class="mono">Too far one way</span><h3>Toxic optimism</h3><p>Sunshine and butterflies. Out of touch. Nobody believes it, including you.</p></div>
-        <div class="pole lit reveal"><span class="mono ember">Where we work</span><h3>A frightening, <em>thrilling</em> time to be alive</h3><p>Hope that has looked straight at the hard stuff. A mission people can believe in because it doesn't flinch.</p></div>
-        <div class="pole dim reveal"><span class="mono">Too far the other</span><h3>Doom</h3><p>True, maybe. But it doesn't move anyone anywhere except the couch.</p></div>
+      <!-- the whole grid reveals as one, so its divider color never shows through -->
+      <div class="poles reveal">
+        <div class="pole dim"><span class="mono">Too far one way</span><h3>Toxic optimism</h3><p>Sunshine and butterflies. Out of touch. Nobody believes it, including you.</p></div>
+        <div class="pole lit"><span class="mono sun">Where we work</span><h3>A frightening, <em>thrilling</em> time to be alive</h3><p>Hope that has looked straight at the hard stuff. A mission people can believe in because it doesn’t flinch.</p></div>
+        <div class="pole dim"><span class="mono">Too far the other</span><h3>Doom</h3><p>It might even be true. But it doesn’t help us build a better world.</p></div>
       </div>
     </div>
   </section>
@@ -418,12 +434,12 @@
         <figcaption class="mono">Steve Jobs, 1997</figcaption>
       </figure>
       <div class="body reveal">
-        <p>Somewhere along the way that got lost. Marketing turned into funnels, hacks and impressions. We think it's still what it always was: <strong>a vehicle that can quite literally change the world.</strong></p>
+        <p>Somewhere along the way that got lost. Marketing turned into funnels, hacks and impressions. We think it’s still what it always was: <strong>a vehicle that can quite literally change the world.</strong></p>
       </div>
-      <div class="truths">
-        <div class="truth reveal"><span class="mono ember">i.</span><h3>Branding is a superpower.</h3><p>It tells people who you are before you say a word, and who you're for.</p></div>
-        <div class="truth reveal"><span class="mono ember">ii.</span><h3>People follow values, not volume.</h3><p>The right people don't come for what you say. They come because they share what you care about.</p></div>
-        <div class="truth reveal"><span class="mono ember">iii.</span><h3>Depth is the strategy.</h3><p>Your deeper cut, the part you're scared to show, is usually the most marketable thing you have.</p></div>
+      <div class="truths reveal">
+        <div class="truth"><span class="mono sun">i.</span><h3>Branding is a superpower.</h3><p>It tells people who you are before you say a word, and who you’re for.</p></div>
+        <div class="truth"><span class="mono sun">ii.</span><h3>People follow values, not volume.</h3><p>The right people don’t come for what you say. They come because they share what you care about.</p></div>
+        <div class="truth"><span class="mono sun">iii.</span><h3>Depth is the strategy.</h3><p>Your deeper cut, the part you’re scared to show, is usually the most marketable thing you have.</p></div>
       </div>
     </div>
   </section>
@@ -432,21 +448,26 @@
   <section class="block edge-section">
     <div class="wrap">
       <div class="label reveal"><span class="mono num">04</span><span class="mono">A note from the founder</span><span class="rule"></span></div>
-      <ul class="titles" id="titles" aria-label="Former titles">
-        <li>Designer</li><li class="sep">/</li>
-        <li>Animator</li><li class="sep">/</li>
-        <li>Art Director</li><li class="sep">/</li>
-        <li>Creative Leader</li><li class="sep">/</li>
-        <li>Design Manager, Tesla</li>
-      </ul>
-      <p class="remains">What's left is the <em>mission.</em></p>
-      <div class="two" style="margin-top:3rem">
+      <div class="founder-top">
+        <div class="portrait reveal"><img src="avatar.jpg" alt="The Midlife Mystic: a psychedelic portrait in round sunglasses" width="800" height="800" loading="lazy"></div>
+        <div>
+          <ul class="titles" id="titles" aria-label="Former titles">
+            <li>Designer</li><li class="sep">/</li>
+            <li>Animator</li><li class="sep">/</li>
+            <li>Art Director</li><li class="sep">/</li>
+            <li>Creative Leader</li><li class="sep">/</li>
+            <li>Design Manager</li>
+          </ul>
+          <p class="remains">What’s left is the <em>mission.</em></p>
+        </div>
+      </div>
+      <div class="two flow" style="margin-top:2.5rem">
         <div class="body reveal">
-          <p>For 25 years I've worked with creative people across every kind of industry. Along the way I learned what really stands in the way of individuals and companies having a more positive impact with their work. Spoiler: it's rarely the work.</p>
-          <p>My focus has always been on making the world better, which is why I took my last role as a design manager at Tesla. <strong>I ultimately realized I'd been seduced by the allure of a big, seemingly innovative brand.</strong></p>
+          <p>For 25 years I’ve worked with creative people across every kind of industry. Along the way I learned what really stands in the way of individuals and companies having a more positive impact with their work. Spoiler: it’s rarely the work.</p>
+          <p>My focus has always been on making the world better, which is why I took my last role as a design manager at Tesla. <strong>I ultimately realized I’d been seduced by the allure of a big, seemingly innovative brand.</strong></p>
         </div>
         <div class="body reveal">
-          <p>So I let the titles go. Midlife Mystic is being born the way most real things are: through a kind of ego death. What's left is a small team, a method, and a simple conviction.</p>
+          <p>So I let the titles go. Midlife Mystic is being born the way most real things are: through a kind of ego death. What’s left is a small team, a method, and a simple conviction.</p>
           <p><strong>The people doing meaningful work deserve marketing as good as their work.</strong> We help them get it.</p>
         </div>
       </div>
@@ -460,14 +481,14 @@
       <div class="label reveal"><span class="mono num">05</span><span class="mono">How we work</span><span class="rule"></span></div>
       <div class="two">
         <h2 class="big balance reveal">The <em>Mystic Method.</em></h2>
-        <div class="body reveal"><p>Our proprietary methodology for helping you get outstanding results. It's a process that has been pressure-tested at every scale, and then pushed somewhere most agencies won't go.</p></div>
+        <div class="body reveal"><p>Our proprietary methodology for helping you get outstanding results. It’s been pressure-tested at every scale, and then pushed somewhere most agencies won’t go.</p></div>
       </div>
       <ol class="proof">
         <li class="reveal"><span class="n">01</span><span class="t">Helped build an early-stage startup to a $1&nbsp;billion acquisition.</span></li>
-        <li class="reveal"><span class="n">02</span><span class="t">Led creative campaigns for the world's biggest clients that went viral around the world.</span></li>
-        <li class="reveal"><span class="n">03</span><span class="t">Shipped products at some of the world's biggest companies.</span></li>
+        <li class="reveal"><span class="n">02</span><span class="t">Led creative campaigns for the world’s biggest brands.</span></li>
+        <li class="reveal"><span class="n">03</span><span class="t">Shipped products at the world’s biggest companies.</span></li>
         <li class="reveal"><span class="n">04</span><span class="t">Taught at Stanford University.</span></li>
-        <li class="reveal mystic"><span class="n">05</span><span class="t">And it borrows from mysticism. Yes, really.</span></li>
+        <li class="reveal mystic"><span class="n">05</span><span class="t">And it incorporates mysticism.</span></li>
       </ol>
       <div class="method-cta reveal">
         <a class="btn btn-ghost btn-lg" href="#" data-video>▶&nbsp; Learn the Mystic Method, free</a>
@@ -480,17 +501,13 @@
   <section class="block" style="padding-bottom:0">
     <div class="wrap">
       <div class="guide reveal">
-        <div class="book" aria-hidden="true">
-          <span class="s">Free guide</span>
-          <span class="t">Market like a <em>Mystic</em></span>
-          <span class="s">Midlife Mystic</span>
-        </div>
-        <div>
+        <div class="cover"><img src="guide-book.jpg" alt="Market Like a Mystic: A Guide for Artists, a turquoise hardcover book with yellow type" width="720" height="900" loading="lazy"></div>
+        <div class="copy">
           <span class="mono">Not ready to talk? Start here.</span>
           <h3>Market Like a <em>Mystic.</em></h3>
-          <p>Our free guide to marketing from the deepest layer of your work, not the shallowest.</p>
+          <p>Our free guide for artists on marketing from the deepest layer of your work, not the shallowest.</p>
+          <a class="btn btn-ghost" href="#" data-guide>Get the free guide <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-        <a class="btn btn-ghost" href="#" data-guide>Get the free guide <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -502,9 +519,9 @@
       <p class="mono reveal">The invitation</p>
       <h2 class="big balance reveal">Your mission deserves a <em>bigger audience.</em></h2>
       <div class="body reveal">
-        <p>Request a consultation and tell us what you're building. If we think we can help you reach more people, we'll set up a conversation about how.</p>
+        <p>Request a consultation and tell us what you’re building. If we think we can help you reach more people, we’ll set up a conversation about how.</p>
       </div>
-      <button class="btn btn-primary btn-lg reveal" data-consult>Request a consultation <span class="arrow" aria-hidden="true">→</span></button>
+      <div class="reveal"><button class="btn btn-lg" data-consult>Request a consultation <span class="arrow" aria-hidden="true">→</span></button></div>
       <p class="fineprint reveal">We take on a small number of clients at a time. Takes about two minutes.</p>
     </div>
   </section>
@@ -513,7 +530,7 @@
 <footer>
   <div class="wrap">
     <a class="wordmark" href="#top"><svg class="sigil"><use href="#sigil"/></svg>Midlife Mystic</a>
-    <p>Marketing for artists. And by artists, we mean you.</p>
+    <p>Marketing for artists.</p>
   </div>
 </footer>
 
@@ -525,7 +542,6 @@
     <button class="x" type="button" data-close aria-label="Close">✕</button>
   </div>
   <form id="form" novalidate>
-    <!-- step 1 -->
     <div class="step on" data-step="1">
       <span class="mono">Consultation request</span>
       <h2 id="dlg-title">First, <em>who are you?</em></h2>
@@ -540,7 +556,6 @@
       </div>
     </div>
 
-    <!-- step 2 -->
     <div class="step" data-step="2">
       <span class="mono">Consultation request</span>
       <h2>Tell us about <em>the work.</em></h2>
@@ -570,30 +585,27 @@
       </div>
     </div>
 
-    <!-- step 3 -->
     <div class="step" data-step="3">
       <span class="mono">Consultation request</span>
       <h2>And the <em>mission?</em></h2>
       <p class="hint">What are you trying to change, and who do you need to reach to do it?</p>
       <div class="field"><label for="f-mission">Your mission, in your own words</label><textarea id="f-mission" name="mission" required placeholder="Be as honest as you like. Weird is welcome."></textarea></div>
-      <div class="field"><label for="f-block">What's in the way right now? <span class="opt">(optional)</span></label><textarea id="f-block" name="obstacle" style="min-height:90px"></textarea></div>
+      <div class="field"><label for="f-block">What’s in the way right now? <span class="opt">(optional)</span></label><textarea id="f-block" name="obstacle" style="min-height:90px"></textarea></div>
       <div class="field"><label for="f-src">How did you find us? <span class="opt">(optional)</span></label><input id="f-src" name="source" type="text" placeholder="Instagram, TikTok, a friend…"></div>
-      <!-- honeypot -->
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     </div>
 
-    <!-- done -->
     <div class="step done" data-step="done">
       <svg class="seal" viewBox="0 0 48 48" aria-hidden="true"><use href="#sigil"/></svg>
       <h2>Received. <em>Thank you.</em></h2>
-      <p class="hint">We read every request personally. If it feels like a fit, you'll hear from us within a few days to set up a time to talk.</p>
+      <p class="hint">We read every request personally. If it feels like a fit, you’ll hear from us within a few days to set up a time to talk.</p>
       <p class="hint">In the meantime, <a href="#" data-video>learn the Mystic Method</a>.</p>
     </div>
 
     <p class="err" id="err" role="alert"></p>
     <div class="dlg-foot" id="foot">
       <button type="button" class="back" id="back" hidden>← Back</button>
-      <button type="submit" class="btn btn-primary" id="next">Continue <span class="arrow" aria-hidden="true">→</span></button>
+      <button type="submit" class="btn" id="next">Continue <span class="arrow" aria-hidden="true">→</span></button>
     </div>
   </form>
 </dialog>
@@ -602,20 +614,22 @@
 
 <script>
 /* ------------------------------------------------------------------
-   SETTINGS: fill these in to go live.
+   SETTINGS
    FORM_ENDPOINT: where consultation requests are sent. Any service that
-     accepts a JSON POST works (Formspree, Basin, a Cloudflare Worker…).
-     e.g. "https://formspree.io/f/xxxxxxx"
-   VIDEO_URL: the "Learn the Mystic Method" video.
-   GUIDE_URL: the Market Like a Mystic guide sign-up.
-   Until a URL is set, its button shows a friendly "coming soon" note.
+     accepts a JSON POST works (Formspree, Basin, a Cloudflare Worker…),
+     e.g. "https://formspree.io/f/xxxxxxx". Until it’s set, requests are
+     NOT sent anywhere.
+   VIDEO_URL: the “Learn the Mystic Method” video. Until it’s set, the
+     button shows a “dropping soon” note.
+   GUIDE_URL: the Market Like a Mystic guide.
 ------------------------------------------------------------------- */
 const FORM_ENDPOINT = "";
 const VIDEO_URL = "";
-const GUIDE_URL = "";
+const GUIDE_URL = "https://mysticmethod.com/guide";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const dlg = $("#dlg"), form = $("#form"), err = $("#err");
 
 /* nav background on scroll */
 const nav = $("#nav");
@@ -632,23 +646,29 @@ $$(".reveal, #titles").forEach(el => io.observe(el));
 let toastT;
 function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.classList.add("on");
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3200);
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3400);
 }
 
-/* video + guide links */
-function wire(sel, url, soon) {
+/* video + guide links: always close the consultation dialog first */
+function wire(sel, url, soon, fallbackTarget) {
   $$(sel).forEach(a => {
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-    else a.addEventListener("click", e => { e.preventDefault(); toast(soon); });
+    a.addEventListener("click", e => {
+      if (dlg.open) dlg.close();
+      if (url) return;
+      e.preventDefault();
+      if (fallbackTarget) $(fallbackTarget).scrollIntoView({ behavior: "smooth" });
+      toast(soon);
+    });
   });
 }
-wire("[data-video]", VIDEO_URL, "The Mystic Method video is dropping soon. Follow along so you don't miss it.");
+wire("[data-video]", VIDEO_URL, "The Mystic Method video is dropping soon. Follow along so you don’t miss it.", "#method");
 wire("[data-guide]", GUIDE_URL, "Market Like a Mystic is almost ready. Check back very soon.");
 
 /* ---------------- consultation dialog ---------------- */
-const dlg = $("#dlg"), form = $("#form"), err = $("#err");
 const steps = ["1", "2", "3"];
-let cur = 0;
+let cur = 0, sent = false;
+const ARROW = '<span class="arrow" aria-hidden="true">→</span>';
 
 function show(i) {
   cur = i;
@@ -656,9 +676,7 @@ function show(i) {
   $$(".steps i", dlg).forEach((b, k) => b.classList.toggle("on", k <= i));
   $("#stepcount").textContent = `${i + 1} / ${steps.length}`;
   $("#back").hidden = i === 0;
-  $("#next").innerHTML = i === steps.length - 1
-    ? 'Send request <span class="arrow" aria-hidden="true">→</span>'
-    : 'Continue <span class="arrow" aria-hidden="true">→</span>';
+  $("#next").innerHTML = (i === steps.length - 1 ? "Send request " : "Continue ") + ARROW;
   err.textContent = "";
   const first = $(`.step[data-step="${steps[i]}"] input, .step[data-step="${steps[i]}"] textarea`, form);
   if (first && matchMedia("(pointer:fine)").matches) first.focus({ preventScroll: true });
@@ -666,16 +684,15 @@ function show(i) {
 }
 
 function finish() {
+  sent = true;
   $$(".step", form).forEach(s => s.classList.toggle("on", s.dataset.step === "done"));
   $$(".steps i", dlg).forEach(b => b.classList.add("on"));
   $("#stepcount").textContent = "Sent";
   $("#foot").style.display = "none"; err.textContent = "";
-  wire("#dlg [data-video]", VIDEO_URL, "The Mystic Method video is dropping soon.");
 }
 
 $$("[data-consult]").forEach(b => b.addEventListener("click", () => {
-  if ($('.step[data-step="done"]').classList.contains("on")) { /* already sent */ }
-  else show(cur);
+  if (!sent) show(cur);
   dlg.showModal();
 }));
 $("[data-close]").addEventListener("click", () => dlg.close());
@@ -690,7 +707,7 @@ function validStep(i) {
     } else if (!el.value.trim()) {
       err.textContent = "A couple of things are still blank."; el.focus(); return false;
     } else if (el.type === "email" && !/^\S+@\S+\.\S+$/.test(el.value.trim())) {
-      err.textContent = "That email doesn't look quite right."; el.focus(); return false;
+      err.textContent = "That email doesn’t look quite right."; el.focus(); return false;
     }
   }
   return true;
