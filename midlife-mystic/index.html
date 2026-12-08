@@ -150,14 +150,21 @@
   .val.v1 .dot{background:var(--sun)}
   .val.v2 .dot{background:var(--pink)}
   .val.v3 .dot{background:var(--teal)}
-  .val .toggle{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-size:1.3rem;font-weight:300;line-height:1;transition:transform .35s ease,background .2s ease;color:var(--muted)}
-  details.val[open] .toggle{transform:rotate(45deg);background:var(--card)}
-  .val .inside{padding:0 0 1.9rem;animation:open .45s ease}
-  @keyframes open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .val .toggle{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-size:1.3rem;font-weight:300;line-height:1;transition:transform .7s cubic-bezier(.22,1,.36,1),background .5s ease,color .5s ease,border-color .5s ease;color:var(--muted)}
+  details.val.is-open .toggle{transform:rotate(135deg);background:var(--card);color:var(--ink);border-color:transparent}
+  .val .dot{transition:box-shadow .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+  details.val.is-open .dot{transform:scale(1.15)}
+  details.val.v1.is-open .dot{box-shadow:0 0 0 6px rgba(255,212,59,.16),0 0 18px rgba(255,212,59,.45)}
+  details.val.v2.is-open .dot{box-shadow:0 0 0 6px rgba(255,79,154,.16),0 0 18px rgba(255,79,154,.45)}
+  details.val.v3.is-open .dot{box-shadow:0 0 0 6px rgba(46,196,182,.16),0 0 18px rgba(46,196,182,.45)}
+  .val h3{transition:letter-spacing .8s cubic-bezier(.22,1,.36,1)}
+  details.val.is-open h3{letter-spacing:-.005em}
+  .val .inside{padding:0 0 1.9rem}
   .val .inside p{font-size:1.12rem}
   .val .inside .why{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-style:italic;font-weight:300;font-size:1.35rem;line-height:1.4}
   .val .pillar{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
   .journey{width:100%;max-width:400px;margin:.4rem 0 1.4rem}
+  .journey circle,.journey text{transform-box:fill-box;transform-origin:center}
   .journey text{font-family:var(--font-hand);font-size:20px;fill:var(--clay)}
   .journey .path{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 6}
   .vals-note{margin-top:1.6rem;color:var(--muted);font-size:1.05rem}
@@ -496,9 +503,53 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
 $$(".reveal").forEach(el => io.observe(el));
 
-$$("details.val").forEach(d => d.addEventListener("toggle", () => {
-  if (d.open) $$("details.val").forEach(o => { if (o !== d) o.open = false; });
-}));
+/* values: graceful open and close */
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const EASE_OUT = "cubic-bezier(.22,1,.36,1)";
+const EASE_IN = "cubic-bezier(.55,0,.45,1)";
+function expand(d) {
+  const inside = d.querySelector(".inside");
+  if (d._anim) d._anim.cancel();
+  d.open = true; d.classList.add("is-open");
+  if (reduceMotion) return;
+  const h = inside.offsetHeight;
+  inside.style.overflow = "hidden";
+  const a = d._anim = inside.animate(
+    [{ height: "0px", opacity: 0 }, { height: h + "px", opacity: 1 }],
+    { duration: 750, easing: EASE_OUT });
+  a.onfinish = () => { inside.style.overflow = ""; d._anim = null; };
+  /* each line drifts up out of a soft blur, one after another */
+  [...inside.children].forEach((c, i) => c.animate(
+    [{ opacity: 0, transform: "translateY(14px)", filter: "blur(4px)" },
+     { opacity: 1, transform: "none", filter: "blur(0)" }],
+    { duration: 900, delay: 140 + i * 110, easing: EASE_OUT, fill: "backwards" }));
+  /* the journey drawing: its dots and words appear along the path */
+  $$(".journey circle, .journey text", inside).forEach((el, i) => el.animate(
+    [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1)" }],
+    { duration: 700, delay: 420 + (i % 3) * 220, easing: EASE_OUT, fill: "backwards" }));
+  const path = $(".journey .path", inside);
+  if (path) path.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1100, delay: 360, easing: "ease", fill: "backwards" });
+}
+function collapse(d) {
+  const inside = d.querySelector(".inside");
+  if (d._anim) d._anim.cancel();
+  d.classList.remove("is-open");
+  if (reduceMotion) { d.open = false; return; }
+  const h = inside.offsetHeight;
+  inside.style.overflow = "hidden";
+  const a = d._anim = inside.animate(
+    [{ height: h + "px", opacity: 1, filter: "blur(0)" }, { height: "0px", opacity: 0, filter: "blur(3px)" }],
+    { duration: 520, easing: EASE_IN });
+  a.onfinish = () => { d.open = false; inside.style.overflow = ""; d._anim = null; };
+}
+$$("details.val").forEach(d => {
+  d.querySelector("summary").addEventListener("click", e => {
+    e.preventDefault();
+    if (d.classList.contains("is-open")) { collapse(d); return; }
+    $$("details.val.is-open").forEach(o => { if (o !== d) collapse(o); });
+    expand(d);
+  });
+});
 
 /* signs slider */
 const track = $("#track"), slides = $$(".sign", track), dots = $("#dots");
