@@ -3,559 +3,410 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Midlife Mystic: midlife isn’t a crisis, it’s an awakening. A return to our true nature, and the time to do our best work.">
-<meta name="theme-color" content="#F6EEDD">
-<meta property="og:title" content="Midlife Mystic: midlife isn’t a crisis. It’s an awakening.">
-<meta property="og:description" content="If you haven’t done your best work yet, congratulations. You’re right where you’re meant to be.">
+<meta name="description" content="Midlife Mystic: midlife isn’t the end of something. It’s a homecoming, and the time to do our best work.">
+<meta name="theme-color" content="#F4EDE2">
+<meta property="og:title" content="Midlife Mystic">
+<meta property="og:description" content="Midlife isn’t the end of something. It’s a homecoming.">
 <meta property="og:image" content="https://midlife-mystic.com/avatar.jpg">
 <meta property="og:url" content="https://midlife-mystic.com/">
 <link rel="canonical" href="https://midlife-mystic.com/">
-<title>Midlife Mystic: midlife isn’t a crisis. It’s an awakening.</title>
+<title>Midlife Mystic</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Jost:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Jost:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --paper:#F6EEDD;
-    --ink:#1B1420;
-    --muted:#5E5361;
-    --sun:#FFD93B;
-    --pink:#FF4F9A;
-    --teal:#2EC4B6;
-    --tang:#FF7A2E;
-    --violet:#6B4BFF;
+    --linen:#F4EDE2;
+    --linen-2:#EBE1D2;
+    --card:#FBF7F0;
+    --ink:#2E2622;
+    --muted:#6E625A;
+    --soft:#9A8D83;
+    --rule:rgba(46,38,34,.14);
+    --clay:#B85C3C;
+    --rose:#EBC3B6;
+    --ochre:#EED7A4;
+    --sage:#D3DBC7;
+    --plum:#DCCAD3;
+    --peach:#F0CDB8;
     --font-display:"Fraunces",Georgia,serif;
     --font-body:"Jost","Futura","Century Gothic",system-ui,sans-serif;
-    --font-mono:"Geist Mono",ui-monospace,Menlo,monospace;
-    --pad:clamp(1.25rem,5vw,3rem);
-    --max:1160px;
-    --line:2.5px solid var(--ink);
-    --groovy:"SOFT" 100,"WONK" 1;
+    --font-hand:"Caveat","Bradley Hand",cursive;
+    --pad:clamp(1.4rem,6vw,3rem);
+    --read:640px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  html,body{margin:0;background:var(--paper);overflow-x:clip}
-  body{color:var(--ink);font-family:var(--font-body);font-weight:300;font-size:1.2rem;line-height:1.6;-webkit-font-smoothing:antialiased}
-  ::selection{background:var(--pink);color:var(--paper)}
+  html,body{margin:0;background:var(--linen);overflow-x:clip}
+  body{color:var(--ink);font-family:var(--font-body);font-weight:300;font-size:1.2rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--rose)}
   a{color:inherit}
   img{max-width:100%;display:block}
   body::after{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.16;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.11;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.18 0 0 0 0 0.12 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-  .mono{font-family:var(--font-mono);font-weight:500;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase}
+  .read{max-width:var(--read);margin:0 auto;padding:0 var(--pad)}
+  .wide{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
+  .label{display:block;font-size:.78rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-bottom:1.2rem}
+  h1,h2,h3{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:350;letter-spacing:-.015em;margin:0}
+  h1 em,h2 em,h3 em{font-style:italic;font-weight:300}
+  h2{font-size:clamp(2.1rem,6vw,3.3rem);line-height:1.08}
+  p{margin:0 0 1.2rem}
+  .muted{color:var(--muted)}
   .balance{text-wrap:balance}
-  .display{font-family:var(--font-display);font-variation-settings:var(--groovy)}
 
-  /* ---------- buttons ---------- */
   .btn{
-    --bg:var(--sun);--fg:var(--ink);--sh:var(--ink);
-    display:inline-flex;align-items:center;justify-content:center;gap:.6em;
-    font:600 1.05rem/1 var(--font-body);letter-spacing:.01em;text-decoration:none;cursor:pointer;
-    padding:1.05rem 1.45rem;border-radius:12px;border:2.5px solid var(--sh);background:var(--bg);color:var(--fg);
-    box-shadow:4px 4px 0 var(--sh);transition:transform .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent;
+    display:inline-flex;align-items:center;gap:.6em;font:400 1.05rem/1 var(--font-body);letter-spacing:.01em;text-decoration:none;cursor:pointer;
+    padding:1rem 1.4rem;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--linen);
+    transition:background .25s ease,border-color .25s ease;-webkit-tap-highlight-color:transparent;
   }
-  .btn:hover{transform:translate(-1px,-1px) rotate(-.6deg);box-shadow:6px 6px 0 var(--sh)}
-  .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--sh)}
-  .btn:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
-  .btn .arrow{transition:transform .2s ease}
-  .btn:hover .arrow{transform:translateX(3px)}
-  .btn-paper{--bg:var(--paper)}
-  .btn-ink{--bg:var(--ink);--fg:var(--paper)}
-  .btn-pink{--bg:var(--pink)}
-  .btn-lg{padding:1.2rem 1.7rem;font-size:1.12rem}
-  .on-dark .btn{--sh:var(--paper)}
+  .btn:hover{background:var(--clay);border-color:var(--clay)}
+  .btn:focus-visible,.link:focus-visible{outline:2px solid var(--clay);outline-offset:4px}
+  .link{display:inline-flex;align-items:center;gap:.5em;font-weight:400;text-decoration:none;color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .2s ease}
+  .link:hover{color:var(--clay)}
+  .link .arrow,.btn .arrow{transition:transform .25s ease}
+  .link:hover .arrow,.btn:hover .arrow{transform:translateX(3px)}
 
-  /* ---------- nav ---------- */
-  .nav{
-    position:fixed;inset:0 0 auto 0;z-index:50;padding:max(.85rem,env(safe-area-inset-top)) var(--pad) .85rem;
-    display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:2.5px solid transparent;transition:background .3s ease,border-color .3s ease;
-  }
-  .nav.scrolled{background:rgba(246,238,221,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--ink)}
-  .wordmark{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:800;font-style:italic;font-size:1.35rem;letter-spacing:-.01em;line-height:1}
-  .wordmark .dot{width:26px;height:26px;flex:none}
-  .nav .btn{padding:.7rem 1rem;font-size:.95rem;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
-  .wordmark{white-space:nowrap}
-  @media(max-width:360px){.nav .btn .arrow{display:none}.wordmark .dot{display:none}}
-  @media(max-width:420px){.wordmark{font-size:1.15rem}.wordmark .dot{width:22px;height:22px}.nav .btn{padding:.65rem .8rem;font-size:.88rem}}
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:max(1rem,env(safe-area-inset-top)) var(--pad) 1rem;display:flex;justify-content:space-between;align-items:center;transition:background .4s ease,box-shadow .4s ease}
+  .nav.scrolled{background:rgba(244,237,226,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--rule)}
+  .wordmark{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-style:italic;font-weight:400;font-size:1.3rem;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:.55rem}
+  .wordmark .sun{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#F2C76E,#D98A4E);box-shadow:0 0 0 4px rgba(217,138,78,.16)}
+  .nav .link{font-size:1rem;white-space:nowrap}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;padding:clamp(7rem,15vh,9rem) 0 clamp(4.5rem,9vw,6.5rem)}
-  .hero .grid{display:grid;gap:3rem;align-items:center}
-  @media(min-width:960px){.hero .grid{grid-template-columns:1.3fr 1fr;gap:4rem}}
-  .kicker{display:inline-flex;align-items:center;gap:.6rem;background:var(--ink);color:var(--paper);padding:.5rem .8rem;border-radius:8px;transform:rotate(-1.5deg)}
-  .kicker i{width:8px;height:8px;border-radius:50%;background:var(--sun);display:block;animation:blink 1.6s ease-in-out infinite}
-  @keyframes blink{50%{background:var(--pink)}}
-  .hero h1{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:850;font-size:clamp(3.2rem,11vw,8rem);line-height:.9;letter-spacing:-.035em;margin:1.4rem 0 0}
-  .hero h1 .soft{font-style:italic;font-weight:400;color:var(--violet)}
-  .hl{position:relative;display:inline-block;z-index:0;padding:0 .08em}
-  .hl::before{content:"";position:absolute;z-index:-1;left:-.04em;right:-.06em;top:.12em;bottom:.02em;background:var(--pink);border-radius:.18em;transform:rotate(-2.5deg) scaleX(0);transform-origin:left;animation:swipe .7s .6s cubic-bezier(.7,0,.2,1) forwards}
-  @keyframes swipe{to{transform:rotate(-2.5deg) scaleX(1)}}
-  .hero .sub{max-width:35rem;margin:1.8rem 0 0;font-size:clamp(1.2rem,2.5vw,1.4rem);line-height:1.55;color:var(--muted)}
-  .hero .sub b{display:block;margin-top:1rem;color:var(--ink);font-weight:500}
-  .hero .ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
-  @media(max-width:520px){.hero .ctas .btn{width:100%}}
+  .hero{padding:clamp(7.5rem,18vh,10rem) 0 clamp(4rem,10vw,6rem);position:relative}
+  .hero .glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 75% 20%,rgba(238,215,164,.55),transparent 70%),radial-gradient(50% 40% at 10% 70%,rgba(235,195,182,.45),transparent 70%)}
+  .hero-grid{display:grid;gap:3.2rem;align-items:center}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:4.5rem}}
+  .hero h1{font-size:clamp(2.8rem,8.4vw,5.4rem);line-height:1.02;margin:0 0 1.6rem}
+  .hero h1 em{color:var(--clay)}
+  .hero .intro{font-size:clamp(1.18rem,2.3vw,1.32rem);color:var(--muted);max-width:33rem}
+  .hero .intro strong{color:var(--ink);font-weight:400}
+  .hero .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 1.8rem;margin-top:2rem}
+  .arch{position:relative;justify-self:center;width:min(78%,360px)}
+  .arch .frame{border-radius:999px 999px 18px 18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -30px rgba(46,38,34,.45);border:8px solid var(--card)}
+  .arch img{width:100%;height:100%;object-fit:cover}
+  .arch .note{position:absolute;left:-8%;bottom:-1.4rem;font-family:var(--font-hand);font-size:1.7rem;line-height:1.1;color:var(--clay);transform:rotate(-5deg);background:var(--linen);padding:.2rem .6rem;border-radius:8px}
 
-  .portrait-wrap{position:relative;justify-self:center;width:min(86%,400px)}
-  .polaroid{margin:0;background:var(--paper);border:var(--line);padding:12px 12px 16px;box-shadow:8px 8px 0 var(--ink);transform:rotate(3deg);position:relative;z-index:1}
-  .polaroid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:2px solid var(--ink)}
-  .polaroid figcaption{font-family:var(--font-display);font-variation-settings:var(--groovy);font-style:italic;font-weight:600;font-size:1.3rem;text-align:center;margin-top:.7rem}
-  .tape{position:absolute;z-index:2;width:110px;height:30px;background:rgba(255,217,59,.85);border:2px solid var(--ink);top:-14px;left:50%;transform:translateX(-50%) rotate(-4deg)}
-  .bub{position:absolute;z-index:3;border:var(--line);border-radius:22px;padding:.65rem .95rem;box-shadow:4px 4px 0 var(--ink);font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:750;font-size:1.15rem;line-height:1.1;animation:bob 5s ease-in-out infinite}
-  .bub::after{content:"";position:absolute;width:16px;height:16px;background:inherit;border:var(--line);border-top:0;border-left:0;bottom:-10px;transform:rotate(45deg)}
-  .bub.q1{background:var(--teal);left:-10%;top:12%;--r:-5deg}
-  .bub.q1::after{right:22px}
-  .bub.q2{background:var(--pink);right:-8%;bottom:20%;--r:4deg;animation-delay:-2.4s}
-  .bub.q2::after{left:22px}
-  @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-9px) rotate(calc(var(--r) * -.5))}}
-  .blob{position:absolute;z-index:-1;pointer-events:none}
-  .blob.a{width:clamp(240px,42vw,460px);right:-6%;top:8%;color:var(--sun);opacity:.55;animation:morph 14s ease-in-out infinite}
-  .blob.b{width:clamp(160px,26vw,280px);left:-7%;bottom:-4%;color:var(--teal);opacity:.3;animation:morph 18s ease-in-out infinite reverse}
-  @keyframes morph{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(25deg) scale(1.08)}}
-  .sticker{position:absolute;width:128px;height:128px;right:var(--pad);bottom:-34px;z-index:5;text-decoration:none}
-  .sticker svg{width:100%;height:100%;animation:spin 18s linear infinite}
-  .sticker .core{position:absolute;inset:33%;border-radius:50%;background:var(--ink);color:var(--sun);display:grid;place-items:center;font-size:1.5rem;line-height:1}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @media(max-width:700px){.sticker{width:100px;height:100px;bottom:-28px}.sticker .core{font-size:1.15rem}}
+  .welcome{padding:clamp(3rem,8vw,5rem) 0}
+  .letter{background:var(--card);border-radius:20px;padding:clamp(1.8rem,5vw,3rem);box-shadow:0 20px 50px -35px rgba(46,38,34,.35)}
+  .letter p{font-size:1.18rem}
+  .letter p:last-of-type{margin-bottom:0}
+  .sig{font-family:var(--font-hand);font-size:2rem;line-height:1;color:var(--clay);margin-top:1.4rem;display:block}
 
-  /* ---------- marquee ---------- */
-  .marquee-clip{overflow:hidden;padding:1.2rem 0;margin:-1.2rem 0;position:relative;z-index:2}
-  .marquee{background:var(--ink);color:var(--paper);overflow:hidden;padding:.95rem 0;border-block:var(--line);transform:rotate(-1.2deg);margin:0 -2%}
-  .marquee-track{display:flex;gap:2rem;width:max-content;animation:marquee 44s linear infinite}
-  .marquee span{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:700;font-style:italic;font-size:clamp(1.25rem,3vw,1.75rem);white-space:nowrap}
-  .marquee b{font-style:normal;color:var(--sun);font-weight:400}
-  .marquee b:nth-of-type(3n+2){color:var(--pink)}
-  .marquee b:nth-of-type(3n){color:var(--teal)}
-  @keyframes marquee{to{transform:translateX(-50%)}}
-
-  /* ---------- sections ---------- */
   section{position:relative}
-  .block{padding:clamp(5rem,12vw,8.5rem) 0}
-  .eyebrow{display:inline-block;margin-bottom:1.3rem}
-  .big{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:800;font-size:clamp(2.5rem,7vw,5.2rem);line-height:.95;letter-spacing:-.03em;margin:0}
-  .big em{font-weight:400}
-  .lede{max-width:39rem;font-size:clamp(1.18rem,2.1vw,1.35rem);color:var(--muted);margin:1.4rem 0 0}
-  .lede b{color:var(--ink);font-weight:500}
-  .dark{background:var(--ink);color:var(--paper)}
-  .dark .lede{color:#D2C8CC}
-  .dark .lede b{color:var(--paper)}
+  .block{padding:clamp(4.5rem,11vw,7.5rem) 0}
+  .band{background:var(--linen-2)}
 
-  /* return section */
-  .truths{display:grid;gap:1.5rem;margin-top:3.2rem}
-  @media(min-width:860px){.truths{grid-template-columns:1.2fr 1fr;gap:2rem;align-items:start}}
-  .bag{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(1.6rem,4vw,2.4rem);box-shadow:8px 8px 0 var(--pink);transform:rotate(-1deg);position:relative}
-  .bag .tag{position:absolute;top:-16px;left:22px;background:var(--sun);border:var(--line);border-radius:999px;padding:.35rem .8rem;transform:rotate(-3deg)}
-  .bag h3{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:850;font-size:clamp(2rem,4.6vw,3rem);line-height:.98;letter-spacing:-.02em;margin:.6rem 0 1rem}
-  .bag h3 em{font-weight:400;color:var(--violet)}
-  .bag p{margin:0 0 .9rem;font-size:1.12rem}
-  .bag p:last-child{margin:0}
-  .alone{border:2.5px dashed #6D6170;border-radius:24px;padding:clamp(1.6rem,4vw,2.2rem)}
-  .alone h3{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:750;font-size:clamp(1.7rem,3.6vw,2.2rem);line-height:1.05;margin:.5rem 0 .8rem}
-  .alone h3 em{font-weight:400;color:var(--sun)}
-  .alone p{margin:0;color:#D2C8CC;font-size:1.1rem}
-  .reveal.on.bag{transform:rotate(-1deg)}
+  .essay h2{margin-bottom:1.6rem}
+  .pull{margin:2.4rem 0;padding:0 0 0 1.4rem;border-left:2px solid var(--clay)}
+  .pull p{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-style:italic;font-weight:300;font-size:clamp(1.6rem,4.2vw,2.2rem);line-height:1.25;margin:0}
 
-  /* signs slider */
-  .signs-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap}
-  .ctrl{display:flex;align-items:center;gap:.7rem}
-  .ctrl button{width:52px;height:52px;border-radius:12px;border:var(--line);background:var(--paper);box-shadow:3px 3px 0 var(--ink);font-size:1.3rem;cursor:pointer;transition:transform .1s ease,box-shadow .1s ease}
-  .ctrl button:active{transform:translate(3px,3px);box-shadow:none}
-  .ctrl button:disabled{opacity:.35;cursor:default}
-  .ctrl .count{min-width:3.4rem;text-align:center}
-  .track{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:2.4rem var(--pad) 1.6rem;margin-top:.6rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 var(--pad)}
+  .signs-top{display:flex;justify-content:space-between;align-items:end;gap:1.2rem;flex-wrap:wrap}
+  .arrows{display:flex;gap:.6rem}
+  .arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:1.15rem;cursor:pointer;transition:background .2s ease,opacity .2s ease}
+  .arrows button:hover{background:var(--linen-2)}
+  .arrows button:disabled{opacity:.35;cursor:default}
+  .track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:2rem var(--pad) 1.2rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 var(--pad)}
   .track::-webkit-scrollbar{display:none}
-  @media(min-width:1160px){.track{padding-left:calc((100vw - var(--max))/2 + var(--pad));scroll-padding-left:calc((100vw - var(--max))/2 + var(--pad))}}
-  .sign{flex:0 0 min(84vw,400px);scroll-snap-align:start;border:var(--line);border-radius:24px;padding:1.6rem 1.5rem 1.8rem;box-shadow:6px 6px 0 var(--ink);min-height:340px;display:flex;flex-direction:column;position:relative}
-  .sign:nth-child(odd){transform:rotate(-1deg)}
-  .sign:nth-child(even){transform:rotate(1deg)}
-  .sign .n{position:absolute;top:-22px;right:20px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.25rem}
-  .sign .icon{font-size:2.2rem;line-height:1;margin-bottom:.9rem}
-  .sign h3{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:850;font-size:clamp(1.9rem,4vw,2.4rem);line-height:.98;letter-spacing:-.02em;margin:.5rem 0 .9rem}
-  .sign p{margin:0;font-size:1.1rem;line-height:1.5}
-  .sign.s1{background:var(--sun)}
-  .sign.s2{background:var(--pink)}
-  .sign.s3{background:var(--teal)}
-  .sign.s4{background:var(--tang)}
-  .sign.s5{background:var(--violet);color:var(--paper)}
-  .sign.s5 .n{background:var(--paper);color:var(--ink)}
-  .sign.end{background:var(--paper);border-style:dashed;justify-content:center}
-  .sign.end h3 em{font-weight:400;color:var(--violet)}
+  @media(min-width:1080px){.track{padding-left:calc((100vw - 1080px)/2 + var(--pad));scroll-padding-left:calc((100vw - 1080px)/2 + var(--pad))}}
+  .sign{flex:0 0 min(82vw,360px);scroll-snap-align:start;border-radius:20px;padding:1.7rem 1.6rem 1.9rem;min-height:300px;display:flex;flex-direction:column}
+  .sign .kind{font-size:.78rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;opacity:.65}
+  .sign h3{font-size:1.75rem;line-height:1.12;margin:.8rem 0 .9rem}
+  .sign p{font-size:1.08rem;line-height:1.6;margin:0;color:#4A3F39}
+  .sign:nth-child(1){background:var(--ochre)}
+  .sign:nth-child(2){background:var(--rose)}
+  .sign:nth-child(3){background:var(--sage)}
+  .sign:nth-child(4){background:var(--peach)}
+  .sign:nth-child(5){background:var(--plum)}
+  .sign:nth-child(6){background:var(--card)}
+  .dots{display:flex;gap:.45rem;justify-content:center;margin-top:.6rem}
+  .dots i{width:7px;height:7px;border-radius:4px;background:var(--rule);transition:background .3s ease,width .3s ease}
+  .dots i.on{background:var(--clay);width:20px}
 
-  /* values */
-  .values{background:var(--sun)}
-  .values .lede{color:var(--ink)}
-  .vals{display:grid;gap:1.4rem;margin-top:3rem}
-  details.val{border:var(--line);border-radius:24px;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:hidden}
-  details.val summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:1.2rem;align-items:center;padding:1.4rem 1.4rem;-webkit-tap-highlight-color:transparent}
+  .vals{margin-top:2.4rem;border-top:1px solid var(--rule)}
+  details.val{border-bottom:1px solid var(--rule)}
+  details.val summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1.6rem 0;-webkit-tap-highlight-color:transparent}
   details.val summary::-webkit-details-marker{display:none}
-  details.val summary:focus-visible{outline:3px solid var(--violet);outline-offset:-6px;border-radius:18px}
-  .val .badge{width:64px;height:64px;border-radius:50%;border:var(--line);display:grid;place-items:center;font-family:var(--font-display);font-weight:850;font-size:1.6rem}
-  .val.v1 .badge{background:var(--sun)}
-  .val.v2 .badge{background:var(--pink)}
-  .val.v3 .badge{background:var(--teal)}
-  .val h3{margin:0;font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:850;font-size:clamp(2rem,5.4vw,3.4rem);line-height:.95;letter-spacing:-.025em}
-  .val .topic{margin:.45rem 0 0;font-size:1.08rem;line-height:1.35}
-  .val .topic b{font-weight:500}
-  .val .plus{width:46px;height:46px;border-radius:50%;border:var(--line);display:grid;place-items:center;font-size:1.6rem;line-height:1;transition:transform .3s ease,background .2s ease}
-  details.val[open] .plus{transform:rotate(45deg);background:var(--ink);color:var(--paper)}
-  @media(max-width:560px){
-    details.val summary{grid-template-columns:1fr auto;gap:.9rem}
-    .val .badge{display:none}
-  }
-  .val .inside{padding:0 1.4rem 1.6rem;display:grid;gap:1.4rem}
-  @media(min-width:860px){.val .inside{grid-template-columns:1fr 1fr;padding-left:calc(1.4rem + 64px + 1.2rem);gap:2.5rem}}
-  .val .inside h4{margin:0 0 .4rem}
-  .val .inside p{margin:0 0 .8rem;font-size:1.1rem}
-  .val .pillar{display:inline-block;margin-top:.3rem;padding:.3rem .65rem;border:2px solid var(--ink);border-radius:999px}
-  .journey{width:100%;max-width:420px;margin-top:.6rem}
-  .journey text{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:700;font-size:15px;fill:var(--ink)}
-  .journey .path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 7}
-  .pillars-note{margin-top:2rem;font-size:1.05rem}
+  details.val summary:focus-visible{outline:2px solid var(--clay);outline-offset:4px;border-radius:6px}
+  .val h3{font-size:clamp(1.9rem,5vw,2.5rem);line-height:1.05}
+  .val .topic{margin:.35rem 0 0;color:var(--muted);font-size:1.08rem;line-height:1.45}
+  .val .dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:.6rem;vertical-align:.25em}
+  .val.v1 .dot{background:#D9A441}
+  .val.v2 .dot{background:#D98B78}
+  .val.v3 .dot{background:#8E9C80}
+  .val .toggle{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-size:1.3rem;font-weight:300;line-height:1;transition:transform .35s ease,background .2s ease;color:var(--muted)}
+  details.val[open] .toggle{transform:rotate(45deg);background:var(--card)}
+  .val .inside{padding:0 0 1.9rem;animation:open .45s ease}
+  @keyframes open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .val .inside p{font-size:1.12rem}
+  .val .inside .why{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-style:italic;font-weight:300;font-size:1.35rem;line-height:1.4}
+  .val .pillar{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
+  .journey{width:100%;max-width:400px;margin:.4rem 0 1.4rem}
+  .journey text{font-family:var(--font-hand);font-size:20px;fill:var(--clay)}
+  .journey .path{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 6}
+  .vals-note{margin-top:1.6rem;color:var(--muted);font-size:1.05rem}
 
-  /* work with us */
-  .work .head{text-align:left}
-  .ways{display:grid;gap:1.6rem;margin-top:3rem}
-  @media(min-width:960px){.ways{grid-template-columns:1.25fr 1fr 1fr;align-items:stretch}}
-  .way{border:var(--line);border-radius:24px;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;position:relative}
-  .way .art{aspect-ratio:16/10;border-bottom:var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
-  .way .art img{width:100%;height:100%;object-fit:cover}
-  .way .body{padding:1.4rem 1.4rem 1.6rem;display:flex;flex-direction:column;flex:1}
-  .way .num{font-family:var(--font-display);font-weight:800;font-size:1rem;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;margin-bottom:.8rem}
-  .way h3{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:850;font-size:clamp(1.8rem,3.4vw,2.2rem);line-height:1;margin:.4rem 0 .7rem;letter-spacing:-.015em}
-  .way p{margin:0 0 1.4rem;color:var(--muted);font-size:1.08rem;flex:1}
-  .way .btn{align-self:flex-start;padding:.9rem 1.2rem;font-size:1rem}
-  .way.one{background:var(--pink)}
-  .way.one p{color:var(--ink)}
-  .way .ribbon{position:absolute;top:14px;right:14px;z-index:2;background:var(--sun);border:var(--line);border-radius:999px;padding:.35rem .75rem;transform:rotate(4deg)}
-  .art.one{background:var(--sun)}
-  .art.one .face{width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:var(--line);box-shadow:5px 5px 0 var(--ink);transform:rotate(-4deg)}
-  .art.one .face img{width:100%;height:100%;object-fit:cover}
-  .art.group{background:var(--violet)}
-  .art .date{background:var(--paper);border:var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--ink);text-align:center;padding:.7rem 1.3rem .8rem;transform:rotate(-3deg)}
-  .art .date .m{display:block}
-  .art .date .d{display:block;font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:900;font-size:3.4rem;line-height:1}
-  .art .date .y{display:block}
+  .ways{margin-top:2.6rem;display:grid;gap:1.2rem}
+  .way{display:grid;gap:1.2rem;background:var(--card);border-radius:20px;padding:clamp(1.5rem,4vw,2rem);box-shadow:0 18px 40px -32px rgba(46,38,34,.35)}
+  @media(min-width:700px){.way{grid-template-columns:110px 1fr;gap:1.8rem;align-items:start}}
+  .way .pic{width:96px;height:96px;border-radius:50%;overflow:hidden;background:var(--linen-2)}
+  .way .pic img{width:100%;height:100%;object-fit:cover}
+  .way .pic.book{border-radius:14px;width:96px;height:120px;background:#6FC4B9}
+  .way .pic.date{display:grid;place-items:center;background:var(--ochre);text-align:center;line-height:1.05}
+  .way .pic.date b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.9rem}
+  .way .pic.date span{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+  .way h3{font-size:1.75rem;line-height:1.1;margin:0 0 .5rem}
+  .way .meta{display:block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin-bottom:.5rem;font-weight:500}
+  .way p{color:var(--muted);font-size:1.1rem;margin-bottom:1.1rem}
 
-  /* closing */
-  .closing{background:var(--ink);color:var(--paper);text-align:center;padding:clamp(5rem,12vw,8rem) 0;overflow:hidden}
-  .closing .big{max-width:14ch;margin:0 auto}
-  .closing .big em{color:var(--sun)}
-  .closing .btn{margin-top:2.2rem}
-  .spark{position:absolute;font-size:3rem;animation:spin 12s linear infinite}
+  .closing{text-align:center;padding:clamp(5rem,12vw,8rem) 0 clamp(4rem,10vw,6rem)}
+  .closing h2{max-width:16ch;margin:0 auto}
+  .closing h2 em{color:var(--clay)}
+  .closing p{margin:1.4rem auto 0;max-width:30rem;color:var(--muted)}
+  .closing .sig{font-size:2.2rem;margin-top:1.6rem}
 
-  footer{background:var(--ink);color:var(--paper);border-top:2px solid #3A3040;padding:2.4rem 0 max(2.4rem,env(safe-area-inset-bottom))}
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center}
-  footer p{margin:0;color:#B9AEB4;font-size:1rem}
+  footer{border-top:1px solid var(--rule);padding:2rem 0 max(2rem,env(safe-area-inset-bottom))}
+  footer .wide{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;align-items:center}
+  footer p{margin:0;color:var(--soft);font-size:.98rem}
 
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity 1.1s ease,transform 1.1s ease}
   .reveal.on{opacity:1;transform:none}
 
-  /* ---------- consultation dialog ---------- */
-  dialog{padding:0;border:var(--line);border-radius:22px;background:var(--paper);color:var(--ink);width:min(640px,calc(100vw - 1.5rem));max-height:calc(100svh - 1.5rem);overflow:auto;box-shadow:8px 8px 0 var(--ink)}
-  dialog::backdrop{background:rgba(27,20,32,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-  dialog[open]{animation:pop .4s cubic-bezier(.2,1.3,.4,1)}
-  @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96) rotate(-1deg)}to{opacity:1;transform:none}}
-  .dlg-head{position:sticky;top:0;z-index:2;background:var(--paper);padding:1.2rem 1.4rem 1rem;border-bottom:var(--line);display:flex;justify-content:space-between;align-items:center;gap:1rem}
-  .steps{display:flex;gap:.35rem;flex:1;max-width:220px}
-  .steps i{flex:1;height:8px;border-radius:4px;border:2px solid var(--ink);transition:background .3s ease}
-  .steps i.on:nth-child(1){background:var(--sun)}
-  .steps i.on:nth-child(2){background:var(--pink)}
-  .steps i.on:nth-child(3){background:var(--teal)}
-  .x{background:var(--paper);border:var(--line);color:var(--ink);width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:1rem;line-height:1}
-  form{padding:1.4rem}
+  dialog{padding:0;border:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(620px,calc(100vw - 1.5rem));max-height:calc(100svh - 1.5rem);overflow:auto;box-shadow:0 40px 100px -30px rgba(46,38,34,.55)}
+  dialog::backdrop{background:rgba(46,38,34,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  dialog[open]{animation:rise .45s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .dlg-head{position:sticky;top:0;z-index:2;background:var(--card);padding:1.2rem 1.5rem;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .steps{display:flex;gap:.35rem;flex:1;max-width:180px}
+  .steps i{flex:1;height:3px;border-radius:2px;background:var(--rule);transition:background .3s ease}
+  .steps i.on{background:var(--clay)}
+  .stepcount{font-size:.85rem;color:var(--soft);letter-spacing:.08em}
+  .x{background:none;border:1px solid var(--rule);color:var(--muted);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:.95rem}
+  form{padding:1.5rem}
   .fstep{display:none}
   .fstep.on{display:block;animation:fade .35s ease}
-  @keyframes fade{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
-  .fstep h2{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:800;font-size:clamp(1.9rem,5vw,2.5rem);line-height:1;margin:.5rem 0;letter-spacing:-.02em}
-  .fstep h2 em{font-weight:400}
-  .fstep .hint{color:var(--muted);margin:0 0 1.3rem;font-size:1.1rem}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .fstep h2{font-size:clamp(1.8rem,5vw,2.3rem);line-height:1.1;margin:.2rem 0 .5rem}
+  .fstep .hint{color:var(--muted);margin:0 0 1.4rem;font-size:1.08rem}
   .field{margin-bottom:1.1rem}
-  .field label,.field .q{display:block;font-size:1.04rem;font-weight:500;margin-bottom:.45rem}
-  .field .opt{color:var(--muted);font-weight:300}
-  input[type=text],input[type=email],textarea{width:100%;font:inherit;font-weight:400;font-size:1.05rem;color:var(--ink);background:#FFFBF2;border:var(--line);border-radius:12px;padding:.85rem .95rem;appearance:none;-webkit-appearance:none;transition:box-shadow .15s ease}
+  .field label,.field .q{display:block;font-size:1.02rem;font-weight:400;margin-bottom:.45rem}
+  .field .opt{color:var(--soft)}
+  input[type=text],input[type=email],textarea{width:100%;font:inherit;font-weight:400;font-size:1.05rem;color:var(--ink);background:var(--linen);border:1px solid var(--rule);border-radius:12px;padding:.85rem .95rem;appearance:none;-webkit-appearance:none;transition:border-color .2s ease,box-shadow .2s ease}
   textarea{min-height:120px;resize:vertical;line-height:1.5}
-  input:focus,textarea:focus{outline:none;box-shadow:4px 4px 0 var(--violet)}
-  input::placeholder,textarea::placeholder{color:#9A8F96;font-weight:300}
+  input:focus,textarea:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 3px rgba(184,92,60,.14)}
+  input::placeholder,textarea::placeholder{color:var(--soft);font-weight:300}
   .opts{display:flex;flex-wrap:wrap;gap:.5rem}
   .opt-chip{position:relative}
   .opt-chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-  .opt-chip span{display:inline-block;padding:.55rem .85rem;border:2px solid var(--ink);border-radius:10px;font-size:1rem;font-weight:500;background:#FFFBF2;transition:all .12s ease;user-select:none}
-  .opt-chip input:checked + span{background:var(--sun);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
-  .opt-chip input:focus-visible + span{outline:3px solid var(--violet);outline-offset:2px}
+  .opt-chip span{display:inline-block;padding:.55rem .9rem;border:1px solid var(--rule);border-radius:999px;font-size:1rem;background:var(--linen);transition:all .15s ease;user-select:none}
+  .opt-chip input:checked + span{background:var(--ink);color:var(--linen);border-color:var(--ink)}
+  .opt-chip input:focus-visible + span{outline:2px solid var(--clay);outline-offset:2px}
   .row2{display:grid;gap:0 1rem}
   @media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
-  .err{color:#C2185B;font-weight:500;font-size:1rem;min-height:1.2em;margin:.2rem 0 0}
-  .dlg-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.4rem;padding:1.2rem 0 .3rem;border-top:2.5px dashed var(--ink)}
-  .dlg-foot .btn{padding:.95rem 1.3rem}
-  .back{background:none;border:0;color:var(--ink);font:inherit;font-weight:500;cursor:pointer;padding:.5rem 0}
+  .err{color:var(--clay);font-size:1rem;min-height:1.2em;margin:.2rem 0 0}
+  .dlg-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--rule)}
+  .back{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:.5rem 0}
   .back[hidden]{display:block;visibility:hidden}
-  .done .seal{font-size:3.2rem;line-height:1;display:inline-block;animation:spin 8s linear infinite}
-
-  .toast{position:fixed;left:50%;bottom:max(1.25rem,env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:80;visibility:hidden;background:var(--ink);color:var(--paper);font-weight:400;padding:.9rem 1.2rem;border-radius:12px;font-size:1rem;max-width:calc(100vw - 2rem);border:2.5px solid var(--paper);box-shadow:4px 4px 0 var(--pink);transition:transform .4s cubic-bezier(.2,1.2,.4,1),visibility 0s .4s}
-  .toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .4s cubic-bezier(.2,1.2,.4,1)}
 
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
-    .hl::before{transform:rotate(-2.5deg)}
   }
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="mark" viewBox="0 0 48 48">
-      <circle cx="17" cy="19" r="12" fill="#FFD93B" stroke="#1B1420" stroke-width="2.5"/>
-      <circle cx="31" cy="19" r="12" fill="#FF4F9A" stroke="#1B1420" stroke-width="2.5" style="mix-blend-mode:multiply"/>
-      <circle cx="24" cy="30" r="12" fill="#2EC4B6" stroke="#1B1420" stroke-width="2.5" style="mix-blend-mode:multiply"/>
-      <path d="M17 41l-3 6 8-4" fill="#2EC4B6" stroke="#1B1420" stroke-width="2.5" stroke-linejoin="round"/>
-    </symbol>
-    <path id="blobpath" d="M421,316Q389,382,325,415Q261,448,190,428Q119,408,78,346Q37,284,57,211Q77,138,141,94Q205,50,281,64Q357,78,405,139Q453,200,437,258Q421,316,421,316Z"/>
-  </defs>
-</svg>
-
 <header class="nav" id="nav">
-  <a class="wordmark" href="#top" aria-label="Midlife Mystic, back to top"><svg class="dot"><use href="#mark"/></svg>Midlife Mystic</a>
-  <a class="btn" href="#work">Work with us <span class="arrow" aria-hidden="true">→</span></a>
+  <a class="wordmark" href="#top"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a>
+  <a class="link" href="#together">Say hello</a>
 </header>
 
 <main id="top">
 
-  <!-- ============ HERO: what Midlife Mystic is ============ -->
   <section class="hero">
-    <svg class="blob a" viewBox="0 0 500 500" aria-hidden="true"><use href="#blobpath" fill="currentColor"/></svg>
-    <svg class="blob b" viewBox="0 0 500 500" aria-hidden="true"><use href="#blobpath" fill="currentColor"/></svg>
-    <div class="wrap grid">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wide hero-grid">
       <div>
-        <span class="kicker mono"><i></i>Midlife, reframed</span>
-        <h1 class="balance">Midlife isn’t a crisis. <span class="soft">It’s an</span> <span class="hl">awakening.</span></h1>
-        <p class="sub">For thousands of years, traditions around the world saw midlife as a rebirth: the moment we turn from chasing success out there to finding it within, and step into what we came here to do.
-          <b>So if you haven’t done your best work yet, congratulations. You’re right where you’re meant to be.</b></p>
-        <div class="ctas">
-          <a class="btn btn-lg" href="#return">What is Midlife Mystic? <span class="arrow" aria-hidden="true">↓</span></a>
-          <a class="btn btn-paper btn-lg" href="#work">Work with us</a>
+        <span class="label">Midlife Mystic</span>
+        <h1 class="balance">Midlife isn’t the end of something. <em>It’s a homecoming.</em></h1>
+        <p class="intro">For thousands of years, traditions around the world have understood midlife as a time of rebirth: when we turn from chasing success out there to finding it within, and finally step into what we came here to do.</p>
+        <p class="intro"><strong>So if you haven’t done your best work yet, you’re not behind. You’re right where you’re meant to be.</strong></p>
+        <div class="actions">
+          <a class="btn" href="#welcome">Come on in <span class="arrow" aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="portrait-wrap">
-        <span class="tape" aria-hidden="true"></span>
-        <figure class="polaroid">
-          <img src="avatar.jpg" alt="The Midlife Mystic: a psychedelic portrait in round sunglasses" width="800" height="800">
-          <figcaption>Midlife. Mid-awakening.</figcaption>
-        </figure>
-        <span class="bub q1" aria-hidden="true">Right on time.</span>
-        <span class="bub q2" aria-hidden="true">Welcome home.</span>
-      </div>
-    </div>
-    <a class="sticker" href="#return" aria-label="You’re right where you’re meant to be">
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <defs><path id="circ" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
-        <circle cx="100" cy="100" r="97" fill="#FFD93B" stroke="#1B1420" stroke-width="5"/>
-        <text font-family="Geist Mono, monospace" font-weight="500" font-size="15.2" letter-spacing="3.1" fill="#1B1420"><textPath href="#circ">RIGHT WHERE YOU’RE MEANT TO BE • RIGHT WHERE YOU’RE MEANT TO BE • </textPath></text>
-      </svg>
-      <span class="core" aria-hidden="true">☼</span>
-    </a>
-  </section>
-
-  <div class="marquee-clip"><div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Do your best work now</span><b>●</b><span>Return to your true nature</span><b>●</b><span>Midlife is a homecoming</span><b>●</b><span>Everything is energy</span><b>●</b><span>Congratulations, you’re right on time</span><b>●</b>
-      <span>Do your best work now</span><b>●</b><span>Return to your true nature</span><b>●</b><span>Midlife is a homecoming</span><b>●</b><span>Everything is energy</span><b>●</b><span>Congratulations, you’re right on time</span><b>●</b>
-    </div>
-  </div></div>
-
-  <!-- ============ NOT A REFRAME, A RETURN ============ -->
-  <section class="block dark on-dark" id="return" style="margin-top:-1.5rem;padding-top:clamp(6.5rem,14vw,10rem)">
-    <div class="wrap">
-      <span class="eyebrow mono" style="color:var(--sun)">Not a reframe. A return.</span>
-      <h2 class="big balance reveal">We got seduced by youth and beauty. It’s time for <em>different values.</em></h2>
-      <p class="lede reveal">Our culture treats midlife like the beginning of the end. Ancient wisdom says the opposite: it’s when we wake up to our potential and do the work we came here for. <b>Midlife Mystic isn’t a new idea. It’s a return to a very old truth.</b></p>
-      <div class="truths">
-        <div class="bag reveal">
-          <span class="tag mono">Let’s just say it</span>
-          <h3>We’re spiritual beings. <em>The cat’s out of the bag.</em></h3>
-          <p>Energy, intuition, manifestation. None of it is fringe anymore. Physics stopped being sure a long time ago that solid matter is the bottom layer of reality, and the rest of the world is finally catching up.</p>
-          <p><b style="font-weight:500">When you approach life, and business, from that understanding, magical things start to happen.</b></p>
-        </div>
-        <div class="alone reveal">
-          <span class="mono" style="color:var(--teal)">If you’re in it right now</span>
-          <h3>You’re not alone. <em>You’re early.</em></h3>
-          <p>All over the world, people are waking up to their true nature, often quietly, often feeling like the only one. We’re here to get that conversation out in the open.</p>
-        </div>
+      <div class="arch">
+        <div class="frame"><img src="avatar.jpg" alt="The Midlife Mystic: a colorful painted portrait in round sunglasses" width="800" height="800"></div>
+        <span class="note" aria-hidden="true">so glad you’re here</span>
       </div>
     </div>
   </section>
 
-  <!-- ============ SIGNS OF THE RETURN (slider) ============ -->
-  <section class="block" style="padding-bottom:clamp(4rem,9vw,6rem)">
-    <div class="wrap signs-head">
-      <div>
-        <span class="eyebrow mono">Signs of the return</span>
-        <h2 class="big balance reveal">Everywhere you look, people are <em>coming home.</em></h2>
+  <section class="welcome" id="welcome">
+    <div class="read">
+      <div class="letter reveal">
+        <span class="label">A note before you go further</span>
+        <p>If you found your way here from one of our videos, you probably already know a little of what we talk about. This is the longer version.</p>
+        <p>Midlife Mystic began as a way of making sense of our own midlife: the unraveling, the questions, the strange feeling of waking up. It turned into something bigger, a place for anyone going through the same thing to feel less alone, and maybe a little excited about what comes next.</p>
+        <p>Pull up a chair.</p>
+        <span class="sig" aria-hidden="true">— Midlife Mystic</span>
       </div>
-      <div class="ctrl" aria-label="Slideshow controls">
+    </div>
+  </section>
+
+  <section class="block band">
+    <div class="read essay">
+      <span class="label">Not a reframe, a return</span>
+      <h2 class="balance reveal">We got seduced by youth and beauty. <em>We need different values now.</em></h2>
+      <div class="reveal">
+        <p>Our culture treats midlife like the beginning of the end. The old wisdom says the opposite: this is when we’re meant to wake up to our potential and do our best work.</p>
+        <p>So Midlife Mystic isn’t really a new idea. It’s a return to a very old one.</p>
+      </div>
+      <blockquote class="pull reveal"><p>All over the world, people are quietly returning to their true nature, as spiritual beings.</p></blockquote>
+      <div class="reveal">
+        <p>We don’t think that’s fringe anymore. Energy, intuition, manifestation: more and more of us have felt them at work in our own lives. Even physics stopped being sure, a long time ago, that solid matter is the bottom layer of reality.</p>
+        <p>And when we live, and work, from that understanding, something shifts. Things start to feel a little more like magic.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-bottom:clamp(3.5rem,8vw,5rem)">
+    <div class="wide signs-top">
+      <div>
+        <span class="label">Signs of the return</span>
+        <h2 class="balance reveal">You can see it <em>everywhere,</em> once you start looking.</h2>
+      </div>
+      <div class="arrows">
         <button type="button" id="prev" aria-label="Previous">←</button>
-        <span class="mono count" id="count">1 / 6</span>
         <button type="button" id="next-slide" aria-label="Next">→</button>
       </div>
     </div>
-    <div class="track" id="track" tabindex="0" aria-label="Signs of the return, swipe to see more">
-      <article class="sign s1"><span class="n">1</span><span class="mono">Business</span><h3>We stopped believing big brands.</h3><p>We found out a lot of those promises were really about profit. Now we buy from people we trust: people who show us who they actually are.</p></article>
-      <article class="sign s2"><span class="n">2</span><span class="mono">The arts</span><h3>The human touch is the point.</h3><p>Machines can make almost anything now, so we’re falling back in love with the handmade, the imperfect, the unmistakably human.</p></article>
-      <article class="sign s3"><span class="n">3</span><span class="mono">Health</span><h3>Healing goes deeper.</h3><p>Meditation, breathwork, somatic work, psychedelic research. Healing is moving past symptoms toward the whole person: mind, body and spirit.</p></article>
-      <article class="sign s4"><span class="n">4</span><span class="mono">Education</span><h3>Learning to be whole.</h3><p>Schools are teaching mindfulness and emotional intelligence next to math. We’re remembering that a person is more than a test score.</p></article>
-      <article class="sign s5"><span class="n">5</span><span class="mono">Science</span><h3>Matter isn’t the whole story.</h3><p>From quantum physics to consciousness research, the question of what reality is actually made of is wide open again.</p></article>
-      <article class="sign end"><span class="n">6</span><span class="mono">And you</span><h3>Your midlife is part of it. <em>Welcome home.</em></h3><p>The same return is happening inside a lot of us at once.</p></article>
+    <div class="track" id="track" tabindex="0" aria-label="Signs of the return. Swipe to see more.">
+      <article class="sign"><span class="kind">In business</span><h3>We stopped believing big brands.</h3><p>We learned a lot of those promises were really about profit. Now we want to know the people behind what we buy, and whether we can trust them.</p></article>
+      <article class="sign"><span class="kind">In the arts</span><h3>The human touch matters again.</h3><p>Machines can make almost anything now, and somehow that’s made us love the handmade, the imperfect and the unmistakably human even more.</p></article>
+      <article class="sign"><span class="kind">In health</span><h3>Healing is going deeper.</h3><p>Meditation, breathwork, somatic work and new research into psychedelics are moving healing past symptoms, toward the whole person.</p></article>
+      <article class="sign"><span class="kind">In education</span><h3>Learning to be whole.</h3><p>More schools teach mindfulness and emotional intelligence next to math. We’re remembering that a person is more than a test score.</p></article>
+      <article class="sign"><span class="kind">In science</span><h3>Matter isn’t the whole story.</h3><p>From quantum physics to the study of consciousness, the question of what reality is made of feels wide open again.</p></article>
+      <article class="sign"><span class="kind">And in you</span><h3>Your midlife is part of it.</h3><p>The same return is happening inside a lot of us at once. Welcome home.</p></article>
     </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
   </section>
 
-  <!-- ============ VALUES / CONVERSATIONS ============ -->
-  <section class="block values" id="values">
-    <div class="wrap">
-      <span class="eyebrow mono">What we stand for</span>
-      <h2 class="big balance reveal">Three values. Three conversations we <em>love.</em></h2>
-      <p class="lede reveal">What we care about most, and what we never get tired of talking about. Tap one to go deeper.</p>
-      <div class="vals">
-        <details class="val v1 reveal">
+  <section class="block band">
+    <div class="read">
+      <span class="label">What we care about</span>
+      <h2 class="balance reveal">Three values, and the conversations <em>we love most.</em></h2>
+      <div class="vals reveal">
+        <details class="val v1">
           <summary>
-            <span class="badge" aria-hidden="true">1</span>
-            <div><h3>Authenticity</h3><p class="topic">We love talking about <b>the evolution of human consciousness.</b></p></div>
-            <span class="plus" aria-hidden="true">+</span>
+            <div><h3><span class="dot" aria-hidden="true"></span>Authenticity</h3><p class="topic">The evolution of human consciousness</p></div>
+            <span class="toggle" aria-hidden="true">+</span>
           </summary>
           <div class="inside">
-            <div>
-              <h4 class="mono">Why we value it</h4>
-              <p>Because the most important thing is being who you are. And who we are, underneath everything, is spiritual.</p>
-              <span class="pillar mono">Brand pillar: Story</span>
-            </div>
-            <div>
-              <h4 class="mono">The conversation</h4>
-              <p>Consciousness is evolving because we’re living the hero’s journey on a planetary scale. We started at home, wandered off course chasing the wrong things, and now we’re coming back, wiser for the trip.</p>
-              <svg class="journey" viewBox="0 0 420 150" role="img" aria-label="A journey: home, then lost, then the return, wiser">
-                <path class="path" d="M30 60 C 110 160, 190 160, 230 105 S 330 20, 390 55"/>
-                <circle cx="30" cy="60" r="13" fill="#FFD93B" stroke="#1B1420" stroke-width="2.5"/>
-                <circle cx="190" cy="134" r="13" fill="#FF4F9A" stroke="#1B1420" stroke-width="2.5"/>
-                <circle cx="390" cy="55" r="13" fill="#2EC4B6" stroke="#1B1420" stroke-width="2.5"/>
-                <text x="12" y="30">Home</text><text x="140" y="112">Lost</text><text x="300" y="98">Return, wiser</text>
-              </svg>
-            </div>
+            <p class="why">Because the most important thing is being who you are. And underneath everything, who we are is spiritual.</p>
+            <p>We think consciousness is evolving because we’re living a hero’s journey together. We started at home, wandered off course chasing the wrong things, and now we’re finding our way back, a little wiser for the trip.</p>
+            <svg class="journey" viewBox="0 0 400 140" role="img" aria-label="A journey from home, to lost, to the return">
+              <path class="path" d="M28 56 C 100 150, 180 150, 220 100 S 316 22, 372 52"/>
+              <circle cx="28" cy="56" r="9" fill="#D9A441"/>
+              <circle cx="182" cy="126" r="9" fill="#D98B78"/>
+              <circle cx="372" cy="52" r="9" fill="#8E9C80"/>
+              <text x="8" y="30">home</text><text x="150" y="102">lost</text><text x="280" y="96">the return</text>
+            </svg>
+            <span class="pillar">Brand pillar: story</span>
           </div>
         </details>
-        <details class="val v2 reveal">
+        <details class="val v2">
           <summary>
-            <span class="badge" aria-hidden="true">2</span>
-            <div><h3>Compassion</h3><p class="topic">We love talking about <b>the creative process.</b></p></div>
-            <span class="plus" aria-hidden="true">+</span>
+            <div><h3><span class="dot" aria-hidden="true"></span>Compassion</h3><p class="topic">The creative process</p></div>
+            <span class="toggle" aria-hidden="true">+</span>
           </summary>
           <div class="inside">
-            <div>
-              <h4 class="mono">Why we value it</h4>
-              <p>Making anything real means risking being seen. Compassion, for ourselves and for each other, is what keeps us creating when it gets hard.</p>
-              <span class="pillar mono">Brand pillar: Personality</span>
-            </div>
-            <div>
-              <h4 class="mono">The conversation</h4>
-              <p>Where ideas come from, how to get out of their way, and how your own way of making things becomes the thing people love about you.</p>
-            </div>
+            <p class="why">Because making anything real means risking being seen, and compassion is what keeps us creating when it gets hard.</p>
+            <p>We love talking about where ideas come from, how to get out of their way, and how your own way of making things becomes what people love about you.</p>
+            <span class="pillar">Brand pillar: personality</span>
           </div>
         </details>
-        <details class="val v3 reveal">
+        <details class="val v3">
           <summary>
-            <span class="badge" aria-hidden="true">3</span>
-            <div><h3>Integrity</h3><p class="topic">We love talking about <b>business and marketing as sacred practice.</b></p></div>
-            <span class="plus" aria-hidden="true">+</span>
+            <div><h3><span class="dot" aria-hidden="true"></span>Integrity</h3><p class="topic">Business and marketing as sacred practice</p></div>
+            <span class="toggle" aria-hidden="true">+</span>
           </summary>
           <div class="inside">
-            <div>
-              <h4 class="mono">Why we value it</h4>
-              <p>People can finally tell the difference between a promise and a pitch. Doing what you say is the new marketing.</p>
-              <span class="pillar mono">Brand pillar: Value</span>
-            </div>
-            <div>
-              <h4 class="mono">The conversation</h4>
-              <p>When business and marketing come from who you really are, they stop being manipulation and become service. That’s how marketing changes the world.</p>
-            </div>
+            <p class="why">Because people can feel the difference between a promise and a pitch.</p>
+            <p>When business and marketing come from who you really are, they stop being about persuasion and start being a form of service. We believe that’s how marketing can change the world.</p>
+            <span class="pillar">Brand pillar: value</span>
           </div>
         </details>
       </div>
-      <p class="pillars-note reveal">Story, personality and value also happen to be the three pillars of a strong brand. That’s not an accident.</p>
+      <p class="vals-note reveal">Story, personality and value are also the three pillars of a strong brand. We don’t think that’s a coincidence.</p>
     </div>
   </section>
 
-  <!-- ============ WORK WITH US ============ -->
-  <section class="block work" id="work">
-    <div class="wrap">
-      <span class="eyebrow mono">Work with us</span>
-      <h2 class="big balance reveal">If these are your conversations too, <em>let’s talk.</em></h2>
-      <p class="lede reveal">People do business with people. Now you know a little about who we are. Here’s how we can work together.</p>
+  <section class="block" id="together">
+    <div class="read">
+      <span class="label">If you’d like to keep talking</span>
+      <h2 class="balance reveal">If these are your conversations too, <em>we’d love to hear from you.</em></h2>
+      <p class="muted reveal" style="margin-top:1.4rem">People do business with people. Now you know a little about who we are. Here are a few ways we can spend time together.</p>
       <div class="ways">
-        <article class="way one reveal">
-          <span class="ribbon mono">Most personal</span>
-          <div class="art one" aria-hidden="true"><div class="face"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></div></div>
-          <div class="body">
-            <span class="num">1</span>
-            <h3>One-on-one work</h3>
-            <p>Private work with us to find your story, personality and value, and turn them into marketing that sounds like you. Built on a method that helped take a startup to a $1B acquisition and has been taught at Stanford.</p>
-            <a class="btn btn-ink" href="#" data-one>Apply for one-on-one <span class="arrow" aria-hidden="true">→</span></a>
+        <article class="way reveal">
+          <div class="pic"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></div>
+          <div>
+            <span class="meta">One-on-one</span>
+            <h3>Work with us personally</h3>
+            <p>Private sessions to uncover your story, your personality and your value, and to share them in a way that feels like you.</p>
+            <a class="link" href="#" data-one>Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="way reveal">
-          <div class="art" style="background:#6FC4B9"><img src="guide-book.jpg" alt="Market Like a Mystic: A Guide for Artists, a turquoise hardcover book" width="720" height="900" loading="lazy"></div>
-          <div class="body">
-            <span class="num">2</span>
+          <div class="pic book"><img src="guide-book.jpg" alt="" width="720" height="900" loading="lazy"></div>
+          <div>
+            <span class="meta">Free guide</span>
             <h3>Market Like a Mystic</h3>
-            <p>Our free guide to marketing from the deepest layer of your work, not the shallowest.</p>
-            <a class="btn" href="https://mysticmethod.com/guide" target="_blank" rel="noopener">Read the free guide <span class="arrow" aria-hidden="true">→</span></a>
+            <p>Our free guide to sharing your work from its deepest layer, not its shallowest.</p>
+            <a class="link" href="https://mysticmethod.com/guide" target="_blank" rel="noopener">Read the guide <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="way reveal">
-          <div class="art group" aria-hidden="true">
-            <div class="date"><span class="mono m">Starts</span><span class="d">Jan 11</span><span class="mono y">2027</span></div>
-          </div>
-          <div class="body">
-            <span class="num">3</span>
+          <div class="pic date" aria-hidden="true"><div><b>11</b><span>Jan</span></div></div>
+          <div>
+            <span class="meta">Group program · Starts January 11, 2027</span>
             <h3>Find Your Mystic Message</h3>
-            <p>A five-week group program to find your message and start sharing it with the world, alongside people on the same path.</p>
-            <a class="btn btn-paper" href="https://marketlikeamystic.com" target="_blank" rel="noopener">Join the program <span class="arrow" aria-hidden="true">→</span></a>
+            <p>Five weeks with a small group, finding your message and learning to share it with the world.</p>
+            <a class="link" href="https://marketlikeamystic.com" target="_blank" rel="noopener">Learn more <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ CLOSING ============ -->
-  <section class="closing on-dark">
-    <span class="spark" style="left:7%;top:16%;color:var(--pink)" aria-hidden="true">✦</span>
-    <span class="spark" style="right:9%;bottom:18%;color:var(--teal);animation-direction:reverse" aria-hidden="true">✦</span>
-    <div class="wrap">
-      <span class="eyebrow mono" style="color:var(--sun)">One more thing</span>
-      <h2 class="big balance reveal">Congratulations. You’re <em>right on time.</em></h2>
-      <div class="reveal"><a class="btn btn-lg" href="#work">Let’s talk <span class="arrow" aria-hidden="true">→</span></a></div>
+  <section class="closing band">
+    <div class="read">
+      <h2 class="balance reveal">Thank you for being here. <em>You’re right on time.</em></h2>
+      <p class="reveal">Wherever you are in your own return, we’re glad our paths crossed.</p>
+      <span class="sig reveal" aria-hidden="true">with love, Midlife Mystic</span>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <a class="wordmark" href="#top" style="color:var(--paper)"><svg class="dot"><use href="#mark"/></svg>Midlife Mystic</a>
+  <div class="wide">
+    <a class="wordmark" href="#top" style="font-size:1.1rem"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a>
     <p>Return to your true nature.</p>
   </div>
 </footer>
 
-<!-- ============ ONE-ON-ONE FORM (used until ONE_ON_ONE_URL is set) ============ -->
 <dialog id="dlg" aria-labelledby="dlg-title">
   <div class="dlg-head">
     <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    <span class="mono" id="stepcount">1 / 3</span>
+    <span class="stepcount" id="stepcount">1 of 3</span>
     <button class="x" type="button" data-close aria-label="Close">✕</button>
   </div>
   <form id="form" novalidate>
     <div class="fstep on" data-step="1">
-      <span class="mono">One-on-one</span>
       <h2 id="dlg-title">First, <em>who are you?</em></h2>
       <p class="hint">The real you, not the bio version.</p>
       <div class="row2">
@@ -568,9 +419,8 @@
       </div>
     </div>
     <div class="fstep" data-step="2">
-      <span class="mono">One-on-one</span>
-      <h2>Tell us about <em>the work.</em></h2>
-      <p class="hint">So we show up to the conversation prepared.</p>
+      <h2>Tell us about <em>your work.</em></h2>
+      <p class="hint">So we can show up prepared.</p>
       <div class="field"><label for="f-biz">What are you building, and who is it for?</label><input id="f-biz" name="business" type="text" placeholder="e.g. A wellness practice, a band, a design studio" required></div>
       <div class="field">
         <span class="q" id="q-team">How many people work with you?</span>
@@ -578,8 +428,7 @@
           <label class="opt-chip"><input type="radio" name="team" value="Just me" required><span>Just me</span></label>
           <label class="opt-chip"><input type="radio" name="team" value="2–10"><span>2–10</span></label>
           <label class="opt-chip"><input type="radio" name="team" value="11–50"><span>11–50</span></label>
-          <label class="opt-chip"><input type="radio" name="team" value="51–250"><span>51–250</span></label>
-          <label class="opt-chip"><input type="radio" name="team" value="251+"><span>251+</span></label>
+          <label class="opt-chip"><input type="radio" name="team" value="51+"><span>51+</span></label>
         </div>
       </div>
       <div class="field">
@@ -588,23 +437,20 @@
           <label class="opt-chip"><input type="radio" name="ad_spend" value="Nothing yet" required><span>Nothing yet</span></label>
           <label class="opt-chip"><input type="radio" name="ad_spend" value="Under $1k"><span>Under $1k</span></label>
           <label class="opt-chip"><input type="radio" name="ad_spend" value="$1k–$10k"><span>$1k–$10k</span></label>
-          <label class="opt-chip"><input type="radio" name="ad_spend" value="$10k–$50k"><span>$10k–$50k</span></label>
-          <label class="opt-chip"><input type="radio" name="ad_spend" value="$50k+"><span>$50k+</span></label>
+          <label class="opt-chip"><input type="radio" name="ad_spend" value="$10k+"><span>$10k+</span></label>
         </div>
       </div>
     </div>
     <div class="fstep" data-step="3">
-      <span class="mono">One-on-one</span>
-      <h2>And <em>the conversation?</em></h2>
-      <p class="hint">No wrong answers. Weird is welcome.</p>
-      <div class="field"><label for="f-mission">What do you most want people to understand about you and your work?</label><textarea id="f-mission" name="mission" required></textarea></div>
+      <h2>And what’s <em>on your mind?</em></h2>
+      <p class="hint">No wrong answers.</p>
+      <div class="field"><label for="f-mission">What would you most love people to understand about you and your work?</label><textarea id="f-mission" name="mission" required></textarea></div>
       <div class="field"><label for="f-src">How did you find us? <span class="opt">(optional)</span></label><input id="f-src" name="source" type="text" placeholder="Instagram, TikTok, a friend…"></div>
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     </div>
-    <div class="fstep done" data-step="done">
-      <span class="seal" aria-hidden="true">✦</span>
-      <h2>Received. <em>Thank you.</em></h2>
-      <p class="hint">We read every request personally. If it feels like a fit, you’ll hear from us within a few days.</p>
+    <div class="fstep" data-step="done">
+      <h2>Thank you. <em>We’ll be in touch.</em></h2>
+      <p class="hint">We read every note personally, and we’ll get back to you within a few days.</p>
     </div>
     <p class="err" id="err" role="alert"></p>
     <div class="dlg-foot" id="foot">
@@ -614,13 +460,11 @@
   </form>
 </dialog>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
 /* ------------------------------------------------------------------
    SETTINGS
-   ONE_ON_ONE_URL: the form one-on-one applicants should go to. Until it’s
-     set, the button opens the built-in form below instead.
+   ONE_ON_ONE_URL: the form one-on-one requests should go to. Until it’s
+     set, “Start a conversation” opens the built-in form below.
    FORM_ENDPOINT: where the built-in form sends requests (e.g. Formspree).
      Until it’s set, built-in requests are NOT sent anywhere.
 ------------------------------------------------------------------- */
@@ -631,33 +475,31 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const dlg = $("#dlg"), form = $("#form"), err = $("#err");
 
-/* nav */
 const nav = $("#nav");
 const onScroll = () => nav.classList.toggle("scrolled", scrollY > 30);
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-/* reveal */
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
-}, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+}, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
 $$(".reveal").forEach(el => io.observe(el));
 
-/* one value open at a time */
 $$("details.val").forEach(d => d.addEventListener("toggle", () => {
   if (d.open) $$("details.val").forEach(o => { if (o !== d) o.open = false; });
 }));
 
 /* signs slider */
-const track = $("#track"), slides = $$(".sign", track);
+const track = $("#track"), slides = $$(".sign", track), dots = $("#dots");
+slides.forEach(() => dots.appendChild(document.createElement("i")));
 function current() {
   const left = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).scrollPaddingLeft || 0);
   let best = 0, dist = Infinity;
   slides.forEach((s, i) => { const d = Math.abs(s.getBoundingClientRect().left - left); if (d < dist) { dist = d; best = i; } });
   return best;
 }
-function updateCount() {
+function update() {
   const i = current();
-  $("#count").textContent = `${i + 1} / ${slides.length}`;
+  $$("i", dots).forEach((d, k) => d.classList.toggle("on", k === i));
   $("#prev").disabled = track.scrollLeft < 5;
   $("#next-slide").disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
 }
@@ -667,18 +509,11 @@ function go(dir) {
 }
 $("#prev").addEventListener("click", () => go(-1));
 $("#next-slide").addEventListener("click", () => go(1));
-track.addEventListener("scroll", () => requestAnimationFrame(updateCount), { passive: true });
+track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
 track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } });
-updateCount();
+update();
 
-/* toast */
-let toastT;
-function toast(msg) {
-  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3400);
-}
-
-/* one-on-one button: external form if set, otherwise built-in form */
+/* one-on-one: external form if set, otherwise the built-in one */
 const steps = ["1", "2", "3"];
 let cur = 0, sent = false;
 const ARROW = '<span class="arrow" aria-hidden="true">→</span>';
@@ -686,14 +521,13 @@ $$("[data-one]").forEach(a => {
   if (ONE_ON_ONE_URL) { a.href = ONE_ON_ONE_URL; a.target = "_blank"; a.rel = "noopener"; return; }
   a.addEventListener("click", e => { e.preventDefault(); if (!sent) show(cur); dlg.showModal(); });
 });
-
 function show(i) {
   cur = i;
   $$(".fstep", form).forEach(s => s.classList.toggle("on", s.dataset.step === steps[i]));
   $$(".steps i", dlg).forEach((b, k) => b.classList.toggle("on", k <= i));
-  $("#stepcount").textContent = `${i + 1} / ${steps.length}`;
+  $("#stepcount").textContent = `${i + 1} of ${steps.length}`;
   $("#back").hidden = i === 0;
-  $("#next").innerHTML = (i === steps.length - 1 ? "Send it " : "Continue ") + ARROW;
+  $("#next").innerHTML = (i === steps.length - 1 ? "Send " : "Continue ") + ARROW;
   err.textContent = "";
   const first = $(`.fstep[data-step="${steps[i]}"] input, .fstep[data-step="${steps[i]}"] textarea`, form);
   if (first && matchMedia("(pointer:fine)").matches) first.focus({ preventScroll: true });
@@ -709,12 +543,11 @@ function finish() {
 $("[data-close]").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 $("#back").addEventListener("click", () => show(Math.max(0, cur - 1)));
-
 function validStep(i) {
   const step = $(`.fstep[data-step="${steps[i]}"]`, form);
   for (const el of $$("input[required], textarea[required]", step)) {
     if (el.type === "radio") {
-      if (!$(`input[name="${el.name}"]:checked`, form)) { err.textContent = "Pick the closest option. Rough is fine."; return false; }
+      if (!$(`input[name="${el.name}"]:checked`, form)) { err.textContent = "Pick whichever is closest. Rough is fine."; return false; }
     } else if (!el.value.trim()) {
       err.textContent = "A couple of things are still blank."; el.focus(); return false;
     } else if (el.type === "email" && !/^\S+@\S+\.\S+$/.test(el.value.trim())) {
@@ -742,7 +575,7 @@ form.addEventListener("submit", async (e) => {
     finish();
   } catch (x) {
     show(cur);
-    err.textContent = "Something went sideways sending that. Please try again in a moment.";
+    err.textContent = "Something went wrong sending that. Please try again in a moment.";
   } finally { btn.disabled = false; }
 });
 </script>
