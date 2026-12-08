@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Midlife Mystic is a creative agency. Marketing evolved from impressions to conversations. We help brands find their three conversations: story, personality and value.">
+<meta name="description" content="Midlife Mystic: midlife isn’t a crisis, it’s an awakening. A return to our true nature, and the time to do our best work.">
 <meta name="theme-color" content="#F6EEDD">
-<meta property="og:title" content="Midlife Mystic: marketing evolved. Most brands didn’t.">
-<meta property="og:description" content="A creative agency that helps brands find the conversations at their core, and have them everywhere.">
+<meta property="og:title" content="Midlife Mystic: midlife isn’t a crisis. It’s an awakening.">
+<meta property="og:description" content="If you haven’t done your best work yet, congratulations. You’re right where you’re meant to be.">
 <meta property="og:image" content="https://midlife-mystic.com/avatar.jpg">
 <meta property="og:url" content="https://midlife-mystic.com/">
 <link rel="canonical" href="https://midlife-mystic.com/">
-<title>Midlife Mystic: marketing evolved. Most brands didn’t.</title>
+<title>Midlife Mystic: midlife isn’t a crisis. It’s an awakening.</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,9 +19,7 @@
 <style>
   :root{
     --paper:#F6EEDD;
-    --paper-2:#EFE2C8;
     --ink:#1B1420;
-    --ink-2:#2A2130;
     --muted:#5E5361;
     --sun:#FFD93B;
     --pink:#FF4F9A;
@@ -34,19 +32,15 @@
     --pad:clamp(1.25rem,5vw,3rem);
     --max:1160px;
     --line:2.5px solid var(--ink);
+    --groovy:"SOFT" 100,"WONK" 1;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   html,body{margin:0;background:var(--paper);overflow-x:clip}
-  body{
-    color:var(--ink);font-family:var(--font-body);font-weight:300;font-size:1.2rem;line-height:1.6;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden;
-  }
+  body{color:var(--ink);font-family:var(--font-body);font-weight:300;font-size:1.2rem;line-height:1.6;-webkit-font-smoothing:antialiased}
   ::selection{background:var(--pink);color:var(--paper)}
   a{color:inherit}
   img{max-width:100%;display:block}
-
-  /* paper grain */
   body::after{
     content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.16;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -54,98 +48,85 @@
 
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
   .mono{font-family:var(--font-mono);font-weight:500;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase}
-  .groovy{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-optical-sizing:auto}
   .balance{text-wrap:balance}
+  .display{font-family:var(--font-display);font-variation-settings:var(--groovy)}
 
-  /* ---------- buttons: chunky, inked, pressable ---------- */
+  /* ---------- buttons ---------- */
   .btn{
-    --bg:var(--sun);--fg:var(--ink);
+    --bg:var(--sun);--fg:var(--ink);--sh:var(--ink);
     display:inline-flex;align-items:center;justify-content:center;gap:.6em;
     font:600 1.05rem/1 var(--font-body);letter-spacing:.01em;text-decoration:none;cursor:pointer;
-    padding:1.05rem 1.45rem;border-radius:12px;border:var(--line);background:var(--bg);color:var(--fg);
-    box-shadow:4px 4px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease;
-    -webkit-tap-highlight-color:transparent;
+    padding:1.05rem 1.45rem;border-radius:12px;border:2.5px solid var(--sh);background:var(--bg);color:var(--fg);
+    box-shadow:4px 4px 0 var(--sh);transition:transform .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent;
   }
-  .btn:hover{transform:translate(-1px,-1px) rotate(-.6deg);box-shadow:6px 6px 0 var(--ink)}
-  .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+  .btn:hover{transform:translate(-1px,-1px) rotate(-.6deg);box-shadow:6px 6px 0 var(--sh)}
+  .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--sh)}
   .btn:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
   .btn .arrow{transition:transform .2s ease}
   .btn:hover .arrow{transform:translateX(3px)}
-  .btn-pink{--bg:var(--pink);--fg:var(--ink)}
   .btn-paper{--bg:var(--paper)}
   .btn-ink{--bg:var(--ink);--fg:var(--paper)}
+  .btn-pink{--bg:var(--pink)}
   .btn-lg{padding:1.2rem 1.7rem;font-size:1.12rem}
-  .on-dark .btn{border-color:var(--paper);box-shadow:4px 4px 0 var(--paper)}
-  .on-dark .btn:hover{box-shadow:6px 6px 0 var(--paper)}
-  .on-dark .btn:active{box-shadow:0 0 0 var(--paper)}
+  .on-dark .btn{--sh:var(--paper)}
 
   /* ---------- nav ---------- */
   .nav{
     position:fixed;inset:0 0 auto 0;z-index:50;padding:max(.85rem,env(safe-area-inset-top)) var(--pad) .85rem;
-    display:flex;align-items:center;justify-content:space-between;gap:1rem;transition:background .3s ease,border-color .3s ease;
-    border-bottom:2.5px solid transparent;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:2.5px solid transparent;transition:background .3s ease,border-color .3s ease;
   }
-  .nav.scrolled{background:rgba(246,238,221,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--ink)}
-  .wordmark{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:800;font-style:italic;font-size:1.35rem;letter-spacing:-.01em;line-height:1}
+  .nav.scrolled{background:rgba(246,238,221,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--ink)}
+  .wordmark{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:800;font-style:italic;font-size:1.35rem;letter-spacing:-.01em;line-height:1}
   .wordmark .dot{width:26px;height:26px;flex:none}
-  .nav .btn{padding:.7rem 1rem;font-size:.95rem;box-shadow:3px 3px 0 var(--ink)}
+  .nav .btn{padding:.7rem 1rem;font-size:.95rem;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+  .wordmark{white-space:nowrap}
+  @media(max-width:360px){.nav .btn .arrow{display:none}.wordmark .dot{display:none}}
+  @media(max-width:420px){.wordmark{font-size:1.15rem}.wordmark .dot{width:22px;height:22px}.nav .btn{padding:.65rem .8rem;font-size:.88rem}}
 
   /* ---------- hero ---------- */
-  .hero{position:relative;padding:clamp(7rem,16vh,9rem) 0 clamp(4rem,9vw,6rem);overflow:hidden}
+  .hero{position:relative;padding:clamp(7rem,15vh,9rem) 0 clamp(4.5rem,9vw,6.5rem)}
   .hero .grid{display:grid;gap:3rem;align-items:center}
-  @media(min-width:960px){.hero .grid{grid-template-columns:1.25fr 1fr}}
+  @media(min-width:960px){.hero .grid{grid-template-columns:1.3fr 1fr;gap:4rem}}
   .kicker{display:inline-flex;align-items:center;gap:.6rem;background:var(--ink);color:var(--paper);padding:.5rem .8rem;border-radius:8px;transform:rotate(-1.5deg)}
   .kicker i{width:8px;height:8px;border-radius:50%;background:var(--sun);display:block;animation:blink 1.6s ease-in-out infinite}
   @keyframes blink{50%{background:var(--pink)}}
-  .hero h1{
-    font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:850;
-    font-size:clamp(3.3rem,11.5vw,8.4rem);line-height:.88;letter-spacing:-.035em;margin:1.4rem 0 0;
-  }
-  .hero h1 .evolved{font-style:italic;font-weight:400;color:var(--violet)}
-  .hero h1 .hl{position:relative;display:inline-block;z-index:0;padding:0 .08em}
-  .hero h1 .hl::before{
-    content:"";position:absolute;z-index:-1;left:-.04em;right:-.06em;top:.12em;bottom:.02em;background:var(--pink);
-    border-radius:.18em;transform:rotate(-2.5deg) scaleX(0);transform-origin:left;animation:swipe .7s .6s cubic-bezier(.7,0,.2,1) forwards;
-  }
+  .hero h1{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:850;font-size:clamp(3.2rem,11vw,8rem);line-height:.9;letter-spacing:-.035em;margin:1.4rem 0 0}
+  .hero h1 .soft{font-style:italic;font-weight:400;color:var(--violet)}
+  .hl{position:relative;display:inline-block;z-index:0;padding:0 .08em}
+  .hl::before{content:"";position:absolute;z-index:-1;left:-.04em;right:-.06em;top:.12em;bottom:.02em;background:var(--pink);border-radius:.18em;transform:rotate(-2.5deg) scaleX(0);transform-origin:left;animation:swipe .7s .6s cubic-bezier(.7,0,.2,1) forwards}
   @keyframes swipe{to{transform:rotate(-2.5deg) scaleX(1)}}
-  .hero .sub{max-width:34rem;margin:1.8rem 0 0;font-size:clamp(1.2rem,2.5vw,1.42rem);line-height:1.5;color:var(--muted)}
-  .hero .sub b{color:var(--ink);font-weight:500}
+  .hero .sub{max-width:35rem;margin:1.8rem 0 0;font-size:clamp(1.2rem,2.5vw,1.4rem);line-height:1.55;color:var(--muted)}
+  .hero .sub b{display:block;margin-top:1rem;color:var(--ink);font-weight:500}
   .hero .ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
   @media(max-width:520px){.hero .ctas .btn{width:100%}}
 
-  /* speech bubbles */
-  .bubbles{position:relative;height:clamp(330px,52vw,470px);max-width:480px;width:100%;justify-self:center}
-  .bubble{
-    position:absolute;border:var(--line);border-radius:28px;padding:1rem 1.3rem 1.05rem;box-shadow:5px 5px 0 var(--ink);
-    font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:800;line-height:1;
-    animation:bob 5s ease-in-out infinite;
-  }
-  .bubble small{display:block;font-family:var(--font-mono);font-weight:500;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.45rem}
-  .bubble::after{content:"";position:absolute;width:22px;height:22px;background:inherit;border:var(--line);border-top:0;border-left:0;bottom:-13px;transform:rotate(45deg)}
-  .bubble.b1{background:var(--sun);left:0;top:4%;font-size:clamp(2rem,5vw,2.8rem);--r:-4deg}
-  .bubble.b1::after{left:28px}
-  .bubble.b2{background:var(--pink);right:0;top:34%;font-size:clamp(2rem,5vw,2.8rem);animation-delay:-1.7s;--r:3deg}
-  .bubble.b2::after{right:34px}
-  .bubble.b3{background:var(--teal);left:10%;top:66%;font-size:clamp(2rem,5vw,2.8rem);animation-delay:-3.2s;--r:-2deg}
-  .bubble.b3::after{left:44px}
-  @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-10px) rotate(calc(var(--r) * -.5))}}
-  .blob{position:absolute;z-index:-1;pointer-events:none;filter:blur(.3px)}
-  .blob.a{width:clamp(220px,40vw,420px);right:-4%;top:6%;color:var(--sun);opacity:.55;animation:morph 14s ease-in-out infinite}
-  .blob.b{width:clamp(160px,26vw,280px);left:-6%;bottom:-6%;color:var(--teal);opacity:.35;animation:morph 18s ease-in-out infinite reverse}
+  .portrait-wrap{position:relative;justify-self:center;width:min(86%,400px)}
+  .polaroid{margin:0;background:var(--paper);border:var(--line);padding:12px 12px 16px;box-shadow:8px 8px 0 var(--ink);transform:rotate(3deg);position:relative;z-index:1}
+  .polaroid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:2px solid var(--ink)}
+  .polaroid figcaption{font-family:var(--font-display);font-variation-settings:var(--groovy);font-style:italic;font-weight:600;font-size:1.3rem;text-align:center;margin-top:.7rem}
+  .tape{position:absolute;z-index:2;width:110px;height:30px;background:rgba(255,217,59,.85);border:2px solid var(--ink);top:-14px;left:50%;transform:translateX(-50%) rotate(-4deg)}
+  .bub{position:absolute;z-index:3;border:var(--line);border-radius:22px;padding:.65rem .95rem;box-shadow:4px 4px 0 var(--ink);font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:750;font-size:1.15rem;line-height:1.1;animation:bob 5s ease-in-out infinite}
+  .bub::after{content:"";position:absolute;width:16px;height:16px;background:inherit;border:var(--line);border-top:0;border-left:0;bottom:-10px;transform:rotate(45deg)}
+  .bub.q1{background:var(--teal);left:-10%;top:12%;--r:-5deg}
+  .bub.q1::after{right:22px}
+  .bub.q2{background:var(--pink);right:-8%;bottom:20%;--r:4deg;animation-delay:-2.4s}
+  .bub.q2::after{left:22px}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-9px) rotate(calc(var(--r) * -.5))}}
+  .blob{position:absolute;z-index:-1;pointer-events:none}
+  .blob.a{width:clamp(240px,42vw,460px);right:-6%;top:8%;color:var(--sun);opacity:.55;animation:morph 14s ease-in-out infinite}
+  .blob.b{width:clamp(160px,26vw,280px);left:-7%;bottom:-4%;color:var(--teal);opacity:.3;animation:morph 18s ease-in-out infinite reverse}
   @keyframes morph{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(25deg) scale(1.08)}}
-
-  /* rotating sticker */
-  .sticker{position:absolute;width:132px;height:132px;right:var(--pad);bottom:-36px;z-index:3;text-decoration:none}
-  .sticker svg{width:100%;height:100%;animation:spin 16s linear infinite}
-  .sticker .core{position:absolute;inset:34%;border-radius:50%;background:var(--ink);color:var(--sun);display:grid;place-items:center;font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:900;font-size:1.75rem;line-height:1}
+  .sticker{position:absolute;width:128px;height:128px;right:var(--pad);bottom:-34px;z-index:5;text-decoration:none}
+  .sticker svg{width:100%;height:100%;animation:spin 18s linear infinite}
+  .sticker .core{position:absolute;inset:33%;border-radius:50%;background:var(--ink);color:var(--sun);display:grid;place-items:center;font-size:1.5rem;line-height:1}
   @keyframes spin{to{transform:rotate(360deg)}}
-  @media(max-width:700px){.sticker{width:104px;height:104px;bottom:-30px}.sticker .core{font-size:1.35rem}}
+  @media(max-width:700px){.sticker{width:100px;height:100px;bottom:-28px}.sticker .core{font-size:1.15rem}}
 
   /* ---------- marquee ---------- */
   .marquee-clip{overflow:hidden;padding:1.2rem 0;margin:-1.2rem 0;position:relative;z-index:2}
   .marquee{background:var(--ink);color:var(--paper);overflow:hidden;padding:.95rem 0;border-block:var(--line);transform:rotate(-1.2deg);margin:0 -2%}
-  .marquee-track{display:flex;gap:2rem;width:max-content;animation:marquee 40s linear infinite}
-  .marquee span{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:700;font-style:italic;font-size:clamp(1.25rem,3vw,1.75rem);white-space:nowrap}
+  .marquee-track{display:flex;gap:2rem;width:max-content;animation:marquee 44s linear infinite}
+  .marquee span{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:700;font-style:italic;font-size:clamp(1.25rem,3vw,1.75rem);white-space:nowrap}
   .marquee b{font-style:normal;color:var(--sun);font-weight:400}
   .marquee b:nth-of-type(3n+2){color:var(--pink)}
   .marquee b:nth-of-type(3n){color:var(--teal)}
@@ -155,150 +136,132 @@
   section{position:relative}
   .block{padding:clamp(5rem,12vw,8.5rem) 0}
   .eyebrow{display:inline-block;margin-bottom:1.3rem}
-  .big{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:800;font-size:clamp(2.5rem,7vw,5.2rem);line-height:.95;letter-spacing:-.03em;margin:0}
+  .big{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:800;font-size:clamp(2.5rem,7vw,5.2rem);line-height:.95;letter-spacing:-.03em;margin:0}
   .big em{font-weight:400}
-  .lede{max-width:38rem;font-size:clamp(1.18rem,2.1vw,1.35rem);color:var(--muted);margin:1.4rem 0 0}
+  .lede{max-width:39rem;font-size:clamp(1.18rem,2.1vw,1.35rem);color:var(--muted);margin:1.4rem 0 0}
   .lede b{color:var(--ink);font-weight:500}
-
-  /* dark section */
   .dark{background:var(--ink);color:var(--paper)}
-  .dark .lede{color:#CFC4C9}
+  .dark .lede{color:#D2C8CC}
   .dark .lede b{color:var(--paper)}
-  .wave{display:block;width:100%;height:46px}
 
-  /* old vs new */
-  .versus{display:grid;gap:1.5rem;margin-top:3rem}
-  @media(min-width:820px){.versus{grid-template-columns:1fr 1fr;gap:2rem}}
-  .card{border-radius:22px;padding:clamp(1.5rem,4vw,2.2rem);position:relative}
-  .card.old{border:2.5px dashed #6D6170;color:#9B8F99}
-  .card.new{background:var(--paper);color:var(--ink);border:2.5px solid var(--paper);box-shadow:7px 7px 0 var(--pink);transform:rotate(1deg)}
-  .card h3{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:800;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1;margin:.6rem 0 1.1rem}
-  .card ul{list-style:none;margin:0;padding:0}
-  .card li{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:500;font-size:clamp(1.45rem,3.4vw,1.9rem);line-height:1.2;padding:.55rem 0;border-top:1.5px solid currentColor;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
-  .card.old li{border-color:#4A3F4E}
-  .card.new li{border-color:rgba(27,20,32,.18)}
-  .card li .note{font-family:var(--font-body);font-size:.92rem;font-weight:400;color:var(--muted);text-align:right}
-  .card.old li .note{color:#7D717F}
-  .card.old .strike{position:relative}
-  .card.old .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:55%;height:3px;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.2,1)}
-  .card.old.on .strike::after{transform:scaleX(1)}
-  .card.old.on li:nth-child(2) .strike::after{transition-delay:.15s}
-  .card.old.on li:nth-child(3) .strike::after{transition-delay:.3s}
-  .card.old.on li:nth-child(4) .strike::after{transition-delay:.45s}
-  .card.new .tag{position:absolute;top:-16px;right:18px;background:var(--sun);color:var(--ink);border:var(--line);border-radius:999px;padding:.35rem .8rem;transform:rotate(4deg)}
-  .where{margin-top:3.5rem}
-  .where p{margin:0 0 1rem;font-size:1.15rem}
-  .chips{display:flex;flex-wrap:wrap;gap:.65rem}
-  .chip{display:inline-block;padding:.6rem 1rem;border-radius:999px;border:2px solid currentColor;font-weight:500;font-size:1.02rem}
-  .chip:nth-child(1){background:var(--sun);color:var(--ink);border-color:var(--sun);transform:rotate(-2deg)}
-  .chip:nth-child(2){background:var(--pink);color:var(--ink);border-color:var(--pink);transform:rotate(1.5deg)}
-  .chip:nth-child(3){background:var(--teal);color:var(--ink);border-color:var(--teal);transform:rotate(-1deg)}
-  .chip:nth-child(4){background:var(--tang);color:var(--ink);border-color:var(--tang);transform:rotate(2deg)}
+  /* return section */
+  .truths{display:grid;gap:1.5rem;margin-top:3.2rem}
+  @media(min-width:860px){.truths{grid-template-columns:1.2fr 1fr;gap:2rem;align-items:start}}
+  .bag{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(1.6rem,4vw,2.4rem);box-shadow:8px 8px 0 var(--pink);transform:rotate(-1deg);position:relative}
+  .bag .tag{position:absolute;top:-16px;left:22px;background:var(--sun);border:var(--line);border-radius:999px;padding:.35rem .8rem;transform:rotate(-3deg)}
+  .bag h3{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:850;font-size:clamp(2rem,4.6vw,3rem);line-height:.98;letter-spacing:-.02em;margin:.6rem 0 1rem}
+  .bag h3 em{font-weight:400;color:var(--violet)}
+  .bag p{margin:0 0 .9rem;font-size:1.12rem}
+  .bag p:last-child{margin:0}
+  .alone{border:2.5px dashed #6D6170;border-radius:24px;padding:clamp(1.6rem,4vw,2.2rem)}
+  .alone h3{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:750;font-size:clamp(1.7rem,3.6vw,2.2rem);line-height:1.05;margin:.5rem 0 .8rem}
+  .alone h3 em{font-weight:400;color:var(--sun)}
+  .alone p{margin:0;color:#D2C8CC;font-size:1.1rem}
+  .reveal.on.bag{transform:rotate(-1deg)}
 
-  /* three conversations: staircase */
-  .stairs{display:grid;gap:1.25rem;margin-top:3.5rem;align-items:end}
-  @media(min-width:900px){.stairs{grid-template-columns:repeat(3,1fr);gap:1.25rem}}
-  .step{border:var(--line);border-radius:24px;padding:1.6rem 1.5rem 1.7rem;box-shadow:6px 6px 0 var(--ink);position:relative}
-  .step .num{position:absolute;top:-22px;left:20px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.3rem}
-  .step h3{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:850;font-size:clamp(2.4rem,5vw,3.2rem);line-height:.95;margin:.7rem 0 .2rem;letter-spacing:-.02em}
-  .step .why{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-style:italic;font-weight:500;font-size:1.45rem;margin:0 0 .9rem}
-  .step p{margin:0;font-size:1.1rem;line-height:1.5}
-  .step.s1{background:var(--sun)}
-  .step.s2{background:var(--pink)}
-  .step.s3{background:var(--teal)}
-  @media(min-width:900px){
-    .step.s1{min-height:330px}
-    .step.s2{min-height:410px}
-    .step.s3{min-height:490px}
+  /* signs slider */
+  .signs-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap}
+  .ctrl{display:flex;align-items:center;gap:.7rem}
+  .ctrl button{width:52px;height:52px;border-radius:12px;border:var(--line);background:var(--paper);box-shadow:3px 3px 0 var(--ink);font-size:1.3rem;cursor:pointer;transition:transform .1s ease,box-shadow .1s ease}
+  .ctrl button:active{transform:translate(3px,3px);box-shadow:none}
+  .ctrl button:disabled{opacity:.35;cursor:default}
+  .ctrl .count{min-width:3.4rem;text-align:center}
+  .track{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:2.4rem var(--pad) 1.6rem;margin-top:.6rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 var(--pad)}
+  .track::-webkit-scrollbar{display:none}
+  @media(min-width:1160px){.track{padding-left:calc((100vw - var(--max))/2 + var(--pad));scroll-padding-left:calc((100vw - var(--max))/2 + var(--pad))}}
+  .sign{flex:0 0 min(84vw,400px);scroll-snap-align:start;border:var(--line);border-radius:24px;padding:1.6rem 1.5rem 1.8rem;box-shadow:6px 6px 0 var(--ink);min-height:340px;display:flex;flex-direction:column;position:relative}
+  .sign:nth-child(odd){transform:rotate(-1deg)}
+  .sign:nth-child(even){transform:rotate(1deg)}
+  .sign .n{position:absolute;top:-22px;right:20px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.25rem}
+  .sign .icon{font-size:2.2rem;line-height:1;margin-bottom:.9rem}
+  .sign h3{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:850;font-size:clamp(1.9rem,4vw,2.4rem);line-height:.98;letter-spacing:-.02em;margin:.5rem 0 .9rem}
+  .sign p{margin:0;font-size:1.1rem;line-height:1.5}
+  .sign.s1{background:var(--sun)}
+  .sign.s2{background:var(--pink)}
+  .sign.s3{background:var(--teal)}
+  .sign.s4{background:var(--tang)}
+  .sign.s5{background:var(--violet);color:var(--paper)}
+  .sign.s5 .n{background:var(--paper);color:var(--ink)}
+  .sign.end{background:var(--paper);border-style:dashed;justify-content:center}
+  .sign.end h3 em{font-weight:400;color:var(--violet)}
+
+  /* values */
+  .values{background:var(--sun)}
+  .values .lede{color:var(--ink)}
+  .vals{display:grid;gap:1.4rem;margin-top:3rem}
+  details.val{border:var(--line);border-radius:24px;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+  details.val summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:1.2rem;align-items:center;padding:1.4rem 1.4rem;-webkit-tap-highlight-color:transparent}
+  details.val summary::-webkit-details-marker{display:none}
+  details.val summary:focus-visible{outline:3px solid var(--violet);outline-offset:-6px;border-radius:18px}
+  .val .badge{width:64px;height:64px;border-radius:50%;border:var(--line);display:grid;place-items:center;font-family:var(--font-display);font-weight:850;font-size:1.6rem}
+  .val.v1 .badge{background:var(--sun)}
+  .val.v2 .badge{background:var(--pink)}
+  .val.v3 .badge{background:var(--teal)}
+  .val h3{margin:0;font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:850;font-size:clamp(2rem,5.4vw,3.4rem);line-height:.95;letter-spacing:-.025em}
+  .val .topic{margin:.45rem 0 0;font-size:1.08rem;line-height:1.35}
+  .val .topic b{font-weight:500}
+  .val .plus{width:46px;height:46px;border-radius:50%;border:var(--line);display:grid;place-items:center;font-size:1.6rem;line-height:1;transition:transform .3s ease,background .2s ease}
+  details.val[open] .plus{transform:rotate(45deg);background:var(--ink);color:var(--paper)}
+  @media(max-width:560px){
+    details.val summary{grid-template-columns:1fr auto;gap:.9rem}
+    .val .badge{display:none}
   }
-  @media(max-width:899px){.step.s2{margin-left:6%}.step.s3{margin-left:12%}}
-  .ladder{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin-top:2.6rem;font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:700;font-size:clamp(1.3rem,3vw,1.7rem)}
-  .ladder .arr{font-family:var(--font-body);font-weight:300;color:var(--muted)}
+  .val .inside{padding:0 1.4rem 1.6rem;display:grid;gap:1.4rem}
+  @media(min-width:860px){.val .inside{grid-template-columns:1fr 1fr;padding-left:calc(1.4rem + 64px + 1.2rem);gap:2.5rem}}
+  .val .inside h4{margin:0 0 .4rem}
+  .val .inside p{margin:0 0 .8rem;font-size:1.1rem}
+  .val .pillar{display:inline-block;margin-top:.3rem;padding:.3rem .65rem;border:2px solid var(--ink);border-radius:999px}
+  .journey{width:100%;max-width:420px;margin-top:.6rem}
+  .journey text{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:700;font-size:15px;fill:var(--ink)}
+  .journey .path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 7}
+  .pillars-note{margin-top:2rem;font-size:1.05rem}
 
-  /* founder's conversations */
-  .mine{background:var(--sun)}
-  .mine-grid{display:grid;gap:2.5rem;align-items:start}
-  @media(min-width:960px){.mine-grid{grid-template-columns:330px 1fr;gap:4rem}}
-  .polaroid{margin:0;background:var(--paper);border:var(--line);padding:12px 12px 16px;box-shadow:7px 7px 0 var(--ink);transform:rotate(-3deg);max-width:330px;width:86%;justify-self:center}
-  @media(min-width:960px){.polaroid{width:100%;position:sticky;top:110px}}
-  .polaroid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:2px solid var(--ink)}
-  .polaroid figcaption{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-style:italic;font-weight:600;font-size:1.25rem;text-align:center;margin-top:.7rem}
-  .mine .lede{color:var(--ink)}
-  .convos{margin-top:2.2rem;display:grid;gap:1rem}
-  details.convo{border:var(--line);border-radius:20px;background:var(--paper);box-shadow:5px 5px 0 var(--ink);overflow:hidden;transition:transform .2s ease}
-  details.convo[open]{transform:rotate(-.4deg)}
-  details.convo summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1.2rem 1.3rem;-webkit-tap-highlight-color:transparent}
-  details.convo summary::-webkit-details-marker{display:none}
-  details.convo summary:focus-visible{outline:3px solid var(--violet);outline-offset:-6px;border-radius:16px}
-  .convo .pill{display:inline-block;padding:.3rem .65rem;border-radius:999px;border:2px solid var(--ink);margin-bottom:.55rem}
-  .convo.c1 .pill{background:var(--sun)}
-  .convo.c2 .pill{background:var(--pink)}
-  .convo.c3 .pill{background:var(--teal)}
-  .convo h3{margin:0;font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:750;font-size:clamp(1.5rem,3.6vw,2.1rem);line-height:1.05;letter-spacing:-.01em}
-  .convo .plus{width:42px;height:42px;border-radius:50%;border:var(--line);display:grid;place-items:center;font-size:1.5rem;line-height:1;font-weight:400;transition:transform .3s ease,background .2s ease;flex:none}
-  details.convo[open] .plus{transform:rotate(45deg);background:var(--ink);color:var(--paper)}
-  .convo .inside{padding:0 1.3rem 1.4rem;font-size:1.12rem}
-  .convo .inside p{margin:0 0 .8rem}
-  .convo .inside p:last-child{margin:0}
-  .invite{margin-top:2.6rem;padding-top:2rem;border-top:2.5px dashed var(--ink)}
-  .invite p{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:700;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.08;margin:0 0 1.5rem;letter-spacing:-.01em}
-
-  /* proof */
-  .proof{display:grid;gap:1rem;margin-top:2.8rem}
-  @media(min-width:760px){.proof{grid-template-columns:repeat(4,1fr)}}
-  .proof div{border-top:var(--line);padding-top:1rem}
-  .proof b{display:block;font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:850;font-size:clamp(2.3rem,5vw,3rem);line-height:1;letter-spacing:-.02em}
-  .proof span{display:block;margin-top:.4rem;color:var(--muted);font-size:1.05rem;line-height:1.4}
-
-  /* final cta */
-  .final{background:var(--pink);text-align:center;overflow:hidden}
-  .final .big{font-size:clamp(2.8rem,9vw,6.4rem);max-width:13ch;margin:0 auto}
-  .final .lede{margin:1.4rem auto 0;color:var(--ink)}
-  .final .btn{margin-top:2.4rem}
-  .final .fine{margin-top:1.3rem;font-size:1rem}
-  .final .spark{position:absolute;font-size:3rem;color:var(--sun);animation:spin 12s linear infinite;-webkit-text-stroke:2px var(--ink)}
-
-  /* other ways in */
-  .ways{display:grid;gap:1.5rem;margin-top:3rem}
-  @media(min-width:900px){.ways{grid-template-columns:repeat(3,1fr)}}
-  .way{border:var(--line);border-radius:22px;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column}
-  .way .art{aspect-ratio:4/3;border-bottom:var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
+  /* work with us */
+  .work .head{text-align:left}
+  .ways{display:grid;gap:1.6rem;margin-top:3rem}
+  @media(min-width:960px){.ways{grid-template-columns:1.25fr 1fr 1fr;align-items:stretch}}
+  .way{border:var(--line);border-radius:24px;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;position:relative}
+  .way .art{aspect-ratio:16/10;border-bottom:var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
   .way .art img{width:100%;height:100%;object-fit:cover}
   .way .body{padding:1.4rem 1.4rem 1.6rem;display:flex;flex-direction:column;flex:1}
-  .way h3{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:800;font-size:1.9rem;line-height:1;margin:.5rem 0 .6rem}
+  .way .num{font-family:var(--font-display);font-weight:800;font-size:1rem;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;margin-bottom:.8rem}
+  .way h3{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:850;font-size:clamp(1.8rem,3.4vw,2.2rem);line-height:1;margin:.4rem 0 .7rem;letter-spacing:-.015em}
   .way p{margin:0 0 1.4rem;color:var(--muted);font-size:1.08rem;flex:1}
-  .way .btn{align-self:flex-start;padding:.85rem 1.15rem;font-size:.98rem}
+  .way .btn{align-self:flex-start;padding:.9rem 1.2rem;font-size:1rem}
+  .way.one{background:var(--pink)}
+  .way.one p{color:var(--ink)}
+  .way .ribbon{position:absolute;top:14px;right:14px;z-index:2;background:var(--sun);border:var(--line);border-radius:999px;padding:.35rem .75rem;transform:rotate(4deg)}
+  .art.one{background:var(--sun)}
+  .art.one .face{width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:var(--line);box-shadow:5px 5px 0 var(--ink);transform:rotate(-4deg)}
+  .art.one .face img{width:100%;height:100%;object-fit:cover}
   .art.group{background:var(--violet)}
-  .art.video{background:var(--tang)}
-  .art .faces{display:flex}
-  .art .faces i{width:64px;height:64px;border-radius:50%;border:var(--line);margin-left:-14px;display:block}
-  .art .faces i:nth-child(1){background:var(--sun);margin-left:0}
-  .art .faces i:nth-child(2){background:var(--pink)}
-  .art .faces i:nth-child(3){background:var(--teal)}
-  .art .faces i:nth-child(4){background:var(--paper)}
-  .art .play{width:86px;height:86px;border-radius:50%;background:var(--paper);border:var(--line);box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center;font-size:1.9rem;padding-left:6px}
+  .art .date{background:var(--paper);border:var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--ink);text-align:center;padding:.7rem 1.3rem .8rem;transform:rotate(-3deg)}
+  .art .date .m{display:block}
+  .art .date .d{display:block;font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:900;font-size:3.4rem;line-height:1}
+  .art .date .y{display:block}
 
-  footer{background:var(--ink);color:var(--paper);padding:2.6rem 0 max(2.6rem,env(safe-area-inset-bottom))}
+  /* closing */
+  .closing{background:var(--ink);color:var(--paper);text-align:center;padding:clamp(5rem,12vw,8rem) 0;overflow:hidden}
+  .closing .big{max-width:14ch;margin:0 auto}
+  .closing .big em{color:var(--sun)}
+  .closing .btn{margin-top:2.2rem}
+  .spark{position:absolute;font-size:3rem;animation:spin 12s linear infinite}
+
+  footer{background:var(--ink);color:var(--paper);border-top:2px solid #3A3040;padding:2.4rem 0 max(2.4rem,env(safe-area-inset-bottom))}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center}
   footer p{margin:0;color:#B9AEB4;font-size:1rem}
 
-  /* reveal */
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
   .reveal.on{opacity:1;transform:none}
-  .card.new.reveal.on{transform:rotate(1deg)}
-  .polaroid.reveal.on{transform:rotate(-3deg)}
 
   /* ---------- consultation dialog ---------- */
-  dialog{
-    padding:0;border:var(--line);border-radius:22px;background:var(--paper);color:var(--ink);
-    width:min(640px,calc(100vw - 1.5rem));max-height:calc(100svh - 1.5rem);overflow:auto;box-shadow:8px 8px 0 var(--ink);
-  }
+  dialog{padding:0;border:var(--line);border-radius:22px;background:var(--paper);color:var(--ink);width:min(640px,calc(100vw - 1.5rem));max-height:calc(100svh - 1.5rem);overflow:auto;box-shadow:8px 8px 0 var(--ink)}
   dialog::backdrop{background:rgba(27,20,32,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   dialog[open]{animation:pop .4s cubic-bezier(.2,1.3,.4,1)}
   @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96) rotate(-1deg)}to{opacity:1;transform:none}}
   .dlg-head{position:sticky;top:0;z-index:2;background:var(--paper);padding:1.2rem 1.4rem 1rem;border-bottom:var(--line);display:flex;justify-content:space-between;align-items:center;gap:1rem}
   .steps{display:flex;gap:.35rem;flex:1;max-width:220px}
-  .steps i{flex:1;height:8px;border-radius:4px;border:2px solid var(--ink);background:transparent;transition:background .3s ease}
+  .steps i{flex:1;height:8px;border-radius:4px;border:2px solid var(--ink);transition:background .3s ease}
   .steps i.on:nth-child(1){background:var(--sun)}
   .steps i.on:nth-child(2){background:var(--pink)}
   .steps i.on:nth-child(3){background:var(--teal)}
@@ -307,16 +270,13 @@
   .fstep{display:none}
   .fstep.on{display:block;animation:fade .35s ease}
   @keyframes fade{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
-  .fstep h2{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:800;font-size:clamp(1.9rem,5vw,2.5rem);line-height:1;margin:.5rem 0 .5rem;letter-spacing:-.02em}
+  .fstep h2{font-family:var(--font-display);font-variation-settings:var(--groovy);font-weight:800;font-size:clamp(1.9rem,5vw,2.5rem);line-height:1;margin:.5rem 0;letter-spacing:-.02em}
   .fstep h2 em{font-weight:400}
   .fstep .hint{color:var(--muted);margin:0 0 1.3rem;font-size:1.1rem}
   .field{margin-bottom:1.1rem}
   .field label,.field .q{display:block;font-size:1.04rem;font-weight:500;margin-bottom:.45rem}
   .field .opt{color:var(--muted);font-weight:300}
-  input[type=text],input[type=email],textarea{
-    width:100%;font:inherit;font-weight:400;font-size:1.05rem;color:var(--ink);background:#FFFBF2;border:var(--line);
-    border-radius:12px;padding:.85rem .95rem;appearance:none;-webkit-appearance:none;transition:box-shadow .15s ease;
-  }
+  input[type=text],input[type=email],textarea{width:100%;font:inherit;font-weight:400;font-size:1.05rem;color:var(--ink);background:#FFFBF2;border:var(--line);border-radius:12px;padding:.85rem .95rem;appearance:none;-webkit-appearance:none;transition:box-shadow .15s ease}
   textarea{min-height:120px;resize:vertical;line-height:1.5}
   input:focus,textarea:focus{outline:none;box-shadow:4px 4px 0 var(--violet)}
   input::placeholder,textarea::placeholder{color:#9A8F96;font-weight:300}
@@ -335,19 +295,13 @@
   .back[hidden]{display:block;visibility:hidden}
   .done .seal{font-size:3.2rem;line-height:1;display:inline-block;animation:spin 8s linear infinite}
 
-  .toast{
-    position:fixed;left:50%;bottom:max(1.25rem,env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:80;visibility:hidden;
-    background:var(--ink);color:var(--paper);font-weight:400;padding:.9rem 1.2rem;border-radius:12px;font-size:1rem;max-width:calc(100vw - 2rem);
-    border:2.5px solid var(--paper);box-shadow:4px 4px 0 var(--pink);
-    transition:transform .4s cubic-bezier(.2,1.2,.4,1),visibility 0s .4s;
-  }
+  .toast{position:fixed;left:50%;bottom:max(1.25rem,env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:80;visibility:hidden;background:var(--ink);color:var(--paper);font-weight:400;padding:.9rem 1.2rem;border-radius:12px;font-size:1rem;max-width:calc(100vw - 2rem);border:2.5px solid var(--paper);box-shadow:4px 4px 0 var(--pink);transition:transform .4s cubic-bezier(.2,1.2,.4,1),visibility 0s .4s}
   .toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .4s cubic-bezier(.2,1.2,.4,1)}
 
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
-    .hero h1 .hl::before{transform:rotate(-2.5deg)}
-    .card.old .strike::after{transform:scaleX(1)}
+    .hl::before{transform:rotate(-2.5deg)}
   }
 </style>
 </head>
@@ -355,7 +309,6 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <!-- mark: three overlapping speech bubbles -->
     <symbol id="mark" viewBox="0 0 48 48">
       <circle cx="17" cy="19" r="12" fill="#FFD93B" stroke="#1B1420" stroke-width="2.5"/>
       <circle cx="31" cy="19" r="12" fill="#FF4F9A" stroke="#1B1420" stroke-width="2.5" style="mix-blend-mode:multiply"/>
@@ -367,231 +320,221 @@
 </svg>
 
 <header class="nav" id="nav">
-  <a class="wordmark" href="#top" aria-label="Midlife Mystic, back to top">
-    <svg class="dot"><use href="#mark"/></svg>Midlife Mystic
-  </a>
-  <button class="btn" data-consult>Let’s talk <span class="arrow" aria-hidden="true">→</span></button>
+  <a class="wordmark" href="#top" aria-label="Midlife Mystic, back to top"><svg class="dot"><use href="#mark"/></svg>Midlife Mystic</a>
+  <a class="btn" href="#work">Work with us <span class="arrow" aria-hidden="true">→</span></a>
 </header>
 
 <main id="top">
 
-  <!-- ============ HERO ============ -->
+  <!-- ============ HERO: what Midlife Mystic is ============ -->
   <section class="hero">
     <svg class="blob a" viewBox="0 0 500 500" aria-hidden="true"><use href="#blobpath" fill="currentColor"/></svg>
     <svg class="blob b" viewBox="0 0 500 500" aria-hidden="true"><use href="#blobpath" fill="currentColor"/></svg>
     <div class="wrap grid">
       <div>
-        <span class="kicker mono"><i></i>A creative agency</span>
-        <h1 class="balance">Marketing <span class="evolved">evolved.</span> Most brands <span class="hl">didn’t.</span></h1>
-        <p class="sub">The old model bought impressions. The new one starts conversations. <b>We help brands find the conversation at their core, and have it everywhere.</b></p>
+        <span class="kicker mono"><i></i>Midlife, reframed</span>
+        <h1 class="balance">Midlife isn’t a crisis. <span class="soft">It’s an</span> <span class="hl">awakening.</span></h1>
+        <p class="sub">For thousands of years, traditions around the world saw midlife as a rebirth: the moment we turn from chasing success out there to finding it within, and step into what we came here to do.
+          <b>So if you haven’t done your best work yet, congratulations. You’re right where you’re meant to be.</b></p>
         <div class="ctas">
-          <button class="btn btn-lg" data-consult>Find your 3 conversations <span class="arrow" aria-hidden="true">→</span></button>
-          <a class="btn btn-paper btn-lg" href="#how">How it works</a>
+          <a class="btn btn-lg" href="#return">What is Midlife Mystic? <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="btn btn-paper btn-lg" href="#work">Work with us</a>
         </div>
       </div>
-      <div class="bubbles" aria-hidden="true">
-        <div class="bubble b1"><small>Why they listen</small>Story</div>
-        <div class="bubble b2"><small>Why they stay</small>Personality</div>
-        <div class="bubble b3"><small>What they get</small>Value</div>
+      <div class="portrait-wrap">
+        <span class="tape" aria-hidden="true"></span>
+        <figure class="polaroid">
+          <img src="avatar.jpg" alt="The Midlife Mystic: a psychedelic portrait in round sunglasses" width="800" height="800">
+          <figcaption>Midlife. Mid-awakening.</figcaption>
+        </figure>
+        <span class="bub q1" aria-hidden="true">Right on time.</span>
+        <span class="bub q2" aria-hidden="true">Welcome home.</span>
       </div>
     </div>
-    <a class="sticker" href="#how" aria-label="Find your three conversations">
+    <a class="sticker" href="#return" aria-label="You’re right where you’re meant to be">
       <svg viewBox="0 0 200 200" aria-hidden="true">
         <defs><path id="circ" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
         <circle cx="100" cy="100" r="97" fill="#FFD93B" stroke="#1B1420" stroke-width="5"/>
-        <text font-family="Geist Mono, monospace" font-weight="500" font-size="17.5" letter-spacing="4.2" fill="#1B1420"><textPath href="#circ">FIND YOUR THREE CONVERSATIONS • FIND YOUR THREE CONVERSATIONS • </textPath></text>
+        <text font-family="Geist Mono, monospace" font-weight="500" font-size="15.2" letter-spacing="3.1" fill="#1B1420"><textPath href="#circ">RIGHT WHERE YOU’RE MEANT TO BE • RIGHT WHERE YOU’RE MEANT TO BE • </textPath></text>
       </svg>
-      <span class="core" aria-hidden="true">3</span>
+      <span class="core" aria-hidden="true">☼</span>
     </a>
   </section>
 
   <div class="marquee-clip"><div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Stop buying attention</span><b>●</b><span>Start a conversation</span><b>●</b><span>Story · Personality · Value</span><b>●</b><span>Social, stages, products, experiences</span><b>●</b><span>Weird is a strategy</span><b>●</b>
-      <span>Stop buying attention</span><b>●</b><span>Start a conversation</span><b>●</b><span>Story · Personality · Value</span><b>●</b><span>Social, stages, products, experiences</span><b>●</b><span>Weird is a strategy</span><b>●</b>
+      <span>Do your best work now</span><b>●</b><span>Return to your true nature</span><b>●</b><span>Midlife is a homecoming</span><b>●</b><span>Everything is energy</span><b>●</b><span>Congratulations, you’re right on time</span><b>●</b>
+      <span>Do your best work now</span><b>●</b><span>Return to your true nature</span><b>●</b><span>Midlife is a homecoming</span><b>●</b><span>Everything is energy</span><b>●</b><span>Congratulations, you’re right on time</span><b>●</b>
     </div>
   </div></div>
 
-  <!-- ============ OLD vs NEW ============ -->
-  <section class="block dark on-dark" style="margin-top:-1.5rem;padding-top:clamp(6.5rem,14vw,10rem)">
+  <!-- ============ NOT A REFRAME, A RETURN ============ -->
+  <section class="block dark on-dark" id="return" style="margin-top:-1.5rem;padding-top:clamp(6.5rem,14vw,10rem)">
     <div class="wrap">
-      <span class="eyebrow mono" style="color:var(--sun)">What changed</span>
-      <h2 class="big balance reveal">Impressions are out. <em>Conversations</em> are in.</h2>
-      <p class="lede reveal">For decades, marketing meant spending as much as you could to be seen by as many people as possible. That still works, sort of, if you have endless money and nothing to say. <b>The brands people love now are the ones they talk with, not the ones that talk at them.</b></p>
-      <div class="versus">
-        <div class="card old reveal" id="old">
-          <span class="mono">The old model</span>
-          <h3>Be seen.</h3>
-          <ul>
-            <li><span class="strike">Impressions</span><span class="note">How many saw it</span></li>
-            <li><span class="strike">Awareness</span><span class="note">Do they know your name</span></li>
-            <li><span class="strike">Reach</span><span class="note">Go wider</span></li>
-            <li><span class="strike">Spend more</span><span class="note">Buy attention</span></li>
-          </ul>
+      <span class="eyebrow mono" style="color:var(--sun)">Not a reframe. A return.</span>
+      <h2 class="big balance reveal">We got seduced by youth and beauty. It’s time for <em>different values.</em></h2>
+      <p class="lede reveal">Our culture treats midlife like the beginning of the end. Ancient wisdom says the opposite: it’s when we wake up to our potential and do the work we came here for. <b>Midlife Mystic isn’t a new idea. It’s a return to a very old truth.</b></p>
+      <div class="truths">
+        <div class="bag reveal">
+          <span class="tag mono">Let’s just say it</span>
+          <h3>We’re spiritual beings. <em>The cat’s out of the bag.</em></h3>
+          <p>Energy, intuition, manifestation. None of it is fringe anymore. Physics stopped being sure a long time ago that solid matter is the bottom layer of reality, and the rest of the world is finally catching up.</p>
+          <p><b style="font-weight:500">When you approach life, and business, from that understanding, magical things start to happen.</b></p>
         </div>
-        <div class="card new reveal">
-          <span class="tag mono">Now</span>
-          <span class="mono">The new model</span>
-          <h3>Be talked <em style="font-weight:400">with.</em></h3>
-          <ul>
-            <li>Conversation<span class="note">What you stand for</span></li>
-            <li>Connection<span class="note">Why they care</span></li>
-            <li>Community<span class="note">Who joins in</span></li>
-            <li>Earn attention<span class="note">Be worth replying to</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="where reveal">
-        <p>Once you know your conversation, you can have it anywhere:</p>
-        <div class="chips"><span class="chip">Social media</span><span class="chip">Live events</span><span class="chip">Your product</span><span class="chip">Experiences</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ THREE CONVERSATIONS ============ -->
-  <section class="block" id="how">
-    <div class="wrap">
-      <span class="eyebrow mono">How it works</span>
-      <h2 class="big balance reveal">Every brand has <em>three</em> conversations.</h2>
-      <p class="lede reveal">We help you find them, name them, and learn a dozen ways to have each one. They build on each other, like stairs.</p>
-      <div class="stairs">
-        <div class="step s1 reveal">
-          <span class="num">1</span>
-          <h3>Story</h3>
-          <p class="why">Why people listen.</p>
-          <p>Where you’ve come from and where you’re going. When people see your path, they start to picture where they could go too.</p>
-        </div>
-        <div class="step s2 reveal">
-          <span class="num">2</span>
-          <h3>Personality</h3>
-          <p class="why">Why they stay.</p>
-          <p>Your own way of doing it. Your style, your quirks, the fun. The stuff nobody else can copy, because it’s just you.</p>
-        </div>
-        <div class="step s3 reveal">
-          <span class="num">3</span>
-          <h3>Value</h3>
-          <p class="why">What they get.</p>
-          <p>The deep conversation, where lives actually change. It’s where your products live, and where your marketing leads people into a deeper relationship with you.</p>
-        </div>
-      </div>
-      <div class="ladder reveal" aria-label="Listen, then stay, then transform">
-        <span>They listen</span><span class="arr">→</span><span>they stay</span><span class="arr">→</span><span style="font-style:italic;color:var(--violet)">they’re changed.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ MY THREE ============ -->
-  <section class="block mine">
-    <div class="wrap mine-grid">
-      <figure class="polaroid reveal">
-        <img src="avatar.jpg" alt="The Midlife Mystic: a psychedelic portrait in round sunglasses" width="800" height="800" loading="lazy">
-        <figcaption>Hi. I’m the Mystic.</figcaption>
-      </figure>
-      <div>
-        <span class="eyebrow mono">From the founder</span>
-        <h2 class="big balance reveal">Here are <em>mine.</em></h2>
-        <p class="lede reveal">I practice what I preach. These are the three conversations I have everywhere I show up. Tap one to open it.</p>
-        <div class="convos">
-          <details class="convo c1 reveal">
-            <summary>
-              <div><span class="pill mono">Story</span><h3>The evolution of human consciousness</h3></div>
-              <span class="plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="inside">
-              <p>My own journey of evolution, growth and healing. Where I’ve come from, where I’m headed, and what I keep learning about how people really change.</p>
-              <p>It’s the reason anyone should listen to me in the first place.</p>
-            </div>
-          </details>
-          <details class="convo c2 reveal">
-            <summary>
-              <div><span class="pill mono">Personality</span><h3>Art</h3></div>
-              <span class="plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="inside">
-              <p>How to be an artist in the modern world. What it even means to be an artist now, how the definition of art keeps evolving, and why I believe art is what’s going to save the world.</p>
-            </div>
-          </details>
-          <details class="convo c3 reveal">
-            <summary>
-              <div><span class="pill mono">Value</span><h3>Business and marketing as sacred practice</h3></div>
-              <span class="plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="inside">
-              <p>I love business. I love marketing. I think they’re sacred practices, and when they’re done right they can create profound transformation, for the people doing the work and everyone it touches.</p>
-              <p>This is where we work together.</p>
-            </div>
-          </details>
-        </div>
-        <div class="invite reveal">
-          <p>If you like talking about any of this, we should probably talk.</p>
-          <button class="btn btn-ink btn-lg" data-consult>Let’s have a conversation <span class="arrow" aria-hidden="true">→</span></button>
+        <div class="alone reveal">
+          <span class="mono" style="color:var(--teal)">If you’re in it right now</span>
+          <h3>You’re not alone. <em>You’re early.</em></h3>
+          <p>All over the world, people are waking up to their true nature, often quietly, often feeling like the only one. We’re here to get that conversation out in the open.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ PROOF ============ -->
+  <!-- ============ SIGNS OF THE RETURN (slider) ============ -->
   <section class="block" style="padding-bottom:clamp(4rem,9vw,6rem)">
-    <div class="wrap">
-      <span class="eyebrow mono">The Mystic Method</span>
-      <h2 class="big balance reveal" style="font-size:clamp(2.2rem,5.5vw,4rem)">Weird on the outside. <em>Proven</em> on the inside.</h2>
-      <p class="lede reveal">Our process comes from 25 years as designers, animators, art directors and creative leaders, plus some ideas borrowed from mysticism.</p>
-      <div class="proof reveal">
-        <div><b>$1B</b><span>acquisition for an early-stage startup we helped build</span></div>
-        <div><b>Viral</b><span>campaigns for the world’s biggest brands</span></div>
-        <div><b>Shipped</b><span>products at the world’s biggest companies</span></div>
-        <div><b>Stanford</b><span>where the method has been taught</span></div>
+    <div class="wrap signs-head">
+      <div>
+        <span class="eyebrow mono">Signs of the return</span>
+        <h2 class="big balance reveal">Everywhere you look, people are <em>coming home.</em></h2>
+      </div>
+      <div class="ctrl" aria-label="Slideshow controls">
+        <button type="button" id="prev" aria-label="Previous">←</button>
+        <span class="mono count" id="count">1 / 6</span>
+        <button type="button" id="next-slide" aria-label="Next">→</button>
       </div>
     </div>
-  </section>
-
-  <!-- ============ FINAL CTA ============ -->
-  <section class="block final" id="consult">
-    <span class="spark" style="left:6%;top:12%" aria-hidden="true">✦</span>
-    <span class="spark" style="right:8%;bottom:14%;animation-direction:reverse;color:var(--teal)" aria-hidden="true">✦</span>
-    <div class="wrap">
-      <span class="eyebrow mono">Your move</span>
-      <h2 class="big balance reveal">Let us help you find your <em>three conversations.</em></h2>
-      <p class="lede reveal">Tell us about your brand and what you’re trying to change. If it feels like a fit, we’ll set up a real conversation about how we can help.</p>
-      <div class="reveal"><button class="btn btn-ink btn-lg" data-consult>Request a consultation <span class="arrow" aria-hidden="true">→</span></button></div>
-      <p class="fine reveal">We work with a small number of brands at a time. Takes about two minutes.</p>
+    <div class="track" id="track" tabindex="0" aria-label="Signs of the return, swipe to see more">
+      <article class="sign s1"><span class="n">1</span><span class="mono">Business</span><h3>We stopped believing big brands.</h3><p>We found out a lot of those promises were really about profit. Now we buy from people we trust: people who show us who they actually are.</p></article>
+      <article class="sign s2"><span class="n">2</span><span class="mono">The arts</span><h3>The human touch is the point.</h3><p>Machines can make almost anything now, so we’re falling back in love with the handmade, the imperfect, the unmistakably human.</p></article>
+      <article class="sign s3"><span class="n">3</span><span class="mono">Health</span><h3>Healing goes deeper.</h3><p>Meditation, breathwork, somatic work, psychedelic research. Healing is moving past symptoms toward the whole person: mind, body and spirit.</p></article>
+      <article class="sign s4"><span class="n">4</span><span class="mono">Education</span><h3>Learning to be whole.</h3><p>Schools are teaching mindfulness and emotional intelligence next to math. We’re remembering that a person is more than a test score.</p></article>
+      <article class="sign s5"><span class="n">5</span><span class="mono">Science</span><h3>Matter isn’t the whole story.</h3><p>From quantum physics to consciousness research, the question of what reality is actually made of is wide open again.</p></article>
+      <article class="sign end"><span class="n">6</span><span class="mono">And you</span><h3>Your midlife is part of it. <em>Welcome home.</em></h3><p>The same return is happening inside a lot of us at once.</p></article>
     </div>
   </section>
 
-  <!-- ============ OTHER WAYS IN ============ -->
-  <section class="block">
+  <!-- ============ VALUES / CONVERSATIONS ============ -->
+  <section class="block values" id="values">
     <div class="wrap">
-      <span class="eyebrow mono">Not ready for that?</span>
-      <h2 class="big balance reveal" style="font-size:clamp(2.2rem,5.5vw,4rem)">Other ways <em>in.</em></h2>
+      <span class="eyebrow mono">What we stand for</span>
+      <h2 class="big balance reveal">Three values. Three conversations we <em>love.</em></h2>
+      <p class="lede reveal">What we care about most, and what we never get tired of talking about. Tap one to go deeper.</p>
+      <div class="vals">
+        <details class="val v1 reveal">
+          <summary>
+            <span class="badge" aria-hidden="true">1</span>
+            <div><h3>Authenticity</h3><p class="topic">We love talking about <b>the evolution of human consciousness.</b></p></div>
+            <span class="plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="inside">
+            <div>
+              <h4 class="mono">Why we value it</h4>
+              <p>Because the most important thing is being who you are. And who we are, underneath everything, is spiritual.</p>
+              <span class="pillar mono">Brand pillar: Story</span>
+            </div>
+            <div>
+              <h4 class="mono">The conversation</h4>
+              <p>Consciousness is evolving because we’re living the hero’s journey on a planetary scale. We started at home, wandered off course chasing the wrong things, and now we’re coming back, wiser for the trip.</p>
+              <svg class="journey" viewBox="0 0 420 150" role="img" aria-label="A journey: home, then lost, then the return, wiser">
+                <path class="path" d="M30 60 C 110 160, 190 160, 230 105 S 330 20, 390 55"/>
+                <circle cx="30" cy="60" r="13" fill="#FFD93B" stroke="#1B1420" stroke-width="2.5"/>
+                <circle cx="190" cy="134" r="13" fill="#FF4F9A" stroke="#1B1420" stroke-width="2.5"/>
+                <circle cx="390" cy="55" r="13" fill="#2EC4B6" stroke="#1B1420" stroke-width="2.5"/>
+                <text x="12" y="30">Home</text><text x="140" y="112">Lost</text><text x="300" y="98">Return, wiser</text>
+              </svg>
+            </div>
+          </div>
+        </details>
+        <details class="val v2 reveal">
+          <summary>
+            <span class="badge" aria-hidden="true">2</span>
+            <div><h3>Compassion</h3><p class="topic">We love talking about <b>the creative process.</b></p></div>
+            <span class="plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="inside">
+            <div>
+              <h4 class="mono">Why we value it</h4>
+              <p>Making anything real means risking being seen. Compassion, for ourselves and for each other, is what keeps us creating when it gets hard.</p>
+              <span class="pillar mono">Brand pillar: Personality</span>
+            </div>
+            <div>
+              <h4 class="mono">The conversation</h4>
+              <p>Where ideas come from, how to get out of their way, and how your own way of making things becomes the thing people love about you.</p>
+            </div>
+          </div>
+        </details>
+        <details class="val v3 reveal">
+          <summary>
+            <span class="badge" aria-hidden="true">3</span>
+            <div><h3>Integrity</h3><p class="topic">We love talking about <b>business and marketing as sacred practice.</b></p></div>
+            <span class="plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="inside">
+            <div>
+              <h4 class="mono">Why we value it</h4>
+              <p>People can finally tell the difference between a promise and a pitch. Doing what you say is the new marketing.</p>
+              <span class="pillar mono">Brand pillar: Value</span>
+            </div>
+            <div>
+              <h4 class="mono">The conversation</h4>
+              <p>When business and marketing come from who you really are, they stop being manipulation and become service. That’s how marketing changes the world.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+      <p class="pillars-note reveal">Story, personality and value also happen to be the three pillars of a strong brand. That’s not an accident.</p>
+    </div>
+  </section>
+
+  <!-- ============ WORK WITH US ============ -->
+  <section class="block work" id="work">
+    <div class="wrap">
+      <span class="eyebrow mono">Work with us</span>
+      <h2 class="big balance reveal">If these are your conversations too, <em>let’s talk.</em></h2>
+      <p class="lede reveal">People do business with people. Now you know a little about who we are. Here’s how we can work together.</p>
       <div class="ways">
+        <article class="way one reveal">
+          <span class="ribbon mono">Most personal</span>
+          <div class="art one" aria-hidden="true"><div class="face"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></div></div>
+          <div class="body">
+            <span class="num">1</span>
+            <h3>One-on-one work</h3>
+            <p>Private work with us to find your story, personality and value, and turn them into marketing that sounds like you. Built on a method that helped take a startup to a $1B acquisition and has been taught at Stanford.</p>
+            <a class="btn btn-ink" href="#" data-one>Apply for one-on-one <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
         <article class="way reveal">
           <div class="art" style="background:#6FC4B9"><img src="guide-book.jpg" alt="Market Like a Mystic: A Guide for Artists, a turquoise hardcover book" width="720" height="900" loading="lazy"></div>
           <div class="body">
-            <span class="mono">Free guide</span>
+            <span class="num">2</span>
             <h3>Market Like a Mystic</h3>
             <p>Our free guide to marketing from the deepest layer of your work, not the shallowest.</p>
-            <a class="btn" href="#" data-guide>Get the guide <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn" href="https://mysticmethod.com/guide" target="_blank" rel="noopener">Read the free guide <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="way reveal">
-          <div class="art group" aria-hidden="true"><div class="faces"><i></i><i></i><i></i><i></i></div></div>
-          <div class="body">
-            <span class="mono">Group program</span>
-            <h3>Find your conversations, together</h3>
-            <p>Work through the method alongside a small group of founders and artists doing the same thing.</p>
-            <a class="btn btn-paper" href="#" data-group>Learn more <span class="arrow" aria-hidden="true">→</span></a>
+          <div class="art group" aria-hidden="true">
+            <div class="date"><span class="mono m">Starts</span><span class="d">Jan 11</span><span class="mono y">2027</span></div>
           </div>
-        </article>
-        <article class="way reveal">
-          <div class="art video" aria-hidden="true"><span class="play">▶</span></div>
           <div class="body">
-            <span class="mono">Free video</span>
-            <h3>Learn the Mystic Method</h3>
-            <p>A short video walk-through of how we find a brand’s three conversations. No email required.</p>
-            <a class="btn btn-paper" href="#" data-video>Watch it <span class="arrow" aria-hidden="true">→</span></a>
+            <span class="num">3</span>
+            <h3>Find Your Mystic Message</h3>
+            <p>A five-week group program to find your message and start sharing it with the world, alongside people on the same path.</p>
+            <a class="btn btn-paper" href="https://marketlikeamystic.com" target="_blank" rel="noopener">Join the program <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section class="closing on-dark">
+    <span class="spark" style="left:7%;top:16%;color:var(--pink)" aria-hidden="true">✦</span>
+    <span class="spark" style="right:9%;bottom:18%;color:var(--teal);animation-direction:reverse" aria-hidden="true">✦</span>
+    <div class="wrap">
+      <span class="eyebrow mono" style="color:var(--sun)">One more thing</span>
+      <h2 class="big balance reveal">Congratulations. You’re <em>right on time.</em></h2>
+      <div class="reveal"><a class="btn btn-lg" href="#work">Let’s talk <span class="arrow" aria-hidden="true">→</span></a></div>
     </div>
   </section>
 </main>
@@ -599,11 +542,11 @@
 <footer>
   <div class="wrap">
     <a class="wordmark" href="#top" style="color:var(--paper)"><svg class="dot"><use href="#mark"/></svg>Midlife Mystic</a>
-    <p>A creative agency. Let’s talk.</p>
+    <p>Return to your true nature.</p>
   </div>
 </footer>
 
-<!-- ============ CONSULTATION FORM ============ -->
+<!-- ============ ONE-ON-ONE FORM (used until ONE_ON_ONE_URL is set) ============ -->
 <dialog id="dlg" aria-labelledby="dlg-title">
   <div class="dlg-head">
     <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -612,7 +555,7 @@
   </div>
   <form id="form" novalidate>
     <div class="fstep on" data-step="1">
-      <span class="mono">Let’s talk</span>
+      <span class="mono">One-on-one</span>
       <h2 id="dlg-title">First, <em>who are you?</em></h2>
       <p class="hint">The real you, not the bio version.</p>
       <div class="row2">
@@ -620,16 +563,15 @@
         <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       </div>
       <div class="row2">
-        <div class="field"><label for="f-role">Your role</label><input id="f-role" name="role" type="text" placeholder="Founder, artist, CMO…" required></div>
-        <div class="field"><label for="f-site">Website or social <span class="opt">(optional)</span></label><input id="f-site" name="website" type="text" placeholder="yourbrand.com or @handle"></div>
+        <div class="field"><label for="f-role">What do you do?</label><input id="f-role" name="role" type="text" placeholder="Founder, artist, coach…" required></div>
+        <div class="field"><label for="f-site">Website or social <span class="opt">(optional)</span></label><input id="f-site" name="website" type="text" placeholder="yourwork.com or @handle"></div>
       </div>
     </div>
-
     <div class="fstep" data-step="2">
-      <span class="mono">Let’s talk</span>
-      <h2>Tell us about <em>the brand.</em></h2>
+      <span class="mono">One-on-one</span>
+      <h2>Tell us about <em>the work.</em></h2>
       <p class="hint">So we show up to the conversation prepared.</p>
-      <div class="field"><label for="f-biz">What’s the brand, and who is it for?</label><input id="f-biz" name="business" type="text" placeholder="e.g. A wellness app, a band, a design studio" required></div>
+      <div class="field"><label for="f-biz">What are you building, and who is it for?</label><input id="f-biz" name="business" type="text" placeholder="e.g. A wellness practice, a band, a design studio" required></div>
       <div class="field">
         <span class="q" id="q-team">How many people work with you?</span>
         <div class="opts" role="radiogroup" aria-labelledby="q-team">
@@ -637,8 +579,7 @@
           <label class="opt-chip"><input type="radio" name="team" value="2–10"><span>2–10</span></label>
           <label class="opt-chip"><input type="radio" name="team" value="11–50"><span>11–50</span></label>
           <label class="opt-chip"><input type="radio" name="team" value="51–250"><span>51–250</span></label>
-          <label class="opt-chip"><input type="radio" name="team" value="251–1,000"><span>251–1,000</span></label>
-          <label class="opt-chip"><input type="radio" name="team" value="1,000+"><span>1,000+</span></label>
+          <label class="opt-chip"><input type="radio" name="team" value="251+"><span>251+</span></label>
         </div>
       </div>
       <div class="field">
@@ -648,29 +589,23 @@
           <label class="opt-chip"><input type="radio" name="ad_spend" value="Under $1k"><span>Under $1k</span></label>
           <label class="opt-chip"><input type="radio" name="ad_spend" value="$1k–$10k"><span>$1k–$10k</span></label>
           <label class="opt-chip"><input type="radio" name="ad_spend" value="$10k–$50k"><span>$10k–$50k</span></label>
-          <label class="opt-chip"><input type="radio" name="ad_spend" value="$50k–$250k"><span>$50k–$250k</span></label>
-          <label class="opt-chip"><input type="radio" name="ad_spend" value="$250k+"><span>$250k+</span></label>
+          <label class="opt-chip"><input type="radio" name="ad_spend" value="$50k+"><span>$50k+</span></label>
         </div>
       </div>
     </div>
-
     <div class="fstep" data-step="3">
-      <span class="mono">Let’s talk</span>
-      <h2>And the <em>conversation?</em></h2>
+      <span class="mono">One-on-one</span>
+      <h2>And <em>the conversation?</em></h2>
       <p class="hint">No wrong answers. Weird is welcome.</p>
-      <div class="field"><label for="f-mission">What do you wish people were talking about when they talk about your brand?</label><textarea id="f-mission" name="mission" required></textarea></div>
-      <div class="field"><label for="f-block">What’s in the way right now? <span class="opt">(optional)</span></label><textarea id="f-block" name="obstacle" style="min-height:90px"></textarea></div>
+      <div class="field"><label for="f-mission">What do you most want people to understand about you and your work?</label><textarea id="f-mission" name="mission" required></textarea></div>
       <div class="field"><label for="f-src">How did you find us? <span class="opt">(optional)</span></label><input id="f-src" name="source" type="text" placeholder="Instagram, TikTok, a friend…"></div>
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     </div>
-
     <div class="fstep done" data-step="done">
       <span class="seal" aria-hidden="true">✦</span>
       <h2>Received. <em>Thank you.</em></h2>
-      <p class="hint">We read every request personally. If it feels like a fit, you’ll hear from us within a few days to set up a time to talk.</p>
-      <p class="hint">In the meantime, <a href="#" data-video>learn the Mystic Method</a>.</p>
+      <p class="hint">We read every request personally. If it feels like a fit, you’ll hear from us within a few days.</p>
     </div>
-
     <p class="err" id="err" role="alert"></p>
     <div class="dlg-foot" id="foot">
       <button type="button" class="back" id="back" hidden>← Back</button>
@@ -684,15 +619,13 @@
 <script>
 /* ------------------------------------------------------------------
    SETTINGS
-   FORM_ENDPOINT: where consultation requests are sent (e.g. a Formspree
-     URL like "https://formspree.io/f/xxxxxxx"). Until it’s set, requests
-     are NOT sent anywhere.
-   VIDEO_URL / GROUP_URL: until set, their buttons show a “coming soon” note.
+   ONE_ON_ONE_URL: the form one-on-one applicants should go to. Until it’s
+     set, the button opens the built-in form below instead.
+   FORM_ENDPOINT: where the built-in form sends requests (e.g. Formspree).
+     Until it’s set, built-in requests are NOT sent anywhere.
 ------------------------------------------------------------------- */
+const ONE_ON_ONE_URL = "";
 const FORM_ENDPOINT = "";
-const VIDEO_URL = "";
-const GROUP_URL = "";
-const GUIDE_URL = "https://mysticmethod.com/guide";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -706,13 +639,37 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
 /* reveal */
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
-}, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+}, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
 $$(".reveal").forEach(el => io.observe(el));
 
-/* only one founder conversation open at a time */
-$$("details.convo").forEach(d => d.addEventListener("toggle", () => {
-  if (d.open) $$("details.convo").forEach(o => { if (o !== d) o.open = false; });
+/* one value open at a time */
+$$("details.val").forEach(d => d.addEventListener("toggle", () => {
+  if (d.open) $$("details.val").forEach(o => { if (o !== d) o.open = false; });
 }));
+
+/* signs slider */
+const track = $("#track"), slides = $$(".sign", track);
+function current() {
+  const left = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).scrollPaddingLeft || 0);
+  let best = 0, dist = Infinity;
+  slides.forEach((s, i) => { const d = Math.abs(s.getBoundingClientRect().left - left); if (d < dist) { dist = d; best = i; } });
+  return best;
+}
+function updateCount() {
+  const i = current();
+  $("#count").textContent = `${i + 1} / ${slides.length}`;
+  $("#prev").disabled = track.scrollLeft < 5;
+  $("#next-slide").disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
+}
+function go(dir) {
+  const i = Math.min(slides.length - 1, Math.max(0, current() + dir));
+  slides[i].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+}
+$("#prev").addEventListener("click", () => go(-1));
+$("#next-slide").addEventListener("click", () => go(1));
+track.addEventListener("scroll", () => requestAnimationFrame(updateCount), { passive: true });
+track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } });
+updateCount();
 
 /* toast */
 let toastT;
@@ -721,25 +678,14 @@ function toast(msg) {
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3400);
 }
 
-/* outbound links: close the dialog first */
-function wire(sel, url, soon) {
-  $$(sel).forEach(a => {
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-    a.addEventListener("click", e => {
-      if (dlg.open) dlg.close();
-      if (url) return;
-      e.preventDefault(); toast(soon);
-    });
-  });
-}
-wire("[data-video]", VIDEO_URL, "The Mystic Method video is dropping soon. Follow along so you don’t miss it.");
-wire("[data-group]", GROUP_URL, "The group program opens soon. Follow along for the announcement.");
-wire("[data-guide]", GUIDE_URL, "Market Like a Mystic is almost ready.");
-
-/* ---------------- consultation dialog ---------------- */
+/* one-on-one button: external form if set, otherwise built-in form */
 const steps = ["1", "2", "3"];
 let cur = 0, sent = false;
 const ARROW = '<span class="arrow" aria-hidden="true">→</span>';
+$$("[data-one]").forEach(a => {
+  if (ONE_ON_ONE_URL) { a.href = ONE_ON_ONE_URL; a.target = "_blank"; a.rel = "noopener"; return; }
+  a.addEventListener("click", e => { e.preventDefault(); if (!sent) show(cur); dlg.showModal(); });
+});
 
 function show(i) {
   cur = i;
@@ -760,8 +706,6 @@ function finish() {
   $("#stepcount").textContent = "Sent";
   $("#foot").style.display = "none"; err.textContent = "";
 }
-
-$$("[data-consult]").forEach(b => b.addEventListener("click", () => { if (!sent) show(cur); dlg.showModal(); }));
 $("[data-close]").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 $("#back").addEventListener("click", () => show(Math.max(0, cur - 1)));
@@ -779,7 +723,6 @@ function validStep(i) {
   }
   return true;
 }
-
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!validStep(cur)) return;
@@ -787,15 +730,11 @@ form.addEventListener("submit", async (e) => {
   const data = Object.fromEntries(new FormData(form).entries());
   if (data._gotcha) { finish(); return; }
   delete data._gotcha;
-  data._subject = `Consultation request: ${data.name} (${data.business})`;
+  data._subject = `One-on-one request: ${data.name} (${data.business})`;
   const btn = $("#next"); btn.disabled = true; btn.textContent = "Sending…";
   try {
     if (FORM_ENDPOINT) {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(data)
-      });
+      const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
       if (!res.ok) throw new Error("bad status " + res.status);
     } else {
       console.warn("FORM_ENDPOINT is not set; this request was not sent anywhere:", data);
@@ -804,9 +743,7 @@ form.addEventListener("submit", async (e) => {
   } catch (x) {
     show(cur);
     err.textContent = "Something went sideways sending that. Please try again in a moment.";
-  } finally {
-    btn.disabled = false;
-  }
+  } finally { btn.disabled = false; }
 });
 </script>
 </body>
