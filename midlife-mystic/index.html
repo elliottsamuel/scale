@@ -128,7 +128,7 @@
   .sign:nth-child(5) .kind{color:#A795FF}
   .sign:nth-child(6) .kind{color:var(--clay)}
   .sign h3{font-size:1.75rem;line-height:1.12;margin:.8rem 0 .9rem}
-  .sign p{font-size:1.08rem;line-height:1.6;margin:0;color:#D9CFDC}
+  .sign p{font-size:1.08rem;line-height:1.6;margin:0;color:var(--muted)}
   .sign:nth-child(1){background:var(--ochre)}
   .sign:nth-child(2){background:var(--rose)}
   .sign:nth-child(3){background:var(--sage)}
@@ -188,6 +188,40 @@
   .closing p{margin:1.4rem auto 0;max-width:30rem;color:var(--muted)}
   .closing .sig{font-size:2.2rem;margin-top:1.6rem}
 
+  /* light sections: same components, light palette */
+  .light{
+    --linen:#FBF8F3;--linen-2:#F3EEE5;--card:#FFFFFF;--ink:#2A2230;--muted:#675C6B;--soft:#9A8E9C;
+    --rule:rgba(42,34,48,.13);--clay:#C42F72;
+    --rose:#F9C9DD;--ochre:#FCE79C;--sage:#BFE9E2;--plum:#DCD3FB;--peach:#FDD6B8;
+    background:var(--linen);color:var(--ink);color-scheme:light;
+  }
+  .light .sign{border-color:transparent}
+  .light .sign .kind{color:var(--ink)!important;opacity:.6}
+  .light .way{box-shadow:0 18px 44px -30px rgba(42,34,48,.28)}
+  .light .way .pic.date{color:var(--ink);border-color:transparent}
+
+  /* hero orb, in place of the portrait */
+  .orb{position:absolute;z-index:-1;pointer-events:none;width:min(70vw,560px);aspect-ratio:1;right:-12vw;top:12%;border-radius:50%;
+    background:radial-gradient(circle at 42% 40%,rgba(255,227,107,.55),rgba(255,138,61,.32) 38%,rgba(255,79,154,.16) 60%,transparent 72%);
+    filter:blur(6px);animation:breathe 10s ease-in-out infinite}
+  @media(min-width:900px){.orb{right:2vw;top:16%}}
+  @keyframes breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
+  .hero{isolation:isolate}
+  .hero .copy{max-width:44rem}
+
+  /* bridge into the signs */
+  .bridge{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:300;font-size:clamp(1.45rem,3.6vw,2rem);line-height:1.35;color:var(--muted);max-width:34rem;margin:0 0 clamp(3rem,7vw,4.5rem);padding-left:1.2rem;border-left:3px solid;border-image:linear-gradient(var(--sun),var(--pink),var(--teal)) 1}
+  .bridge em{font-style:italic;color:var(--ink)}
+  .more{margin-top:2rem}
+  .values-lead{margin:1.2rem 0 0;color:var(--muted);font-size:1.15rem}
+
+  /* closing note with the portrait */
+  .note-grid{display:grid;gap:3.4rem;align-items:center}
+  @media(min-width:900px){.note-grid{grid-template-columns:320px 1fr;gap:4.5rem}}
+  .note-grid .arch{width:min(70%,320px)}
+  .note-grid h2{margin-bottom:1.6rem}
+  .note-grid h2 em{color:var(--clay)}
+
   footer{border-top:1px solid var(--rule);padding:2rem 0 max(2rem,env(safe-area-inset-bottom))}
   footer .wide{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;align-items:center}
   footer p{margin:0;color:var(--soft);font-size:.98rem}
@@ -246,54 +280,28 @@
 
 <main id="top">
 
+  <!-- ============ HERO (dark) ============ -->
   <section class="hero">
     <div class="glow" aria-hidden="true"></div>
-    <div class="wide hero-grid">
-      <div>
+    <div class="orb" aria-hidden="true"></div>
+    <div class="wide">
+      <div class="copy">
         <span class="label">Midlife Mystic</span>
         <h1 class="balance">Midlife isn’t the end of something. <em>It’s a homecoming.</em></h1>
         <p class="intro">For thousands of years, traditions around the world have understood midlife as a time of rebirth: when we turn from chasing success out there to finding it within, and finally step into what we came here to do.</p>
         <p class="intro"><strong>So if you haven’t done your best work yet, you’re not behind. You’re right where you’re meant to be.</strong></p>
         <div class="actions">
-          <a class="btn" href="#welcome">Come on in <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="btn" href="#signs">Come on in <span class="arrow" aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="arch">
-        <div class="frame"><img src="avatar.jpg" alt="The Midlife Mystic: a colorful painted portrait in round sunglasses" width="800" height="800"></div>
-        <span class="note" aria-hidden="true">so glad you’re here</span>
-      </div>
     </div>
   </section>
 
-  <section class="welcome" id="welcome">
-    <div class="read">
-      <div class="letter reveal">
-        <span class="label">A note before you go further</span>
-        <p>If you found your way here from one of our videos, you probably already know a little of what we talk about. This is the longer version.</p>
-        <p>Midlife Mystic began as a way of making sense of our own midlife: the unraveling, the questions, the strange feeling of waking up. It turned into something bigger, a place for anyone going through the same thing to feel less alone, and maybe a little excited about what comes next.</p>
-        <p>Pull up a chair.</p>
-        <span class="sig" aria-hidden="true">— Midlife Mystic</span>
-      </div>
+  <!-- ============ SIGNS (light) ============ -->
+  <section class="block light" id="signs" style="padding-bottom:clamp(3.5rem,8vw,5rem)">
+    <div class="wide">
+      <p class="bridge reveal">And you’re not the only one coming home. <em>Right now, it feels like the whole world is.</em></p>
     </div>
-  </section>
-
-  <section class="block band">
-    <div class="read essay">
-      <span class="label">Not a reframe, a return</span>
-      <h2 class="balance reveal">We got seduced by youth and beauty. <em>We need different values now.</em></h2>
-      <div class="reveal">
-        <p>Our culture treats midlife like the beginning of the end. The old wisdom says the opposite: this is when we’re meant to wake up to our potential and do our best work.</p>
-        <p>So Midlife Mystic isn’t really a new idea. It’s a return to a very old one.</p>
-      </div>
-      <blockquote class="pull reveal"><p>All over the world, people are quietly returning to their true nature, as spiritual beings.</p></blockquote>
-      <div class="reveal">
-        <p>We don’t think that’s fringe anymore. Energy, intuition, manifestation: more and more of us have felt them at work in our own lives. Even physics stopped being sure, a long time ago, that solid matter is the bottom layer of reality.</p>
-        <p>And when we live, and work, from that understanding, something shifts. Things start to feel a little more like magic.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" style="padding-bottom:clamp(3.5rem,8vw,5rem)">
     <div class="wide signs-top">
       <div>
         <span class="label">Signs of the return</span>
@@ -313,12 +321,17 @@
       <article class="sign"><span class="kind">And in you</span><h3>Your midlife is part of it.</h3><p>The same return is happening inside a lot of us at once. Welcome home.</p></article>
     </div>
     <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="wide more reveal">
+      <a class="link" href="return/">Why we call it a return, not a reframe <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
   </section>
 
-  <section class="block band">
+  <!-- ============ VALUES (dark) ============ -->
+  <section class="block" id="values">
     <div class="read">
       <span class="label">What we care about</span>
       <h2 class="balance reveal">Three values, and the conversations <em>we love most.</em></h2>
+      <p class="values-lead reveal">This is what coming home looks like for us. Tap one to go deeper.</p>
       <div class="vals reveal">
         <details class="val v1">
           <summary>
@@ -365,7 +378,8 @@
     </div>
   </section>
 
-  <section class="block" id="together">
+  <!-- ============ WAYS (light) ============ -->
+  <section class="block light" id="together">
     <div class="read">
       <span class="label">If you’d like to keep talking</span>
       <h2 class="balance reveal">If these are your conversations too, <em>we’d love to hear from you.</em></h2>
@@ -402,11 +416,21 @@
     </div>
   </section>
 
-  <section class="closing band">
-    <div class="read">
-      <h2 class="balance reveal">Thank you for being here. <em>You’re right on time.</em></h2>
-      <p class="reveal">Wherever you are in your own return, we’re glad our paths crossed.</p>
-      <span class="sig reveal" aria-hidden="true">with love, Midlife Mystic</span>
+  <!-- ============ A NOTE FROM US (dark) ============ -->
+  <section class="block" id="note">
+    <div class="wide note-grid">
+      <div class="arch reveal">
+        <div class="frame"><img src="avatar.jpg" alt="The Midlife Mystic: a colorful painted portrait in round sunglasses" width="800" height="800" loading="lazy"></div>
+        <span class="note" aria-hidden="true">so glad you’re here</span>
+      </div>
+      <div class="letter reveal">
+        <span class="label">A note from us</span>
+        <h2 class="balance">Thank you for being here. <em>You’re right on time.</em></h2>
+        <p>If you found your way here from one of our videos, you probably already knew a little of what we talk about. Now you know the longer version.</p>
+        <p>Midlife Mystic began as a way of making sense of our own midlife: the unraveling, the questions, the strange feeling of waking up. It turned into something bigger, a place for anyone going through the same thing to feel less alone, and maybe a little excited about what comes next.</p>
+        <p>Wherever you are in your own return, we’re glad our paths crossed.</p>
+        <span class="sig" aria-hidden="true">with love, Midlife Mystic</span>
+      </div>
     </div>
   </section>
 </main>
