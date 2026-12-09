@@ -166,7 +166,10 @@
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-talk]");
     if (!t) return;
-    e.preventDefault(); open();
+    e.preventDefault();
+    /* a button can preselect answers, e.g. data-talk="Marketing|One-on-one" */
+    if (t.dataset.talk && !sent) t.dataset.talk.split("|").forEach(v => $$("input[type=checkbox]", form).forEach(i => { if (i.value === v) i.checked = true; }));
+    open();
   });
   if (location.hash === "#talk") { history.replaceState(null, "", location.pathname + location.search); open(); }
 

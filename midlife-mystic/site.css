@@ -443,3 +443,14 @@
   .opt-chip input{pointer-events:none}
   .fstep.on{animation:none}
   html.lock body{position:fixed;left:0;right:0;width:100%}
+
+  /* help cards: all three the same height and padding as Let's talk */
+  .ways{grid-auto-rows:1fr}
+  .guide-body,.program-body{padding:clamp(1.6rem,4.5vw,2.4rem) clamp(1.4rem,4.5vw,2.6rem);align-self:center}
+  .guide h3{margin-bottom:1.4rem}
+  .program h3{margin-bottom:.7rem}
+  .program-date{margin-bottom:1.5rem}
+  .program-card{padding:2rem 0 2rem clamp(1.2rem,3.5vw,2.2rem)}
+  .program-card img{max-width:170px}
+  .guide-row{gap:.7rem}
+  .chat .end{display:flex;flex-wrap:wrap;gap:.6rem}
