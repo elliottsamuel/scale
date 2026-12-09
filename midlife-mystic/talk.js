@@ -8,7 +8,7 @@
      Until it’s set, requests are NOT sent anywhere.
 ------------------------------------------------------------------- */
 (function () {
-  const FORM_ENDPOINT = "";
+  const FORM_ENDPOINT = "https://formspree.io/f/xzegdrar";
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -195,19 +195,20 @@
     data.format = fd.getAll("format").join(", ");
     if (data._gotcha) { finish(); return; }
     delete data._gotcha;
+    data.form = "Let’s talk";
     data._subject = `Let’s talk: ${data.name}`;
     const btn = $("#next"); btn.disabled = true; btn.textContent = "Sending…";
     try {
       if (FORM_ENDPOINT) {
         const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
-        if (!res.ok) throw new Error("bad status " + res.status);
+        if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error((j.errors || []).map(x => x.message).join(" ") || "bad status " + res.status); }
       } else {
         console.warn("FORM_ENDPOINT is not set; this request was not sent anywhere:", data);
       }
       finish();
     } catch (x) {
       header(cur);
-      err.textContent = "Something went wrong sending that. Please try again in a moment.";
+      err.textContent = /^bad status|fetch|network/i.test(x.message) ? "Something went wrong sending that. Please try again in a moment." : x.message;
     } finally { btn.disabled = false; }
   });
 })();

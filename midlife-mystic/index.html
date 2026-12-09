@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Jost:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="site.css?v=13">
+<link rel="stylesheet" href="site.css?v=14">
 </head>
 <body>
 
@@ -337,7 +337,7 @@
 ------------------------------------------------------------------- */
 /* GUIDE_ENDPOINT: where the free-guide email sign-up goes (e.g. your email
    list’s form URL). Until it’s set, sign-ups are NOT sent anywhere. */
-const GUIDE_ENDPOINT = "";
+const GUIDE_ENDPOINT = "https://formspree.io/f/xzegdrar";
 const GUIDE_URL = "https://mysticmethod.com/guide";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -508,15 +508,15 @@ gForm.addEventListener("submit", async e => {
   const btn = $("button", gForm); btn.disabled = true;
   try {
     if (GUIDE_ENDPOINT) {
-      const res = await fetch(GUIDE_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ email, _subject: "Free guide request" }) });
-      if (!res.ok) throw new Error("bad status " + res.status);
-      gMsg.innerHTML = "Thank you! It’s on its way to your inbox.";
+      const res = await fetch(GUIDE_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ email, form: "Free guide", _subject: "Free guide request" }) });
+      if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error((j.errors || []).map(x => x.message).join(" ") || "bad status " + res.status); }
+      gMsg.innerHTML = `Thank you! You can <a href="${GUIDE_URL}" target="_blank" rel="noopener">read the guide right here</a>.`;
     } else {
       console.warn("GUIDE_ENDPOINT is not set; this sign-up was not sent anywhere:", email);
       gMsg.innerHTML = `Thank you! You can <a href="${GUIDE_URL}" target="_blank" rel="noopener">read the guide right here</a>.`;
     }
     gForm.reset();
-  } catch (x) { gMsg.textContent = "Something went wrong. Please try again in a moment."; }
+  } catch (x) { gMsg.textContent = /^bad status|fetch|network/i.test(x.message) ? "Something went wrong. Please try again in a moment." : x.message; }
   finally { btn.disabled = false; }
 });
 
@@ -621,6 +621,6 @@ track.addEventListener("scroll", () => requestAnimationFrame(update), { passive:
 track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } });
 update();
 </script>
-<script src="talk.js?v=13" defer></script>
+<script src="talk.js?v=14" defer></script>
 </body>
 </html>
