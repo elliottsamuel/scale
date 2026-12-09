@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Midlife Mystic: midlife isn’t the end of something. It’s a homecoming, and the time to do our best work.">
+<meta name="description" content="Midlife Mystic: midlife isn’t an end. It’s a homecoming, and the time to do our best work.">
 <meta name="theme-color" content="#16111B">
 <meta property="og:title" content="Midlife Mystic">
-<meta property="og:description" content="Midlife isn’t the end of something. It’s a homecoming.">
+<meta property="og:description" content="Midlife isn’t an end. It’s a homecoming.">
 <meta property="og:image" content="https://midlife-mystic.com/avatar.jpg">
 <meta property="og:url" content="https://midlife-mystic.com/">
 <link rel="canonical" href="https://midlife-mystic.com/">
@@ -77,16 +77,29 @@
   .link:hover .arrow,.btn:hover .arrow{transform:translateX(3px)}
 
   .nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:max(1rem,env(safe-area-inset-top)) var(--pad) 1rem;display:flex;justify-content:space-between;align-items:center;transition:background .4s ease,box-shadow .4s ease}
-  .nav.scrolled{background:rgba(22,17,27,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--rule)}
+  .nav,.nav .link,.nav .wordmark{transition:background .6s ease,color .6s ease,box-shadow .6s ease}
+  .nav.scrolled{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .nav.scrolled.bar-light{--ink:#2A2230;--clay:#C42F72;--rule:rgba(42,34,48,.12);background:rgba(251,248,243,.96);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
+  .nav.scrolled.bar-dark{--ink:#F4EDE3;--clay:#FF6FAE;--rule:rgba(244,237,227,.12);background:rgba(22,17,27,.96);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
+  .wordmark{color:var(--ink)}
   .wordmark{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-style:italic;font-weight:400;font-size:1.3rem;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:.55rem}
   .wordmark .sun{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFE36B,#FF8A3D 55%,#FF4F9A);box-shadow:0 0 0 4px rgba(255,79,154,.14)}
   .nav .link{font-size:1rem;white-space:nowrap}
 
-  .hero{padding:clamp(7.5rem,18vh,10rem) 0 clamp(4rem,10vw,6rem);position:relative}
+  .hero{min-height:100svh;display:flex;align-items:center;padding:7rem 0 5rem;position:relative;isolation:isolate;overflow:hidden;background:#16111B}
+  .hero .wide{width:100%}
+  .hero canvas,.hero .glow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+  .hero canvas{opacity:0;transition:opacity 2.4s ease}
+  .hero canvas.ready{opacity:1}
   .hero .glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 45% at 78% 18%,rgba(255,212,59,.16),transparent 70%),radial-gradient(45% 40% at 92% 60%,rgba(255,79,154,.18),transparent 70%),radial-gradient(50% 40% at 8% 75%,rgba(46,196,182,.14),transparent 70%)}
   .hero-grid{display:grid;gap:3.2rem;align-items:center}
   @media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:4.5rem}}
-  .hero h1{font-size:clamp(2.8rem,8.4vw,5.4rem);line-height:1.02;margin:0 0 1.6rem}
+  .hero h1{font-size:clamp(3.3rem,11vw,6.6rem);line-height:.98;margin:0 0 1.8rem}
+  .hero h1 span,.hero h1 em{display:block;text-wrap:balance}
+  .hero .sub{font-size:clamp(1.2rem,2.6vw,1.45rem);line-height:1.55;color:var(--muted);max-width:30rem;margin:0}
+  .hero h1,.hero .sub{opacity:0;transform:translateY(18px);animation:heroIn 1.6s cubic-bezier(.22,1,.36,1) forwards}
+  .hero .sub{animation-delay:.45s}
+  @keyframes heroIn{to{opacity:1;transform:none}}
   .hero h1 em{color:var(--clay)}
   .hero .intro{font-size:clamp(1.18rem,2.3vw,1.32rem);color:var(--muted);max-width:33rem}
   .hero .intro strong{color:var(--ink);font-weight:400}
@@ -139,35 +152,39 @@
   .dots i{width:7px;height:7px;border-radius:4px;background:var(--rule);transition:background .3s ease,width .3s ease}
   .dots i.on{background:var(--clay);width:20px}
 
-  .vals{margin-top:2.4rem;border-top:1px solid var(--rule)}
-  details.val{border-bottom:1px solid var(--rule)}
-  details.val summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1.6rem 0;-webkit-tap-highlight-color:transparent}
-  details.val summary::-webkit-details-marker{display:none}
-  details.val summary:focus-visible{outline:2px solid var(--clay);outline-offset:4px;border-radius:6px}
-  .val h3{font-size:clamp(1.9rem,5vw,2.5rem);line-height:1.05}
-  .val .topic{margin:.35rem 0 0;color:var(--muted);font-size:1.08rem;line-height:1.45}
-  .val .dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:.6rem;vertical-align:.25em}
-  .val.v1 .dot{background:var(--sun)}
-  .val.v2 .dot{background:var(--pink)}
-  .val.v3 .dot{background:var(--teal)}
-  .val .toggle{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-size:1.3rem;font-weight:300;line-height:1;transition:transform .7s cubic-bezier(.22,1,.36,1),background .5s ease,color .5s ease,border-color .5s ease;color:var(--muted)}
-  details.val.is-open .toggle{transform:rotate(135deg);background:var(--card);color:var(--ink);border-color:transparent}
-  .val .dot{transition:box-shadow .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
-  details.val.is-open .dot{transform:scale(1.15)}
-  details.val.v1.is-open .dot{box-shadow:0 0 0 6px rgba(255,212,59,.16),0 0 18px rgba(255,212,59,.45)}
-  details.val.v2.is-open .dot{box-shadow:0 0 0 6px rgba(255,79,154,.16),0 0 18px rgba(255,79,154,.45)}
-  details.val.v3.is-open .dot{box-shadow:0 0 0 6px rgba(46,196,182,.16),0 0 18px rgba(46,196,182,.45)}
-  .val h3{transition:letter-spacing .8s cubic-bezier(.22,1,.36,1)}
-  details.val.is-open h3{letter-spacing:-.005em}
-  .val .inside{padding:0 0 1.9rem}
-  .val .inside p{font-size:1.12rem}
-  .val .inside .why{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-style:italic;font-weight:300;font-size:1.35rem;line-height:1.4}
-  .val .pillar{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
-  .journey{width:100%;max-width:400px;margin:.4rem 0 1.4rem}
-  .journey circle,.journey text{transform-box:fill-box;transform-origin:center}
-  .journey text{font-family:var(--font-hand);font-size:20px;fill:var(--clay)}
-  .journey .path{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 6}
-  .vals-note{margin-top:1.6rem;color:var(--muted);font-size:1.05rem}
+  /* values as pills */
+  .pills{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.4rem}
+  .pill{display:inline-flex;align-items:center;gap:.7rem;padding:.8rem 1.35rem .85rem 1.1rem;border-radius:999px;border:1px solid var(--rule);background:rgba(244,237,227,.04);color:var(--ink);
+    font:350 clamp(1.25rem,3.4vw,1.55rem)/1 var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .6s cubic-bezier(.22,1,.36,1),color .6s cubic-bezier(.22,1,.36,1),border-color .6s ease,transform .25s ease}
+  .pill:hover{border-color:rgba(244,237,227,.38)}
+  .pill:active{transform:scale(.97)}
+  .pill:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+  .pill .dot{width:11px;height:11px;border-radius:50%;flex:none;transition:background .6s ease,box-shadow .8s cubic-bezier(.22,1,.36,1)}
+  .pill.v1 .dot{background:var(--sun)} .pill.v2 .dot{background:var(--pink)} .pill.v3 .dot{background:var(--teal)}
+  .pill.on{color:#16111B}
+  .pill.on .dot{background:#16111B}
+  .pill.v1.on{background:var(--sun);border-color:var(--sun);box-shadow:0 0 28px -6px rgba(255,212,59,.55)}
+  .pill.v2.on{background:var(--pink);border-color:var(--pink);box-shadow:0 0 28px -6px rgba(255,79,154,.55)}
+  .pill.v3.on{background:var(--teal);border-color:var(--teal);box-shadow:0 0 28px -6px rgba(46,196,182,.55)}
+  .val-stage{position:relative}
+  .val-panel{padding-top:1.4rem}
+  .val-card{background:var(--card);border-radius:22px;padding:clamp(1.6rem,4.5vw,2.5rem);border-top:3px solid var(--accent)}
+  .val-panel.v1{--accent:var(--sun)} .val-panel.v2{--accent:var(--pink)} .val-panel.v3{--accent:var(--teal)}
+  .val-card .kicker{display:block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
+  .val-card .means{font-size:1.12rem;color:var(--muted)}
+  .val-card .means b{color:var(--ink);font-weight:400}
+  .val-card .why{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-style:italic;font-weight:300;font-size:clamp(1.35rem,3.4vw,1.6rem);line-height:1.35;margin:1.6rem 0 1.1rem}
+  .val-card p{font-size:1.12rem}
+  .val-card .topic{margin:0;font-size:.98rem;color:var(--soft)}
+  .val-card .topic b{color:var(--muted);font-weight:400}
+  .illo{display:block;width:100%;max-width:420px;margin:.6rem 0 1.4rem;overflow:visible}
+  .illo circle,.illo text{transform-box:fill-box;transform-origin:center}
+  .illo text{font-family:var(--font-hand);font-size:20px;fill:var(--clay)}
+  .illo .path{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 6}
+  .vals-hint{margin:1.1rem 0 0;color:var(--soft);font-size:1rem;transition:opacity .5s ease}
+  .vals-hint.gone{opacity:0}
+  .illo.ripple{overflow:hidden}
 
   .ways{margin-top:2.6rem;display:grid;gap:1.2rem}
   .way{display:grid;gap:1.2rem;background:var(--card);border-radius:20px;padding:clamp(1.5rem,4vw,2rem);box-shadow:0 18px 40px -32px rgba(0,0,0,.35)}
@@ -200,18 +217,7 @@
   .light .way{box-shadow:0 18px 44px -30px rgba(42,34,48,.28)}
   .light .way .pic.date{color:var(--ink);border-color:transparent}
 
-  /* hero orb, in place of the portrait */
-  .orb{position:absolute;z-index:-1;pointer-events:none;width:min(70vw,560px);aspect-ratio:1;right:-12vw;top:12%;border-radius:50%;
-    background:radial-gradient(circle at 42% 40%,rgba(255,227,107,.55),rgba(255,138,61,.32) 38%,rgba(255,79,154,.16) 60%,transparent 72%);
-    filter:blur(6px);animation:breathe 10s ease-in-out infinite}
-  @media(min-width:900px){.orb{right:2vw;top:16%}}
-  @keyframes breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
-  .hero{isolation:isolate}
-  .hero .copy{max-width:44rem}
 
-  /* bridge into the signs */
-  .bridge{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:300;font-size:clamp(1.45rem,3.6vw,2rem);line-height:1.35;color:var(--muted);max-width:34rem;margin:0 0 clamp(3rem,7vw,4.5rem);padding-left:1.2rem;border-left:3px solid;border-image:linear-gradient(var(--sun),var(--pink),var(--teal)) 1}
-  .bridge em{font-style:italic;color:var(--ink)}
   .more{margin-top:2rem}
   .values-lead{margin:1.2rem 0 0;color:var(--muted);font-size:1.15rem}
 
@@ -283,29 +289,19 @@
   <!-- ============ HERO (dark) ============ -->
   <section class="hero">
     <div class="glow" aria-hidden="true"></div>
-    <div class="orb" aria-hidden="true"></div>
+    <canvas id="dawn" aria-hidden="true"></canvas>
     <div class="wide">
-      <div class="copy">
-        <span class="label">Midlife Mystic</span>
-        <h1 class="balance">Midlife isn’t the end of something. <em>It’s a homecoming.</em></h1>
-        <p class="intro">For thousands of years, traditions around the world have understood midlife as a time of rebirth: when we turn from chasing success out there to finding it within, and finally step into what we came here to do.</p>
-        <p class="intro"><strong>So if you haven’t done your best work yet, you’re not behind. You’re right where you’re meant to be.</strong></p>
-        <div class="actions">
-          <a class="btn" href="#signs">Come on in <span class="arrow" aria-hidden="true">↓</span></a>
-        </div>
-      </div>
+      <h1><span>Midlife isn’t an end.</span> <em>It’s a homecoming.</em></h1>
+      <p class="sub">For thousands of years, it’s been understood as a rebirth: the time we finally step into what we came here to do.</p>
     </div>
   </section>
 
   <!-- ============ SIGNS (light) ============ -->
   <section class="block light" id="signs" style="padding-bottom:clamp(3.5rem,8vw,5rem)">
-    <div class="wide">
-      <p class="bridge reveal">And you’re not the only one coming home. <em>Right now, it feels like the whole world is.</em></p>
-    </div>
     <div class="wide signs-top">
       <div>
         <span class="label">Signs of the return</span>
-        <h2 class="balance reveal">You can see it <em>everywhere,</em> once you start looking.</h2>
+        <h2 class="balance reveal">And you’re not alone in <em>what you’re seeking.</em></h2>
       </div>
       <div class="arrows">
         <button type="button" id="prev" aria-label="Previous">←</button>
@@ -322,7 +318,7 @@
     </div>
     <div class="dots" id="dots" aria-hidden="true"></div>
     <div class="wide more reveal">
-      <a class="link" href="return/">Why we call it a return, not a reframe <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="link" href="return/">We got seduced by youth and beauty <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -331,50 +327,50 @@
     <div class="read">
       <span class="label">What we care about</span>
       <h2 class="balance reveal">Three values, and the conversations <em>we love most.</em></h2>
-      <p class="values-lead reveal">This is what coming home looks like for us. Tap one to go deeper.</p>
-      <div class="vals reveal">
-        <details class="val v1">
-          <summary>
-            <div><h3><span class="dot" aria-hidden="true"></span>Authenticity</h3><p class="topic">The evolution of human consciousness</p></div>
-            <span class="toggle" aria-hidden="true">+</span>
-          </summary>
-          <div class="inside">
+      <div class="pills reveal">
+        <button type="button" class="pill v1" aria-expanded="false" aria-controls="val-1"><span class="dot" aria-hidden="true"></span>Authenticity</button>
+        <button type="button" class="pill v2" aria-expanded="false" aria-controls="val-2"><span class="dot" aria-hidden="true"></span>Compassion</button>
+        <button type="button" class="pill v3" aria-expanded="false" aria-controls="val-3"><span class="dot" aria-hidden="true"></span>Respect</button>
+      </div>
+      <p class="vals-hint" id="vals-hint">Tap one to go deeper.</p>
+      <div class="val-stage" id="val-stage">
+        <div class="val-panel v1" id="val-1" hidden>
+          <div class="val-card">
+            <span class="kicker">One of the three pillars of a premium brand</span>
+            <p class="means"><b>Authenticity</b> means your work comes from who you really are, and people can feel it. In a world full of copies, it’s what makes you the only one who does what you do.</p>
             <p class="why">Because the most important thing is being who you are. And underneath everything, who we are is spiritual.</p>
             <p>We think consciousness is evolving because we’re living a hero’s journey together. We started at home, wandered off course chasing the wrong things, and now we’re finding our way back, a little wiser for the trip.</p>
-            <svg class="journey" viewBox="0 0 400 140" role="img" aria-label="A journey from home, to lost, to the return">
+            <svg class="illo" viewBox="0 0 400 140" role="img" aria-label="A journey from home, to lost, to the return">
               <path class="path" d="M28 56 C 100 150, 180 150, 220 100 S 316 22, 372 52"/>
               <circle cx="28" cy="56" r="9" fill="#FFD43B"/>
               <circle cx="182" cy="126" r="9" fill="#FF4F9A"/>
               <circle cx="372" cy="52" r="9" fill="#2EC4B6"/>
               <text x="8" y="30">home</text><text x="150" y="102">lost</text><text x="280" y="96">the return</text>
             </svg>
-            <span class="pillar">Brand pillar: story</span>
+            <p class="topic"><b>The conversation we love most here:</b> the evolution of human consciousness.</p>
           </div>
-        </details>
-        <details class="val v2">
-          <summary>
-            <div><h3><span class="dot" aria-hidden="true"></span>Compassion</h3><p class="topic">The creative process</p></div>
-            <span class="toggle" aria-hidden="true">+</span>
-          </summary>
-          <div class="inside">
-            <p class="why">Because making anything real means risking being seen, and compassion is what keeps us creating when it gets hard.</p>
-            <p>We love talking about where ideas come from, how to get out of their way, and how your own way of making things becomes what people love about you.</p>
-            <span class="pillar">Brand pillar: personality</span>
+        </div>
+        <div class="val-panel v2" id="val-2" hidden>
+          <div class="val-card">
+            <span class="kicker">One of the three pillars of a premium brand</span>
+            <p class="means"><b>Compassion</b> means people can feel that you genuinely care, about them and about the world. It’s what turns an audience into a community.</p>
+            <p class="why">Because it’s a hard world for the most uniquely brilliant people to be authentic in, and to express themselves fully.</p>
+            <p>So we have compassion for everyone on the path to deeper authenticity, and for the challenges faced by millions around the world, including those who never get the chance to use their voice or have an impact.</p>
+            <svg class="illo ripple" viewBox="0 0 400 214" role="img" aria-label="Ripples spreading out from you, to your people, to millions"><path class="path" d="M80 185 A 50 50 0 0 0 30 135"/><path class="path" d="M160 185 A 130 130 0 0 0 30 55"/><path class="path" d="M280 185 A 250 250 0 0 0 30 -65"/><circle cx="30" cy="185" r="9" fill="#FF4F9A"/><circle cx="79" cy="173" r="5" fill="#FF4F9A"/><circle cx="65" cy="150" r="5" fill="#FF4F9A"/><circle cx="42" cy="136" r="5" fill="#FF4F9A"/><circle cx="156" cy="154" r="4.5" fill="#FFD43B"/><circle cx="146" cy="127" r="4.5" fill="#FFD43B"/><circle cx="131" cy="104" r="4.5" fill="#FFD43B"/><circle cx="111" cy="84" r="4.5" fill="#FFD43B"/><circle cx="88" cy="69" r="4.5" fill="#FFD43B"/><circle cx="61" cy="59" r="4.5" fill="#FFD43B"/><circle cx="273" cy="125" r="4" fill="#2EC4B6"/><circle cx="265" cy="99" r="4" fill="#2EC4B6"/><circle cx="254" cy="74" r="4" fill="#2EC4B6"/><circle cx="241" cy="50" r="4" fill="#2EC4B6"/><circle cx="225" cy="28" r="4" fill="#2EC4B6"/><text x="30" y="212" text-anchor="middle">you</text><text x="160" y="212" text-anchor="middle">your people</text><text x="280" y="212" text-anchor="middle">millions</text></svg>
+            <p class="topic"><b>The conversation we love most here:</b> the creative process.</p>
           </div>
-        </details>
-        <details class="val v3">
-          <summary>
-            <div><h3><span class="dot" aria-hidden="true"></span>Integrity</h3><p class="topic">Business and marketing as sacred practice</p></div>
-            <span class="toggle" aria-hidden="true">+</span>
-          </summary>
-          <div class="inside">
-            <p class="why">Because people can feel the difference between a promise and a pitch.</p>
-            <p>When business and marketing come from who you really are, they stop being about persuasion and start being a form of service. We believe that’s how marketing can change the world.</p>
-            <span class="pillar">Brand pillar: value</span>
+        </div>
+        <div class="val-panel v3" id="val-3" hidden>
+          <div class="val-card">
+            <span class="kicker">One of the three pillars of a premium brand</span>
+            <p class="means"><b>Respect</b> means your work is valued for what it’s truly worth, by people who are glad to pay for it.</p>
+            <p class="why">Because we know how hard you’ve worked to get here.</p>
+            <p>If you’re thinking about humanity and how to genuinely create a better future, you have our full respect. We think you’re one of the most important people in the world. That’s why we want to teach you how to have a bigger impact: your work deserves the respect of many more people.</p>
+            <svg class="illo" viewBox="0 0 400 150" role="img" aria-label="Steps climbing from all your work, to here, to a bigger impact"><path class="path" d="M20 132 H110 V100 H200 V68 H290 V36 H380"/><circle cx="30" cy="132" r="9" fill="#FFD43B"/><circle cx="245" cy="68" r="9" fill="#FF4F9A"/><circle cx="372" cy="36" r="9" fill="#2EC4B6"/><text x="8" y="116">all that work</text><text x="232" y="52">here</text><text x="262" y="18">a bigger impact</text></svg>
+            <p class="topic"><b>The conversation we love most here:</b> business and marketing as sacred practice.</p>
           </div>
-        </details>
+        </div>
       </div>
-      <p class="vals-note reveal">Story, personality and value are also the three pillars of a strong brand. We don’t think that’s a coincidence.</p>
     </div>
   </section>
 
@@ -382,7 +378,7 @@
   <section class="block light" id="together">
     <div class="read">
       <span class="label">If you’d like to keep talking</span>
-      <h2 class="balance reveal">If these are your conversations too, <em>we’d love to hear from you.</em></h2>
+      <h2 class="balance reveal">If you’re also passionate about these topics, <em>we’d love to hear from you.</em></h2>
       <p class="muted reveal" style="margin-top:1.4rem">People do business with people. Now you know a little about who we are. Here are a few ways we can spend time together.</p>
       <div class="ways">
         <article class="way reveal">
@@ -390,7 +386,7 @@
           <div>
             <span class="meta">One-on-one</span>
             <h3>Work with us personally</h3>
-            <p>Private sessions to uncover your story, your personality and your value, and to share them in a way that feels like you.</p>
+            <p>Work with Mystic to uncover your story, your personality and your value, and to share them in a way that feels like you.</p>
             <a class="link" href="#" data-one>Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -399,7 +395,7 @@
           <div>
             <span class="meta">Free guide</span>
             <h3>Market Like a Mystic</h3>
-            <p>Our free guide to sharing your work from its deepest layer, not its shallowest.</p>
+            <p>Our free guide to sharing your work with the people most likely to appreciate it.</p>
             <a class="link" href="https://mysticmethod.com/guide" target="_blank" rel="noopener">Read the guide <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -426,8 +422,7 @@
       <div class="letter reveal">
         <span class="label">A note from us</span>
         <h2 class="balance">Thank you for being here. <em>You’re right on time.</em></h2>
-        <p>If you found your way here from one of our videos, you probably already knew a little of what we talk about. Now you know the longer version.</p>
-        <p>Midlife Mystic began as a way of making sense of our own midlife: the unraveling, the questions, the strange feeling of waking up. It turned into something bigger, a place for anyone going through the same thing to feel less alone, and maybe a little excited about what comes next.</p>
+        <p>Midlife Mystic began as a way of making sense of our own midlife: the unraveling, the questions, the strange feeling of waking up. It turned into something bigger, a place for anyone going through the same thing to feel less alone, and maybe even excited about what comes next.</p>
         <p>Wherever you are in your own return, we’re glad our paths crossed.</p>
         <span class="sig" aria-hidden="true">with love, Midlife Mystic</span>
       </div>
@@ -438,7 +433,6 @@
 <footer>
   <div class="wide">
     <a class="wordmark" href="#top" style="font-size:1.1rem"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a>
-    <p>Return to your true nature.</p>
   </div>
 </footer>
 
@@ -518,9 +512,21 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const dlg = $("#dlg"), form = $("#form"), err = $("#err");
 
-const nav = $("#nav");
-const onScroll = () => nav.classList.toggle("scrolled", scrollY > 30);
-addEventListener("scroll", onScroll, { passive: true }); onScroll();
+/* header: once scrolled it becomes a bar in the opposite tone of the section under it */
+const nav = $("#nav"), themeMeta = $('meta[name="theme-color"]');
+const zones = $$("main > section, footer");
+function onScroll() {
+  const scrolled = scrollY > 30;
+  nav.classList.toggle("scrolled", scrolled);
+  const y = nav.offsetHeight;
+  const z = zones.find(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+  const overLight = !!(z && z.classList.contains("light"));
+  nav.classList.toggle("bar-dark", overLight);
+  nav.classList.toggle("bar-light", !overLight);
+  const tc = !scrolled ? "#16111B" : overLight ? "#16111B" : "#FBF8F3";
+  if (themeMeta.content !== tc) themeMeta.content = tc;
+}
+addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
 
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
@@ -531,49 +537,109 @@ $$(".reveal").forEach(el => io.observe(el));
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const EASE_OUT = "cubic-bezier(.22,1,.36,1)";
 const EASE_IN = "cubic-bezier(.55,0,.45,1)";
-function expand(d) {
-  const inside = d.querySelector(".inside");
-  if (d._anim) d._anim.cancel();
-  d.open = true; d.classList.add("is-open");
-  if (reduceMotion) return;
-  const h = inside.offsetHeight;
-  inside.style.overflow = "hidden";
-  const a = d._anim = inside.animate(
-    [{ height: "0px", opacity: 0 }, { height: h + "px", opacity: 1 }],
-    { duration: 750, easing: EASE_OUT });
-  a.onfinish = () => { inside.style.overflow = ""; d._anim = null; };
+const pills = $$(".pill"), stage = $("#val-stage"), panels = $$(".val-panel", stage), hint = $("#vals-hint");
+let openIdx = -1, stageAnim = null;
+function bloom(panel) {
   /* each line drifts up out of a soft blur, one after another */
-  [...inside.children].forEach((c, i) => c.animate(
+  [...$(".val-card", panel).children].forEach((c, i) => c.animate(
     [{ opacity: 0, transform: "translateY(14px)", filter: "blur(4px)" },
      { opacity: 1, transform: "none", filter: "blur(0)" }],
-    { duration: 900, delay: 140 + i * 110, easing: EASE_OUT, fill: "backwards" }));
-  /* the journey drawing: its dots and words appear along the path */
-  $$(".journey circle, .journey text", inside).forEach((el, i) => el.animate(
+    { duration: 900, delay: 120 + i * 100, easing: EASE_OUT, fill: "backwards" }));
+  /* the drawing: its path fades in, then its dots and words appear in turn */
+  $$(".illo .path", panel).forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1100, delay: 380, easing: "ease", fill: "backwards" }));
+  $$(".illo circle, .illo text", panel).forEach((el, i) => el.animate(
     [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1)" }],
-    { duration: 700, delay: 420 + (i % 3) * 220, easing: EASE_OUT, fill: "backwards" }));
-  const path = $(".journey .path", inside);
-  if (path) path.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1100, delay: 360, easing: "ease", fill: "backwards" });
+    { duration: 700, delay: 480 + Math.min(i, 14) * 80, easing: EASE_OUT, fill: "backwards" }));
 }
-function collapse(d) {
-  const inside = d.querySelector(".inside");
-  if (d._anim) d._anim.cancel();
-  d.classList.remove("is-open");
-  if (reduceMotion) { d.open = false; return; }
-  const h = inside.offsetHeight;
-  inside.style.overflow = "hidden";
-  const a = d._anim = inside.animate(
-    [{ height: h + "px", opacity: 1, filter: "blur(0)" }, { height: "0px", opacity: 0, filter: "blur(3px)" }],
-    { duration: 520, easing: EASE_IN });
-  a.onfinish = () => { d.open = false; inside.style.overflow = ""; d._anim = null; };
+function tweenStage(from, to, dur, ease, done) {
+  if (stageAnim) stageAnim.cancel();
+  stage.style.overflow = "hidden";
+  stageAnim = stage.animate([{ height: from + "px" }, { height: to + "px" }], { duration: dur, easing: ease });
+  stageAnim.onfinish = () => { stage.style.overflow = ""; stageAnim = null; if (done) done(); };
 }
-$$("details.val").forEach(d => {
-  d.querySelector("summary").addEventListener("click", e => {
-    e.preventDefault();
-    if (d.classList.contains("is-open")) { collapse(d); return; }
-    $$("details.val.is-open").forEach(o => { if (o !== d) collapse(o); });
-    expand(d);
-  });
-});
+function showVal(i) {
+  const closing = i === openIdx;
+  const next = closing ? -1 : i;
+  pills.forEach((p, k) => { p.classList.toggle("on", k === next); p.setAttribute("aria-expanded", k === next); });
+  hint.classList.toggle("gone", next !== -1);
+  const from = stage.offsetHeight;
+  if (closing) {
+    openIdx = -1;
+    if (reduceMotion) { panels[i].hidden = true; return; }
+    $(".val-card", panels[i]).animate([{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(3px)" }], { duration: 420, easing: EASE_IN, fill: "forwards" });
+    tweenStage(from, 0, 560, EASE_IN, () => { panels[i].hidden = true; $(".val-card", panels[i]).getAnimations().forEach(x => x.cancel()); });
+    return;
+  }
+  panels.forEach((pn, k) => { pn.hidden = k !== i; $(".val-card", pn).getAnimations().forEach(x => x.cancel()); });
+  openIdx = i;
+  if (reduceMotion) return;
+  const to = stage.offsetHeight;
+  tweenStage(from, to, 780, EASE_OUT);
+  bloom(panels[i]);
+}
+pills.forEach((p, i) => p.addEventListener("click", () => showVal(i)));
+
+/* hero: a slow, textured dawn rendered on the GPU (falls back to the soft CSS glow) */
+(function dawn() {
+  const cv = $("#dawn"); if (!cv) return;
+  const gl = cv.getContext("webgl", { antialias: false, premultipliedAlpha: false });
+  if (!gl) return;
+  const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  const fs = [
+    "precision highp float;",
+    "uniform vec2 R;uniform float T;",
+    "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
+    "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);",
+    " return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}",
+    "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<6;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}",
+    "void main(){",
+    " vec2 uv=gl_FragCoord.xy/R; float asp=R.x/R.y; vec2 p=vec2(uv.x*asp,uv.y);",
+    " float t=T*.035;",
+    " vec2 q=vec2(fbm(p*1.3+vec2(t,-t*.6)),fbm(p*1.3+vec2(5.2-t*.8,1.3+t)));",
+    " vec2 r2=vec2(fbm(p*1.7+q*2.2+vec2(1.7,9.2)+t*.5),fbm(p*1.7+q*2.2+vec2(8.3,2.8)-t*.4));",
+    " float f=fbm(p*1.1+r2*1.8);",
+    " vec2 sunPos=vec2(asp>1.?asp*.78:asp*.6,-.08);",
+    " float d=length((p-sunPos)*vec2(1.,1.35));",
+    " float rise=exp(-d*d*2.2);",
+    " vec3 base=vec3(.086,.067,.106);",
+    " vec3 violet=vec3(.42,.29,1.),pink=vec3(1.,.31,.6),sun=vec3(1.,.83,.25),peach=vec3(1.,.54,.24),teal=vec3(.18,.77,.71);",
+    " vec3 c=base;",
+    " c=mix(c,violet*.5,smoothstep(.3,.85,f)*.55*(1.-uv.y*.5));",
+    " c=mix(c,teal*.45,smoothstep(.5,.9,r2.x)*.35*(1.-rise)*(1.-uv.y));",
+    " c=mix(c,pink*.85,smoothstep(.25,.9,f*.7+rise*.7)*rise*1.1);",
+    " c=mix(c,peach,smoothstep(.55,1.05,f*.5+rise*.85)*rise);",
+    " c=mix(c,sun,smoothstep(.75,1.15,f*.4+rise*.95)*rise);",
+    " c=mix(c,base,smoothstep(.35,.95,uv.y)*.88);",
+    " c*=1.-.25*pow(length(uv-.5)*1.2,2.);",
+    " float g=h(gl_FragCoord.xy+fract(T*.37)*311.)-.5;",
+    " c+=g*(.05+.06*rise);",
+    " gl_FragColor=vec4(c,1.);",
+    "}"].join("\n");
+  function sh(type, src) { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
+  const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs); if (!v || !f) return;
+  const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(pr, "R"), uT = gl.getUniformLocation(pr, "T");
+  const scale = Math.min(devicePixelRatio || 1, 1.5) * .75;
+  function size() { cv.width = Math.round(cv.clientWidth * scale); cv.height = Math.round(cv.clientHeight * scale); gl.viewport(0, 0, cv.width, cv.height); }
+  function draw(t) { gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, t); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  size(); addEventListener("resize", () => { size(); draw((performance.now() - t0) / 1000); });
+  const t0 = performance.now() - 20000;
+  let visible = true, last = 0;
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (!visible || now - last < 33) return;
+    last = now; draw((now - t0) / 1000);
+  }
+  draw(20); cv.classList.add("ready");
+  if (reduceMotion) return;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
+  requestAnimationFrame(loop);
+})();
 
 /* signs slider */
 const track = $("#track"), slides = $$(".sign", track), dots = $("#dots");
