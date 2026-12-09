@@ -142,7 +142,7 @@
   .track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:2rem var(--pad) 1.2rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 var(--pad)}
   .track::-webkit-scrollbar{display:none}
   @media(min-width:1080px){.track{padding-left:calc((100vw - 1080px)/2 + var(--pad));scroll-padding-left:calc((100vw - 1080px)/2 + var(--pad))}}
-  .sign{flex:0 0 min(82vw,360px);scroll-snap-align:start;border-radius:20px;padding:1.7rem 1.6rem 1.9rem;min-height:300px;display:flex;flex-direction:column}
+  .sign{flex:0 0 min(84vw,380px);scroll-snap-align:start;border-radius:20px;padding:1.7rem 1.6rem 1.9rem;min-height:300px;display:flex;flex-direction:column}
   .sign .kind{font-size:.78rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
   .sign{border:1px solid var(--rule)}
   .sign:nth-child(1) .kind{color:var(--sun)}
@@ -152,7 +152,7 @@
   .sign:nth-child(5) .kind{color:#A795FF}
   .sign:nth-child(6) .kind{color:var(--clay)}
   .sign h3{font-size:1.75rem;line-height:1.12;margin:.8rem 0 .9rem}
-  .sign p{font-size:1.08rem;line-height:1.6;margin:0;color:var(--muted)}
+  .sign p{font-size:1.2rem;line-height:1.58;margin:0;color:var(--muted)}
   .sign:nth-child(1){background:var(--ochre)}
   .sign:nth-child(2){background:var(--rose)}
   .sign:nth-child(3){background:var(--sage)}
@@ -182,7 +182,8 @@
   details.convo.is-open .toggle{transform:rotate(135deg);background:var(--accent);color:#16111B;border-color:var(--accent)}
   .convo .inside{padding:0 clamp(1.3rem,4vw,2.2rem) 1.9rem calc(1.45rem + 11px + 1rem)}
   @media(max-width:520px){.convo .inside{padding-left:1.45rem}}
-  .convo .kicker{display:block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:.2rem 0 .8rem}
+  .convo .vpill{margin:.1rem 0 .2rem;border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+  details.convo.is-open .vpill .dot,.convo .vpill .dot{background:var(--accent);width:8px;height:8px;box-shadow:none;transform:none}
   .convo .means{font-size:1.1rem;color:var(--muted)}
   .convo .means b{color:var(--ink);font-weight:400}
   .convo .why{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-style:italic;font-weight:300;font-size:clamp(1.3rem,3.3vw,1.55rem);line-height:1.35;margin:1.5rem 0 1rem}
@@ -320,6 +321,43 @@
   .steps i{flex:1;height:3px;border-radius:2px;background:var(--rule);transition:background .3s ease}
   .steps i.on{background:var(--clay)}
   .stepcount{font-size:.85rem;color:var(--soft);letter-spacing:.08em}
+  /* values pill + modal */
+  .vpill{display:inline-flex;align-items:center;gap:.55rem;align-self:flex-start;margin-top:auto;padding:.6rem 1.05rem;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);
+    font:400 1rem/1 var(--font-body);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .3s ease,border-color .3s ease}
+  .sign .vpill{margin-top:1.4rem;border-color:rgba(42,34,48,.35)}
+  .vpill:hover{background:rgba(127,127,127,.12)}
+  .vpill .arrow{transition:transform .25s ease}
+  .vpill:hover .arrow{transform:translateX(3px)}
+  .vpill:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+  .vdlg{background:#120D16;border:1px solid rgba(244,237,227,.12);width:min(560px,calc(100vw - 1.5rem))}
+  .vdlg::backdrop{background:rgba(8,5,10,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .vdlg .x{position:sticky;top:1rem;float:right;margin:1rem 1rem 0 0;z-index:2;background:#120D16}
+  .v-body{padding:clamp(1.8rem,5vw,2.6rem);padding-top:1.4rem}
+  .v-eyebrow{display:block;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin:.6rem 0 1.1rem}
+  .v-big{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:350;font-size:clamp(1.65rem,5vw,2.1rem);line-height:1.18;margin:0 0 1.2rem;color:var(--ink)}
+  .v-big em{font-style:italic;font-weight:300;color:var(--clay)}
+  .v-text{font-size:1.1rem;color:var(--muted);margin:0 0 1rem}
+  .v-text b{color:var(--ink);font-weight:400}
+  .v-pillars-wrap{margin:1.8rem 0 1.4rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
+  .v-pillars{display:block;width:100%;max-width:330px;margin:1.2rem auto .4rem}
+  .v-pillars .v-roof,.v-pillars .v-slab{fill:none;stroke:rgba(244,237,227,.45);stroke-width:1.2}
+  .v-pillars .v-col rect{fill:transparent;stroke:rgba(244,237,227,.45);stroke-width:1.2;transform-box:fill-box;transform-origin:bottom;transition:fill .8s ease,stroke .8s ease,filter .8s ease}
+  .v-pillars text{font-family:var(--font-display);font-size:14px;fill:var(--soft);text-anchor:middle;letter-spacing:.1em}
+  .vdlg[data-v="1"] .v-col.c1 rect{fill:var(--sun);stroke:var(--sun);filter:drop-shadow(0 0 10px rgba(255,212,59,.6))}
+  .vdlg[data-v="2"] .v-col.c2 rect{fill:var(--pink);stroke:var(--pink);filter:drop-shadow(0 0 10px rgba(255,79,154,.6))}
+  .vdlg[data-v="3"] .v-col.c3 rect{fill:var(--teal);stroke:var(--teal);filter:drop-shadow(0 0 10px rgba(46,196,182,.6))}
+  .vdlg[data-v="1"] .v-col.c1 text,.vdlg[data-v="2"] .v-col.c2 text,.vdlg[data-v="3"] .v-col.c3 text{fill:var(--ink)}
+  .v-detail{display:none}
+  .vdlg[data-v="0"] .v-detail[data-v="0"],.vdlg[data-v="1"] .v-detail[data-v="1"],.vdlg[data-v="2"] .v-detail[data-v="2"],.vdlg[data-v="3"] .v-detail[data-v="3"]{display:block}
+  .v-detail.c1,.v-list .c1{--accent:var(--sun)} .v-detail.c2,.v-list .c2{--accent:var(--pink)} .v-detail.c3,.v-list .c3{--accent:var(--teal)}
+  .v-num{display:block;font-family:var(--font-display);font-size:.95rem;letter-spacing:.18em;color:var(--accent);margin-bottom:.4rem}
+  .v-detail h3{font-size:clamp(1.7rem,5vw,2.1rem);line-height:1.1;margin:0 0 .7rem}
+  .v-detail h3 em{color:var(--muted)}
+  .v-detail p{font-size:1.1rem;color:var(--muted);margin:0}
+  .v-list{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+  .v-list li{display:grid;grid-template-columns:2.6rem 1fr;align-items:baseline;font-size:1.06rem;color:var(--muted);line-height:1.5}
+  .v-list b{color:var(--ink);font-weight:400}
+  .v-list .v-num{margin:0}
   .x{background:none;border:1px solid var(--rule);color:var(--muted);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:.95rem}
   form{padding:1.5rem}
   .fstep{display:none}
@@ -380,7 +418,7 @@
     <div class="wide signs-top">
       <div>
         <span class="mark reveal" aria-hidden="true"><i></i><i></i><i></i></span>
-        <h2 class="balance reveal">You’re not alone in your <em>pursuit of authenticity.</em></h2>
+        <h2 class="balance reveal">You’re not alone in being hungry for <em>something more real.</em></h2>
       </div>
       <div class="arrows">
         <button type="button" id="prev" aria-label="Previous">←</button>
@@ -391,9 +429,9 @@
       <article class="sign"><span class="kind">In business</span><h3>We stopped trusting big brands.</h3><p>We got swept up in our excitement for innovation, and were naive about what really drove the tech titans. We weren’t paying close enough attention. Now we are.</p></article>
       <article class="sign"><span class="kind">In the arts</span><h3>The human touch matters again.</h3><p>Amid a sea of cheap, mass-produced everything, we’re hungry again for the kind of quality that only comes from something expertly made by hand.</p></article>
       <article class="sign"><span class="kind">In health</span><h3>Healing has gone mainstream.</h3><p>Meditation, breathwork, somatic work and new research into psychedelics are moving healing from the fringe to the center. We’re realizing it may be the most important work there is.</p></article>
-      <article class="sign"><span class="kind">In education</span><h3>Holistic learning.</h3><p>More schools teach mindfulness and emotional intelligence next to math. We’re remembering that a person is more than a test score.</p></article>
+      <article class="sign"><span class="kind">In education</span><h3>Holistic learning.</h3><p>More schools teach mindfulness and emotional intelligence next to math. We’re remembering that our intelligence is about more than just our intellect.</p></article>
       <article class="sign"><span class="kind">In science</span><h3>What is actually real?</h3><p>From quantum physics to neuroscience, the questions of who we are and what’s real have never been more profoundly up for debate.</p></article>
-      <article class="sign"><span class="kind">And in you</span><h3>Your own awakening.</h3><p>If you’ve been waking up in any way, welcome home to yourself. Millions are going through it with you, and we want to help you find each other. You’re part of the future.</p></article>
+      <article class="sign"><span class="kind">And in you</span><h3>Your own awakening.</h3><p>If you’ve been waking up in any way, welcome home to yourself. We’re here to help you connect more deeply with others who share your values.</p><button type="button" class="vpill" data-values="0">Why values matter <span class="arrow" aria-hidden="true">→</span></button></article>
     </div>
     <div class="dots" id="dots" aria-hidden="true"></div>
     <div class="wide more reveal">
@@ -414,8 +452,7 @@
             <span class="toggle" aria-hidden="true">+</span>
           </summary>
           <div class="inside">
-            <span class="kicker">Our value: Authenticity</span>
-            <p class="means"><b>Authenticity</b> is one of the three pillars of a premium brand. It means your work comes from who you really are, and people can feel it. In a world full of copies, it’s what makes you the only one who does what you do.</p>
+            <button type="button" class="vpill" data-values="1"><span class="dot" aria-hidden="true"></span>Our value: Authenticity <span class="arrow" aria-hidden="true">→</span></button>
             <p class="why">Because the most important thing is being who you are. And underneath everything, who we are is spiritual.</p>
             <p>We think consciousness is evolving because we’re living a hero’s journey together. We started at home, wandered off course chasing the wrong things, and now we’re finding our way back, a little wiser for the trip.</p>
             <svg class="illo" viewBox="0 0 400 140" role="img" aria-label="A journey from home, to lost, to the return">
@@ -434,8 +471,7 @@
             <span class="toggle" aria-hidden="true">+</span>
           </summary>
           <div class="inside">
-            <span class="kicker">Our value: Compassion</span>
-            <p class="means"><b>Compassion</b> is one of the three pillars of a premium brand. It means people can feel that you genuinely care, about them and about the world. It’s what turns an audience into a community.</p>
+            <button type="button" class="vpill" data-values="2"><span class="dot" aria-hidden="true"></span>Our value: Compassion <span class="arrow" aria-hidden="true">→</span></button>
             <p class="why">Because it’s a hard world for the most uniquely brilliant people to be authentic in, and to express themselves fully.</p>
             <p>So we have compassion for everyone on the path to deeper authenticity, and for the challenges faced by millions around the world, including those who never get the chance to use their voice or have an impact.</p>
             <svg class="illo ripple" viewBox="0 0 400 214" role="img" aria-label="Ripples spreading out from you, to your people, to millions"><path class="path" d="M80 185 A 50 50 0 0 0 30 135"/><path class="path" d="M160 185 A 130 130 0 0 0 30 55"/><path class="path" d="M280 185 A 250 250 0 0 0 30 -65"/><circle cx="30" cy="185" r="9" fill="#FF4F9A"/><circle cx="79" cy="173" r="5" fill="#FF4F9A"/><circle cx="65" cy="150" r="5" fill="#FF4F9A"/><circle cx="42" cy="136" r="5" fill="#FF4F9A"/><circle cx="156" cy="154" r="4.5" fill="#FFD43B"/><circle cx="146" cy="127" r="4.5" fill="#FFD43B"/><circle cx="131" cy="104" r="4.5" fill="#FFD43B"/><circle cx="111" cy="84" r="4.5" fill="#FFD43B"/><circle cx="88" cy="69" r="4.5" fill="#FFD43B"/><circle cx="61" cy="59" r="4.5" fill="#FFD43B"/><circle cx="273" cy="125" r="4" fill="#2EC4B6"/><circle cx="265" cy="99" r="4" fill="#2EC4B6"/><circle cx="254" cy="74" r="4" fill="#2EC4B6"/><circle cx="241" cy="50" r="4" fill="#2EC4B6"/><circle cx="225" cy="28" r="4" fill="#2EC4B6"/><text x="30" y="212" text-anchor="middle">you</text><text x="160" y="212" text-anchor="middle">your people</text><text x="280" y="212" text-anchor="middle">millions</text></svg>
@@ -448,8 +484,7 @@
             <span class="toggle" aria-hidden="true">+</span>
           </summary>
           <div class="inside">
-            <span class="kicker">Our value: Respect</span>
-            <p class="means"><b>Respect</b> is one of the three pillars of a premium brand. It means your work is valued for what it’s truly worth, by people who are glad to pay for it.</p>
+            <button type="button" class="vpill" data-values="3"><span class="dot" aria-hidden="true"></span>Our value: Respect <span class="arrow" aria-hidden="true">→</span></button>
             <p class="why">Because we know how hard you’ve worked to get here.</p>
             <p>If you’re thinking about humanity and how to genuinely create a better future, you have our full respect. We think you’re one of the most important people in the world. That’s why we want to teach you how to have a bigger impact: your work deserves the respect of many more people.</p>
             <svg class="illo" viewBox="0 0 400 150" role="img" aria-label="Steps climbing from all your work, to here, to a bigger impact"><path class="path" d="M20 132 H110 V100 H200 V68 H290 V36 H380"/><circle cx="30" cy="132" r="9" fill="#FFD43B"/><circle cx="245" cy="68" r="9" fill="#FF4F9A"/><circle cx="372" cy="36" r="9" fill="#2EC4B6"/><text x="8" y="116">all that work</text><text x="232" y="52">here</text><text x="262" y="18">a bigger impact</text></svg>
@@ -538,6 +573,36 @@
     <a class="wordmark" href="#top" style="font-size:1.1rem"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a>
   </div>
 </footer>
+
+<dialog id="vdlg" class="vdlg" aria-labelledby="v-title">
+  <button class="x" type="button" data-vclose aria-label="Close">✕</button>
+  <div class="v-body">
+    <span class="v-eyebrow">Why values matter</span>
+    <p class="v-big" id="v-title">When your work is aligned with your values, you attract the people <em>who value you most.</em></p>
+    <p class="v-text">We believe more of us should be living values-driven lives. It’s why we talk about values so much: they’re how the people who share yours find you.</p>
+    <div class="v-pillars-wrap">
+      <p class="v-text">Decades in marketing and product development taught us something else. A powerful brand stands on <b>three pillars.</b></p>
+      <svg class="v-pillars" viewBox="0 0 320 178" aria-hidden="true">
+          <path class="v-roof" d="M14 40 L160 8 L306 40 Z"/>
+          <rect class="v-slab" x="22" y="44" width="276" height="10"/>
+          <g class="v-col c1"><rect x="56" y="62" width="34" height="86"/><text x="73" y="174">I</text></g>
+          <g class="v-col c2"><rect x="143" y="62" width="34" height="86"/><text x="160" y="174">II</text></g>
+          <g class="v-col c3"><rect x="230" y="62" width="34" height="86"/><text x="247" y="174">III</text></g>
+          <rect class="v-slab" x="22" y="150" width="276" height="10"/>
+        </svg>
+    </div>
+    <div class="v-detail" data-v="0">
+      <ol class="v-list">
+        <li class="c1"><span class="v-num">I</span><div><b>Authenticity.</b> Your work comes from who you really are, and people can feel it.</div></li>
+        <li class="c2"><span class="v-num">II</span><div><b>Compassion.</b> People can feel that you genuinely care, about them and about the world.</div></li>
+        <li class="c3"><span class="v-num">III</span><div><b>Respect.</b> Your work is valued for what it’s truly worth.</div></li>
+      </ol>
+    </div>
+    <div class="v-detail c1" data-v="1"><span class="v-num">I</span><h3>Authenticity <em>is the first.</em></h3><p>It means your work comes from who you really are, and people can feel it. In a world full of copies, it’s what makes you the only one who does what you do.</p></div>
+    <div class="v-detail c2" data-v="2"><span class="v-num">II</span><h3>Compassion <em>is the second.</em></h3><p>It means people can feel that you genuinely care, about them and about the world. It’s what turns an audience into a community.</p></div>
+    <div class="v-detail c3" data-v="3"><span class="v-num">III</span><h3>Respect <em>is the third.</em></h3><p>It means your work is valued for what it’s truly worth, by people who are glad to pay for it.</p></div>
+  </div>
+</dialog>
 
 <dialog id="dlg" aria-labelledby="dlg-title">
   <div class="dlg-head">
@@ -651,6 +716,16 @@ $$(".reveal").forEach(el => io.observe(el));
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const EASE_OUT = "cubic-bezier(.22,1,.36,1)";
 const EASE_IN = "cubic-bezier(.55,0,.45,1)";
+/* while rows above animate shut, keep the row that was tapped exactly where it was on screen */
+function holdStill(el, top0, dur) {
+  const root = document.documentElement, prev = root.style.scrollBehavior, t0 = performance.now();
+  root.style.scrollBehavior = "auto";
+  (function step() {
+    const dy = el.getBoundingClientRect().top - top0;
+    if (Math.abs(dy) > 0.5) scrollTo(0, scrollY + dy);
+    if (performance.now() - t0 < dur) requestAnimationFrame(step); else root.style.scrollBehavior = prev;
+  })();
+}
 function expand(d) {
   const inside = $(".inside", d);
   if (d._anim) d._anim.cancel();
@@ -686,8 +761,10 @@ $$("details.convo").forEach(d => {
   $("summary", d).addEventListener("click", e => {
     e.preventDefault();
     if (d.classList.contains("is-open")) { collapse(d); return; }
+    const sum = e.currentTarget, top0 = sum.getBoundingClientRect().top;
     $$("details.convo.is-open").forEach(o => { if (o !== d) collapse(o); });
     expand(d);
+    holdStill(sum, top0, 900);
   });
 });
 
@@ -796,6 +873,22 @@ gForm.addEventListener("submit", async e => {
   const start = () => { if (face.naturalWidth) setInterval(() => fr.classList.toggle("show-face"), 5000); };
   face.complete ? start() : face.addEventListener("load", start, { once: true });
 })();
+
+/* why values matter: one modal, tuned to whichever value was tapped */
+const vdlg = $("#vdlg");
+$$("[data-values]").forEach(b => b.addEventListener("click", e => {
+  e.preventDefault(); e.stopPropagation();
+  vdlg.dataset.v = b.dataset.values;
+  vdlg.showModal(); vdlg.scrollTop = 0;
+  if (reduceMotion) return;
+  [...$(".v-body", vdlg).children].filter(c => c.offsetParent !== null).forEach((c, i) => c.animate(
+    [{ opacity: 0, transform: "translateY(12px)", filter: "blur(3px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+    { duration: 800, delay: 80 + i * 110, easing: EASE_OUT, fill: "backwards" }));
+  $$(".v-col rect", vdlg).forEach((r, i) => r.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }],
+    { duration: 900, delay: 520 + i * 140, easing: EASE_OUT, fill: "backwards" }));
+}));
+$("[data-vclose]").addEventListener("click", () => vdlg.close());
+vdlg.addEventListener("click", e => { if (e.target === vdlg) vdlg.close(); });
 
 /* signs slider */
 const track = $("#track"), slides = $$(".sign", track), dots = $("#dots");
