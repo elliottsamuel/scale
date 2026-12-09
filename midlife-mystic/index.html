@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Jost:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="site.css?v=16">
+<link rel="stylesheet" href="site.css?v=17">
 </head>
 <body>
 
@@ -517,8 +517,8 @@ gForm.addEventListener("submit", async e => {
       const j = await res.json().catch(() => ({}));
       if (!res.ok || (j.status && j.status !== "success")) throw new Error((j.errors && [].concat(j.errors).join(" ")) || "bad status " + res.status);
     }
-    gMsg.textContent = "Thank you. Check your inbox to confirm, and we’ll send you the guide.";
-    gForm.reset();
+    gMsg.textContent = "Check your email for a link to the guide.";
+    gForm.reset(); gForm.classList.add("sent");
   } catch (x) { gMsg.textContent = /^bad status|fetch|network/i.test(x.message) ? "Something went wrong. Please try again in a moment." : x.message; }
   finally { btn.disabled = false; }
 });
@@ -625,6 +625,6 @@ track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.prevent
 update();
 </script>
 <script src="talk.js?v=14" defer></script>
-<script src="track.js?v=1" defer></script>
+<script src="track.js?v=2" defer></script>
 </body>
 </html>

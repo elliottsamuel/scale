@@ -192,7 +192,7 @@
       watch(gMsg, () => {
         const m = text(gMsg);
         if (!m) return;
-        if (/^Thank you/.test(m)) mmTrack("guide_signup_submitted");
+        if (/^Check your email/.test(m)) mmTrack("guide_signup_submitted");
         else mmTrack("guide_signup_error", { message: m });
       });
       const email = $("#g-email");
