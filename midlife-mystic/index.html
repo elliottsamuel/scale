@@ -189,18 +189,83 @@
   .illo text{font-family:var(--font-hand);font-size:20px;fill:var(--clay)}
   .illo .path{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 6}
 
-  .ways{margin-top:2.6rem;display:grid;gap:1.2rem}
-  .way{display:grid;gap:1.2rem;background:var(--card);border-radius:20px;padding:clamp(1.5rem,4vw,2rem);box-shadow:0 18px 40px -32px rgba(0,0,0,.35)}
-  @media(min-width:700px){.way{grid-template-columns:110px 1fr;gap:1.8rem;align-items:start}}
-  .way .pic{width:96px;height:96px;border-radius:50%;overflow:hidden;background:var(--linen-2)}
-  .way .pic img{width:100%;height:100%;object-fit:cover}
-  .way .pic.book{border-radius:14px;width:96px;height:120px;background:#6FC4B9}
-  .way .pic.date{display:grid;place-items:center;background:var(--ochre);color:var(--sun);text-align:center;line-height:1.05;border:1px solid rgba(255,212,59,.35)}
-  .way .pic.date b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.9rem}
-  .way .pic.date span{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
-  .way h3{font-size:1.75rem;line-height:1.1;margin:0 0 .5rem}
-  .way .meta{display:block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin-bottom:.5rem;font-weight:500}
-  .way p{color:var(--muted);font-size:1.1rem;margin-bottom:1.1rem}
+  .ways{margin-top:2.6rem;display:grid;gap:1.3rem}
+  .ways > *{border-radius:26px;position:relative;overflow:hidden;isolation:isolate}
+
+  /* let's talk */
+  .talk{padding:clamp(1.5rem,4.5vw,2.3rem);color:#1A1220;cursor:pointer;
+    background:radial-gradient(120% 90% at 0% 0%,#FFE36B 0%,rgba(255,227,107,0) 55%),radial-gradient(90% 90% at 100% 100%,#FF4F9A 0%,rgba(255,79,154,0) 60%),linear-gradient(135deg,#FFC93B,#FF8A3D 55%,#FF5E9C);
+    box-shadow:0 26px 50px -30px rgba(255,79,154,.75);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+  .talk:hover{transform:translateY(-4px);box-shadow:0 34px 60px -30px rgba(255,79,154,.85)}
+  .talk:active{transform:translateY(-1px) scale(.995)}
+  .talk-hit{position:absolute;inset:0;z-index:1;border:0;background:transparent;cursor:pointer;border-radius:inherit;-webkit-tap-highlight-color:transparent}
+  .talk-hit:focus-visible{outline:3px solid #1A1220;outline-offset:-6px}
+  .talk-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .talk-face{width:clamp(84px,20vw,108px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid rgba(255,255,255,.75);box-shadow:0 12px 26px -12px rgba(0,0,0,.45)}
+  .talk-face img{width:100%;height:100%;object-fit:cover}
+  .talk-go{width:62px;height:62px;border-radius:50%;background:#1A1220;color:#FFF6EA;display:grid;place-items:center;font-size:1.5rem;position:relative;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+  .talk-go::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(26,18,32,.35);animation:ping 2.6s cubic-bezier(.22,1,.36,1) infinite}
+  @keyframes ping{0%{transform:scale(.85);opacity:1}80%,100%{transform:scale(1.25);opacity:0}}
+  .talk:hover .talk-go{transform:scale(1.06)}
+  .talk:hover .talk-go .arrow{transform:translateX(3px)}
+  .talk-go .arrow{transition:transform .3s ease}
+  .talk h3{font-size:clamp(3rem,11vw,4.6rem);line-height:.95;margin:1.4rem 0 .5rem;color:#1A1220}
+  .talk-sub{font-size:1.12rem;font-weight:400;margin:0 0 1.4rem;color:rgba(26,18,32,.8)}
+  .talk-call{position:relative;z-index:2;margin:0;padding-top:1rem;border-top:1px solid rgba(26,18,32,.18);font-size:1.05rem;color:rgba(26,18,32,.75);display:inline-block;padding-right:.5rem}
+  .talk-call a{color:#1A1220;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap}
+
+  /* the free guide */
+  .guide{background:#77BAB5;color:#14241F;display:grid}
+  .guide-book{overflow:hidden}
+  .guide-book img{width:100%;height:auto;display:block;object-fit:contain;object-position:50% 100%;transform:scale(1.02);transform-origin:50% 100%;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+  .guide:hover .guide-book img{transform:scale(1.08)}
+  .guide-body{padding:clamp(1.5rem,4.5vw,2.3rem);padding-top:clamp(1.2rem,3vw,1.6rem)}
+  .guide h3{font-size:clamp(2rem,6.4vw,2.7rem);line-height:1.05;color:#14241F;margin:0 0 1.5rem}
+  .guide-form{padding:0;margin:0}
+  .guide-form label{display:block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:.6rem;color:#14241F}
+  .guide-row{display:flex;gap:.5rem;flex-wrap:wrap}
+  .guide-row input{flex:1 1 200px;min-width:0;background:rgba(255,255,255,.9);border:1px solid transparent;color:#14241F}
+  .guide-row input::placeholder{color:#5E7A75}
+  .guide-row input:focus{border-color:#14241F;box-shadow:0 0 0 3px rgba(20,36,31,.18)}
+  .guide-row .btn{background:#14241F;border-color:#14241F;color:#F4EDE3}
+  .guide-row .btn:hover{background:#000;border-color:#000}
+  .guide-msg{margin:.7rem 0 0;font-size:1rem;min-height:1.4em;color:#14241F}
+  .guide-msg a{color:inherit}
+  @media(min-width:760px){.guide{grid-template-columns:.95fr 1.05fr;align-items:center}.guide-book{align-self:end}}
+
+  .program-card img{height:auto}
+  #together .read{max-width:1040px}
+  #together h2{max-width:22ch}
+  @media(min-width:760px){
+    .talk{display:grid;grid-template-columns:auto 1fr auto;column-gap:2.2rem;align-items:center;padding:2.2rem 2.4rem}
+    .talk-top{display:contents}
+    .talk-face{grid-column:1;grid-row:1/4;width:132px}
+    .talk-go{grid-column:3;grid-row:1/4;width:76px;height:76px;font-size:1.7rem}
+    .talk h3,.talk-sub,.talk-call{grid-column:2}
+    .talk h3{margin-top:0}
+    .talk-sub{margin-bottom:1rem}
+    .talk-call{justify-self:start}
+  }
+  /* the group program */
+  .program{display:grid;text-decoration:none;color:#F7EDE6;background:#260D20;box-shadow:0 26px 50px -30px rgba(38,13,32,.9);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+  .program:hover{transform:translateY(-4px);box-shadow:0 34px 60px -30px rgba(38,13,32,1)}
+  .program:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+  .program-steps{position:absolute;inset:0;z-index:-1;display:flex;opacity:.55}
+  .program-steps img{flex:1;min-width:0;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
+  .program:hover .program-steps img{transform:scale(1.05)}
+  .program::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(38,13,32,.15),rgba(38,13,32,.6) 45%,rgba(38,13,32,.97) 70%)}
+  .program-card{padding:clamp(1.8rem,6vw,2.6rem) 0 0;display:grid;place-items:center}
+  .program-card img{width:min(58%,230px);border-radius:14px;transform:rotate(-4deg);box-shadow:0 30px 50px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+  .program:hover .program-card img{transform:rotate(-1.5deg) translateY(-6px)}
+  .program-body{padding:clamp(1.5rem,4.5vw,2.3rem)}
+  .program h3{font-size:clamp(2.1rem,6.8vw,2.9rem);line-height:1.04;color:#FFF6EE;margin:0 0 .7rem}
+  .program-date{margin:0 0 1.5rem;font-size:1.12rem;color:#FFD43B;letter-spacing:.02em}
+  .program-cta{display:inline-flex;align-items:center;gap:.55em;padding:.95rem 1.35rem;border-radius:999px;background:#FFF6EE;color:#260D20;font-weight:400;font-size:1.05rem;transition:background .25s ease}
+  .program:hover .program-cta{background:#FFD43B}
+  .program-cta .arrow{transition:transform .3s ease}
+  .program:hover .program-cta .arrow{transform:translate(2px,-2px)}
+  @media(min-width:760px){.program{grid-template-columns:.9fr 1.1fr;align-items:center}.program-card{padding:2.4rem 0 2.4rem 1rem}.program-card img{width:min(78%,250px)}.program::before{background:linear-gradient(90deg,rgba(38,13,32,.2),rgba(38,13,32,.7) 50%,rgba(38,13,32,.92))}}
+  @media(prefers-reduced-motion:reduce){.talk-go::after{animation:none}}
 
   .closing{text-align:center;padding:clamp(5rem,12vw,8rem) 0 clamp(4rem,10vw,6rem)}
   .closing h2{max-width:16ch;margin:0 auto}
@@ -217,8 +282,6 @@
   }
   .light .sign{border-color:transparent}
   .light .sign .kind{color:var(--ink)!important;opacity:.6}
-  .light .way{box-shadow:0 18px 44px -30px rgba(42,34,48,.28)}
-  .light .way .pic.date{color:var(--ink);border-color:transparent}
 
 
   .more{margin-top:2rem}
@@ -230,6 +293,11 @@
   @media(min-width:900px){.note-grid{grid-template-columns:320px 1fr;gap:4.5rem}}
   .note-grid .arch{width:min(70%,320px)}
   .note-grid h2{margin-bottom:1.6rem}
+  #note{padding-top:clamp(2.5rem,6vw,4rem)}
+  @media(min-width:900px){.note-grid{align-items:start}.note-grid .arch{margin-top:.4rem}}
+  .arch .frame{position:relative}
+  .arch .frame .face{position:absolute;inset:0;object-position:50% 22%;opacity:0;transition:opacity 1.8s ease}
+  .arch .frame.show-face .face{opacity:1}
   .note-grid h2 em{color:var(--clay)}
 
   footer{border-top:1px solid var(--rule);padding:2rem 0 max(2rem,env(safe-area-inset-bottom))}
@@ -393,33 +461,48 @@
       <h2 class="balance reveal">If you’re interested in talking about any of these with us, <em>we’d love to talk to you.</em></h2>
       <p class="muted reveal" style="margin-top:1.4rem">People do business with people. Now you know a little about who we are. Here are a few ways we can spend time together.</p>
       <div class="ways">
-        <article class="way reveal">
-          <div class="pic"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></div>
-          <div>
-            <span class="meta">One-on-one</span>
-            <h3>Work with us personally</h3>
-            <p>Work with Mystic to uncover your story, your personality and your value, and to share them in a way that feels like you.</p>
-            <a class="link" href="#talk" data-talk>Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+
+        <!-- let's talk -->
+        <article class="talk reveal">
+          <button type="button" class="talk-hit" data-talk aria-label="Let’s talk: start a conversation"></button>
+          <div class="talk-top">
+            <div class="talk-face"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></div>
+            <span class="talk-go" aria-hidden="true"><span class="arrow">→</span></span>
+          </div>
+          <h3>Let’s talk.</h3>
+          <p class="talk-sub">Tap to start a conversation <span aria-hidden="true">→</span></p>
+          <p class="talk-call">Or give us a call: <a href="tel:+18885550123">(888) 555-0123</a></p>
+        </article>
+
+        <!-- the free guide -->
+        <article class="guide reveal">
+          <div class="guide-book"><img src="guide-book.jpg" alt="The book Market Like a Mystic: a guide for artists" width="720" height="900" loading="lazy"></div>
+          <div class="guide-body">
+            <h3>Learn an authentic approach to marketing.</h3>
+            <form class="guide-form" id="guide-form" novalidate>
+              <label for="g-email">Get the free guide</label>
+              <div class="guide-row">
+                <input id="g-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
+                <button type="submit" class="btn">Send it <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
+              <p class="guide-msg" id="guide-msg" role="status"></p>
+            </form>
           </div>
         </article>
-        <article class="way reveal">
-          <div class="pic book"><img src="guide-book.jpg" alt="" width="720" height="900" loading="lazy"></div>
-          <div>
-            <span class="meta">Free guide</span>
-            <h3>Market Like a Mystic</h3>
-            <p>Our free guide to sharing your work with the people most likely to appreciate it.</p>
-            <a class="link" href="https://mysticmethod.com/guide" target="_blank" rel="noopener">Read the guide <span class="arrow" aria-hidden="true">→</span></a>
+
+        <!-- the group program -->
+        <a class="program reveal" href="https://marketlikeamystic.com" target="_blank" rel="noopener">
+          <div class="program-steps" aria-hidden="true">
+            <img src="img/step-1.jpg" alt="" loading="lazy"><img src="img/step-2.jpg" alt="" loading="lazy"><img src="img/step-3.jpg" alt="" loading="lazy"><img src="img/step-4.jpg" alt="" loading="lazy"><img src="img/step-5.jpg" alt="" loading="lazy">
           </div>
-        </article>
-        <article class="way reveal">
-          <div class="pic date" aria-hidden="true"><div><b>11</b><span>Jan</span></div></div>
-          <div>
-            <span class="meta">Group program · Starts January 11, 2027</span>
-            <h3>Find Your Mystic Message</h3>
-            <p>Five weeks with a small group, finding your message and learning to share it with the world.</p>
-            <a class="link" href="https://marketlikeamystic.com" target="_blank" rel="noopener">Learn more <span class="arrow" aria-hidden="true">→</span></a>
+          <div class="program-card"><img src="img/mystic-message-card.jpg" alt="Find Your Mystic Message in 5 weeks, with the Midlife Mystic" width="600" height="840" loading="lazy"></div>
+          <div class="program-body">
+            <h3>Design a viral brand in 5 weeks.</h3>
+            <p class="program-date">Starts January 11, 2027</p>
+            <span class="program-cta">Learn more <span class="arrow" aria-hidden="true">↗</span></span>
           </div>
-        </article>
+        </a>
+
       </div>
     </div>
   </section>
@@ -428,14 +511,17 @@
   <section class="block" id="note">
     <div class="wide note-grid">
       <div class="arch reveal">
-        <div class="frame"><img src="avatar.jpg" alt="The Midlife Mystic: a colorful painted portrait in round sunglasses" width="800" height="800" loading="lazy"></div>
-        <span class="note" aria-hidden="true">so glad you’re here</span>
+        <div class="frame" id="portrait">
+          <img src="avatar.jpg" alt="The Midlife Mystic: a colorful painted portrait in round sunglasses" width="800" height="800" loading="lazy">
+          <img class="face" src="img/face.jpg" alt="" width="443" height="614" loading="lazy">
+        </div>
+        <span class="note" aria-hidden="true">thanks for dropping by</span>
       </div>
       <div class="letter reveal">
-        <span class="label">A note from us</span>
+        <span class="mark reveal" aria-hidden="true"><i></i><i></i><i></i></span>
         <h2 class="balance">Thank you for being here. <em>You’re right on time.</em></h2>
-        <p>Midlife Mystic began as a way of making sense of our own midlife: the unraveling, the questions, the strange feeling of waking up. It turned into something bigger, a place for anyone going through the same thing to feel less alone, and maybe even excited about what comes next.</p>
-        <p>Wherever you are in your own return, we’re glad our paths crossed.</p>
+        <p>Midlife Mystic began as a way of making sense of my own midlife: the unraveling, the questions, the strange feeling of waking up. It turned into something bigger, a place for anyone going through the same thing to feel less alone, and even excited about what comes next.</p>
+        <p>Wherever you are in your own return, I’m glad our paths crossed.</p>
         <span class="sig" aria-hidden="true">with love, Midlife Mystic</span>
       </div>
     </div>
@@ -525,6 +611,10 @@
      Until it’s set, built-in requests are NOT sent anywhere.
 ------------------------------------------------------------------- */
 const FORM_ENDPOINT = "";
+/* GUIDE_ENDPOINT: where the free-guide email sign-up goes (e.g. your email
+   list’s form URL). Until it’s set, sign-ups are NOT sent anywhere. */
+const GUIDE_ENDPOINT = "";
+const GUIDE_URL = "https://mysticmethod.com/guide";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -672,6 +762,35 @@ addEventListener("pageshow", () => {
   const link = $(`[data-keep-scroll][href="${href}"]`); if (!link) return;
   requestAnimationFrame(() => scrollTo(0, scrollY + link.getBoundingClientRect().top - top));
 });
+
+/* free guide sign-up */
+const gForm = $("#guide-form"), gMsg = $("#guide-msg");
+gForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("#g-email").value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) { gMsg.textContent = "That email doesn’t look quite right."; $("#g-email").focus(); return; }
+  const btn = $("button", gForm); btn.disabled = true;
+  try {
+    if (GUIDE_ENDPOINT) {
+      const res = await fetch(GUIDE_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ email, _subject: "Free guide request" }) });
+      if (!res.ok) throw new Error("bad status " + res.status);
+      gMsg.innerHTML = "Thank you! It’s on its way to your inbox.";
+    } else {
+      console.warn("GUIDE_ENDPOINT is not set; this sign-up was not sent anywhere:", email);
+      gMsg.innerHTML = `Thank you! You can <a href="${GUIDE_URL}" target="_blank" rel="noopener">read the guide right here</a>.`;
+    }
+    gForm.reset();
+  } catch (x) { gMsg.textContent = "Something went wrong. Please try again in a moment."; }
+  finally { btn.disabled = false; }
+});
+
+/* the portrait fades between the painting and the real face every 5 seconds */
+(function portrait() {
+  const fr = $("#portrait"), face = $(".face", fr);
+  if (!fr || !face || reduceMotion) return;
+  const start = () => { if (face.naturalWidth) setInterval(() => fr.classList.toggle("show-face"), 5000); };
+  face.complete ? start() : face.addEventListener("load", start, { once: true });
+})();
 
 /* signs slider */
 const track = $("#track"), slides = $$(".sign", track), dots = $("#dots");
