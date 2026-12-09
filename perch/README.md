@@ -1,6 +1,6 @@
 # Perch: welcome home
 
-**A gentle companion for coming home from the hospital.**
+**A gentle companion for people navigating medical care, and the people who care for them.**
 
 Perch is a productivity app for people navigating medical crisis, starting at
 discharge. It helps patients and caregivers (first, parents of medically
@@ -14,8 +14,11 @@ domains of post-traumatic growth, and the roadmap.
 
 ## What's in the MVP
 
-- **Welcome flow**: one guided breath, who you're caring for, when you came
-  home, a promise (no overdue, no streaks), and how Perch is arranged.
+- **Welcome flow**: one guided breath, who you're caring for, where you are
+  right now (in the hospital, recently home, or caring at home) and the date
+  it began, a promise (no overdue, no streaks), and how Perch is arranged.
+- **Your journey**: look back a week, a month or three months; how each month
+  has felt; a timeline of moments; growth reflections over time.
 - **Settle in**: a 5-minute guided lift of the essentials out of discharge
   papers: who to call, warning signs, medicines, follow-ups, pharmacy.
 - **Three places**: **Nest** (where you land: a check-in with a feelings
