@@ -28,16 +28,14 @@
   <form id="form" novalidate>
     <div class="fstep on" data-step="1">
       <h2 id="dlg-title">What conversations <em>are you interested in?</em></h2>
-      <p class="hint">Pick as many as you like.</p>
       <div class="opts stack" role="group" aria-labelledby="dlg-title">
         ${chips("checkbox", "conversations", ["The evolution of consciousness", "The creative process", "Marketing"])}
       </div>
     </div>
     <div class="fstep" data-step="2">
-      <h2 id="q-format">In what context <em>would you like to have them?</em></h2>
-      <p class="hint">We run our own group programs, host them on site at businesses, and take on a limited number of one-on-one clients.</p>
+      <h2 id="q-format">What options are you <em>interested in exploring?</em></h2>
       <div class="opts stack" role="group" aria-labelledby="q-format">
-        ${chips("checkbox", "format", ["One-on-one", "Group programs"])}
+        ${chips("checkbox", "format", ["One-on-one", "One of our group programs", "A custom group program tailored to your team"])}
       </div>
     </div>
     <div class="fstep" data-step="3">
@@ -47,13 +45,13 @@
       <div class="field">
         <span class="q" id="q-team">How many people are you?</span>
         <div class="opts" role="radiogroup" aria-labelledby="q-team">
-          ${chips("radio", "team", ["Just me", "2–10", "11–50", "51–250", "251–1,000", "1,000+"])}
+          ${chips("radio", "team", ["Just me", "2–10", "11–100", "101–1,000", "1,000+"])}
         </div>
       </div>
       <div class="field">
         <span class="q" id="q-spend">Roughly how much do you spend on marketing each month?</span>
         <div class="opts" role="radiogroup" aria-labelledby="q-spend">
-          ${chips("radio", "ad_spend", ["Nothing yet", "Under $1k", "$1k–$10k", "$10k–$50k", "$50k–$250k", "$250k+"])}
+          ${chips("radio", "ad_spend", ["Nothing yet", "Under $10k", "$10k–$50k", "$50k–$250k", "$250k+"])}
         </div>
       </div>
     </div>
@@ -63,12 +61,12 @@
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       </div>
-      <div class="field"><label for="f-msg">Anything you’d like to tell us? <span class="opt">(optional)</span></label><textarea id="f-msg" name="message"></textarea></div>
+      <div class="field"><label for="f-msg">Message <span class="opt">(optional)</span></label><textarea id="f-msg" name="message"></textarea></div>
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     </div>
     <div class="fstep" data-step="done">
       <h2>Thank you.<br><em>We’ll be in touch.</em></h2>
-      <p class="hint">We appreciate your interest in what we’re doing, and we’re excited to have more authentic conversations with people like you doing meaningful work in the world. We look forward to being in touch soon.</p>
+      <p class="hint">We appreciate the work you’re doing in the world and look forward to seeing how we can support you.</p>
     </div>
     <p class="err" id="err" role="alert"></p>
     <div class="dlg-foot" id="foot">

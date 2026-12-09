@@ -339,7 +339,7 @@
   .v-dot{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:rgba(244,237,227,.3);cursor:pointer;transition:width .45s cubic-bezier(.22,1,.36,1),background .45s ease;position:relative}
   .v-dot::after{content:"";position:absolute;inset:-12px -6px}
   .v-dot[aria-current="true"]{width:30px;background:var(--pink)}
-  .v-next{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:0 1.35rem;border-radius:99px;border:1px solid var(--pink);background:var(--pink);color:#1A1220;font:inherit;font-size:1rem;font-weight:500;cursor:pointer;transition:background .3s ease,color .3s ease}
+  .v-next{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:0 1.35rem;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#1A1220;font:inherit;font-size:1rem;font-weight:500;cursor:pointer;transition:background .3s ease,color .3s ease}
   .v-next.done{background:none;color:var(--ink);border-color:rgba(244,237,227,.4)}
   .v-next.done .arrow{display:none}
   .v-lead{margin-bottom:.4rem!important}
@@ -420,11 +420,26 @@
   .chat .end{margin-top:1.1rem}
   .chat .end .vpill{margin:0}
 
-  /* form options: more room, pink when chosen */
-  .opt-chip span{padding:.66rem 1.1rem;font-size:.94rem;line-height:1.2}
-  .opts{gap:.55rem}
-  .opts.stack .opt-chip span{padding:1rem 1.2rem;font-size:1.02rem}
-  .opt-chip input:checked + span{background:#FF4F9A;color:#1A1220;border-color:#FF4F9A}
+  /* form: one corner radius for options, fields and button; quiet selected state */
+  .opt-chip span{padding:.78rem 1.25rem;font-size:.95rem;line-height:1.2;border-radius:14px}
+  .opts{gap:.4rem}
+  .opts.stack{gap:.45rem}
+  .opts.stack .opt-chip span{padding:1.05rem 1.25rem;font-size:1.02rem;border-radius:14px}
+  .opt-chip input:checked + span{background:color-mix(in srgb,var(--ink) 12%,var(--linen));color:var(--ink);border-color:var(--ink)}
+  input[type=text],input[type=email],textarea{border-radius:14px}
+  #dlg .btn{border-radius:14px}
+  #dlg .btn:hover{background:color-mix(in srgb,var(--ink) 86%,transparent);border-color:transparent}
+  #dlg .steps i.on{background:var(--ink)}
+  #dlg input:focus,#dlg textarea:focus{border-color:rgba(244,237,227,.55);box-shadow:0 0 0 3px rgba(244,237,227,.08)}
+  #dlg .opt-chip input:focus-visible + span{outline-color:var(--soft)}
+  #dlg .opt-chip input:checked + span{background:color-mix(in srgb,var(--ink) 20%,var(--linen));border-color:rgba(244,237,227,.75)}
+  .opt-chip span{display:block}
+  .field .opt-chip{margin:0;font-size:inherit}
+  .fstep h2{margin-bottom:1.3rem}
+  .field{margin-bottom:1.6rem}
+  .field label,.field .q{margin-bottom:.8rem}
+  .fstep .field:first-of-type textarea{margin-top:.2rem}
+  a.vpill{text-decoration:none}
   .opt-chip input{pointer-events:none}
   .fstep.on{animation:none}
   html.lock body{position:fixed;left:0;right:0;width:100%}
