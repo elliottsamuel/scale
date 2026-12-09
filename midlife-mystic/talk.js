@@ -83,6 +83,16 @@
   let cur = 0, sent = false, busy = false;
 
   /* while any modal is open, only the modal scrolls, and the page stays exactly where it was */
+  /* every dialog fades out instead of vanishing */
+  function softClose(dg) {
+    if (!dg.open || dg.classList.contains("closing")) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return dg.close();
+    dg.classList.add("closing");
+    setTimeout(() => { dg.classList.remove("closing"); dg.close(); }, 340);
+  }
+  window.MMClose = softClose;
+  $$("dialog").forEach(dg => dg.addEventListener("cancel", e => { e.preventDefault(); softClose(dg); }));
+
   let lockY = 0;
   function lock(on) {
     const root = document.documentElement, body = document.body;
@@ -162,8 +172,8 @@
   });
   if (location.hash === "#talk") { history.replaceState(null, "", location.pathname + location.search); open(); }
 
-  $("[data-close]", dlg).addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  $("[data-close]", dlg).addEventListener("click", () => softClose(dlg));
+  dlg.addEventListener("click", e => { if (e.target === dlg) softClose(dlg); });
   $("#back").addEventListener("click", () => { if (!busy) show(Math.max(0, cur - 1)); });
 
   function validStep(i) {
