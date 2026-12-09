@@ -454,3 +454,9 @@
   .program-card img{max-width:170px}
   .guide-row{gap:.7rem}
   .chat .end{display:flex;flex-wrap:wrap;gap:.6rem}
+
+  /* brands, bands, and artists: three voices */
+  .who{color:var(--ink);white-space:nowrap}
+  .w-brands{font-weight:500;font-size:.8em;letter-spacing:.16em;text-transform:uppercase}
+  .w-bands{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:1.12em;color:var(--clay)}
+  .w-artists{font-family:var(--font-hand);font-size:1.4em;line-height:1;display:inline-block;transform:rotate(-3deg)}
