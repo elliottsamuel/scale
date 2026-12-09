@@ -336,9 +336,9 @@
 /* ------------------------------------------------------------------
    SETTINGS (the “Let’s talk” form’s settings are in talk.js)
 ------------------------------------------------------------------- */
-/* GUIDE_ENDPOINT: where the free-guide email sign-up goes (e.g. your email
-   list’s form URL). Until it’s set, sign-ups are NOT sent anywhere. */
-const GUIDE_ENDPOINT = "https://formspree.io/f/xzegdrar";
+/* KIT_FORM_ID: the Kit (ConvertKit) form that free-guide sign-ups join.
+   Kit sends the confirmation email and delivers the guide. */
+const KIT_FORM_ID = "10309781";
 const GUIDE_URL = "https://mysticmethod.com/guide";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -500,22 +500,24 @@ addEventListener("pageshow", () => {
   requestAnimationFrame(() => scrollTo(0, scrollY + link.getBoundingClientRect().top - top));
 });
 
-/* free guide sign-up */
+/* free guide sign-up: goes straight to Kit, which emails the guide */
 const gForm = $("#guide-form"), gMsg = $("#guide-msg");
 gForm.addEventListener("submit", async e => {
   e.preventDefault();
   const email = $("#g-email").value.trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) { gMsg.textContent = "That email doesn’t look quite right."; $("#g-email").focus(); return; }
   const btn = $("button", gForm); btn.disabled = true;
+  const url = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
+  const body = () => { const f = new FormData(); f.append("email_address", email); return f; };
   try {
-    if (GUIDE_ENDPOINT) {
-      const res = await fetch(GUIDE_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ email, form: "Free guide", _subject: "Free guide request" }) });
-      if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error((j.errors || []).map(x => x.message).join(" ") || "bad status " + res.status); }
-      gMsg.innerHTML = `Thank you! You can <a href="${GUIDE_URL}" target="_blank" rel="noopener">read the guide right here</a>.`;
-    } else {
-      console.warn("GUIDE_ENDPOINT is not set; this sign-up was not sent anywhere:", email);
-      gMsg.innerHTML = `Thank you! You can <a href="${GUIDE_URL}" target="_blank" rel="noopener">read the guide right here</a>.`;
+    let res;
+    try { res = await fetch(url, { method: "POST", headers: { "Accept": "application/json" }, body: body() }); }
+    catch (x) { res = await fetch(url, { method: "POST", mode: "no-cors", body: body() }); } /* Kit still records it; we just can’t read the reply */
+    if (res.type !== "opaque") {
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || (j.status && j.status !== "success")) throw new Error((j.errors && [].concat(j.errors).join(" ")) || "bad status " + res.status);
     }
+    gMsg.textContent = "Thank you. Check your inbox to confirm, and we’ll send you the guide.";
     gForm.reset();
   } catch (x) { gMsg.textContent = /^bad status|fetch|network/i.test(x.message) ? "Something went wrong. Please try again in a moment." : x.message; }
   finally { btn.disabled = false; }
