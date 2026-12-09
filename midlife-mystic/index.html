@@ -57,13 +57,9 @@
 
   .read{max-width:var(--read);margin:0 auto;padding:0 var(--pad)}
   .wide{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
-  .mark{display:block;margin-bottom:1.6rem;color:var(--soft);line-height:0}
-  .mark svg{overflow:visible}
-  .mark .mk-frame{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1)}
-  .mark .mk-hatch{fill:none;stroke:currentColor;stroke-width:1;opacity:.75;clip-path:inset(0 100% 0 0);transition:clip-path 1.5s cubic-bezier(.22,1,.36,1) .35s}
-  .mark.on .mk-frame{stroke-dashoffset:0}
-  .mark.on .mk-hatch{clip-path:inset(0 0 0 0)}
-  .light .mark{color:rgba(42,34,48,.5)}
+  .mark{display:block;width:52px;height:11px;margin-bottom:1.7rem;background:var(--ink);
+    clip-path:polygon(0 0,100% 0,100% 30%,calc(100% - 8px) 100%,0 100%);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.22,1,.36,1) .1s}
+  .mark.on{transform:scaleX(1)}
   .label{display:block;font-size:.78rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-bottom:1.2rem}
   h1,h2,h3{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:350;letter-spacing:-.015em;margin:0}
   h1 em,h2 em,h3 em{font-style:italic;font-weight:300}
@@ -138,7 +134,7 @@
   .arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:1.15rem;cursor:pointer;transition:background .2s ease,opacity .2s ease}
   .arrows button:hover{background:var(--linen-2)}
   .arrows button:disabled{opacity:.35;cursor:default}
-  .track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:2rem var(--pad) 1.2rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 var(--pad)}
+  .track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:2rem var(--pad) 3.4rem;margin-bottom:-2.2rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 var(--pad)}
   .track::-webkit-scrollbar{display:none}
   @media(min-width:1080px){.track{padding-left:calc((100vw - 1080px)/2 + var(--pad));scroll-padding-left:calc((100vw - 1080px)/2 + var(--pad))}}
   .sign{flex:0 0 min(84vw,380px);scroll-snap-align:start;border-radius:20px;padding:1.7rem 1.6rem 1.9rem;min-height:300px;display:flex;flex-direction:column}
@@ -146,15 +142,14 @@
   .sign{border:1px solid var(--rule)}
   .sign{--ink:#F4EDE3;--muted:#CFC4D1;--accent:#FFD43B;color:var(--ink);position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(244,237,227,.08);
     background-color:#16101B;box-shadow:0 24px 44px -28px rgba(22,16,27,.8)}
-  .sign::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:screen}
-  .sign::after{content:"";position:absolute;inset:0;z-index:-2}
+  .sign{background-size:cover;background-position:center}
   .sign .kind{color:var(--accent)}
-  .sign:nth-child(1){--accent:#FFD43B;background-image:radial-gradient(90% 70% at 100% 0%,rgba(255,212,59,.28),transparent 60%),repeating-linear-gradient(135deg,rgba(244,237,227,.05) 0 1px,transparent 1px 9px)}
-  .sign:nth-child(2){--accent:#FF6FAE;background-image:radial-gradient(80% 70% at 0% 100%,rgba(255,79,154,.3),transparent 60%),repeating-radial-gradient(circle at 100% 100%,rgba(244,237,227,.06) 0 1px,transparent 1px 14px)}
-  .sign:nth-child(3){--accent:#2EC4B6;background-image:radial-gradient(90% 70% at 100% 100%,rgba(46,196,182,.28),transparent 60%),repeating-linear-gradient(0deg,rgba(244,237,227,.05) 0 1px,transparent 1px 8px)}
-  .sign:nth-child(4){--accent:#FF9A57;background-image:radial-gradient(90% 70% at 0% 0%,rgba(255,138,61,.28),transparent 60%),radial-gradient(rgba(244,237,227,.12) 1px,transparent 1.4px);background-size:auto,14px 14px}
-  .sign:nth-child(5){--accent:#A795FF;background-image:radial-gradient(90% 80% at 50% 120%,rgba(107,75,255,.42),transparent 62%),repeating-conic-gradient(from 0deg at 50% 120%,rgba(244,237,227,.05) 0 1deg,transparent 1deg 7deg)}
-  .sign:nth-child(6){--accent:#FF6FAE;background-image:radial-gradient(70% 60% at 85% 15%,rgba(255,212,59,.22),transparent 60%),radial-gradient(80% 70% at 10% 100%,rgba(255,79,154,.26),transparent 60%),repeating-radial-gradient(circle at 85% 15%,rgba(244,237,227,.05) 0 1px,transparent 1px 12px)}
+  .sign:nth-child(1){--accent:#FFD43B;background-image:linear-gradient(160deg,rgba(18,12,22,.55),rgba(18,12,22,.1) 70%),url(img/tex-1.jpg)}
+  .sign:nth-child(2){--accent:#FF6FAE;background-image:linear-gradient(160deg,rgba(18,12,22,.55),rgba(18,12,22,.1) 70%),url(img/tex-2.jpg)}
+  .sign:nth-child(3){--accent:#2EC4B6;background-image:linear-gradient(160deg,rgba(18,12,22,.55),rgba(18,12,22,.1) 70%),url(img/tex-3.jpg)}
+  .sign:nth-child(4){--accent:#FF9A57;background-image:linear-gradient(160deg,rgba(18,12,22,.55),rgba(18,12,22,.1) 70%),url(img/tex-4.jpg)}
+  .sign:nth-child(5){--accent:#A795FF;background-image:linear-gradient(160deg,rgba(18,12,22,.55),rgba(18,12,22,.1) 70%),url(img/tex-5.jpg)}
+  .sign:nth-child(6){--accent:#FF6FAE;background-image:linear-gradient(160deg,rgba(18,12,22,.55),rgba(18,12,22,.1) 70%),url(img/tex-6.jpg)}
   .sign h3{font-size:1.75rem;line-height:1.12;margin:.8rem 0 .9rem}
   .sign p{font-size:1.2rem;line-height:1.58;margin:0;color:var(--muted)}
   .dots{display:flex;gap:.45rem;justify-content:center;margin-top:.6rem}
@@ -178,8 +173,18 @@
   .convo .toggle{width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-size:1.3rem;font-weight:300;line-height:1;color:var(--muted);
     transition:transform .7s cubic-bezier(.22,1,.36,1),background .5s ease,color .5s ease,border-color .5s ease}
   details.convo.is-open .toggle{transform:rotate(135deg);background:var(--accent);color:#16111B;border-color:var(--accent)}
-  .convo .inside{padding:0 clamp(1.3rem,4vw,2.2rem) 1.9rem calc(1.45rem + 11px + 1rem)}
-  @media(max-width:520px){.convo .inside{padding-left:1.45rem}}
+  .convo .inside{padding:0 clamp(1rem,3.5vw,1.8rem) 1.7rem}
+  .chat{display:grid;gap:.5rem;margin:.1rem 0 1.4rem}
+  .msg{margin:0;font-size:1.08rem;line-height:1.5}
+  .msg.you{justify-self:end;max-width:80%;padding:.7rem 1.05rem;border-radius:20px 20px 6px 20px;background:color-mix(in srgb,var(--accent) 24%,#261F2E);color:var(--ink);margin-top:.7rem}
+  .msg.you:first-child{margin-top:0}
+  .msg.mm{justify-self:start;max-width:90%;display:grid;grid-template-columns:30px 1fr;gap:.6rem;align-items:end}
+  .msg.mm .av{width:30px;height:30px;border-radius:50%;overflow:hidden}
+  .msg.mm .av img{width:100%;height:100%;object-fit:cover}
+  .msg.mm.cont .av{visibility:hidden}
+  .msg .bubble{padding:.75rem 1.05rem;border-radius:20px 20px 20px 6px;background:rgba(244,237,227,.07);color:#E9E0E6}
+  .msg .bubble.pic{padding:.6rem .9rem;width:100%}
+  .msg .bubble.pic .illo{margin:0;max-width:none}
   .convo .vpill{margin:.1rem 0 .2rem;border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
   details.convo.is-open .vpill .dot,.convo .vpill .dot{background:var(--accent);width:8px;height:8px;box-shadow:none;transform:none}
   .convo .means{font-size:1.1rem;color:var(--muted)}
@@ -207,8 +212,6 @@
   .talk-face{width:clamp(84px,20vw,108px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid rgba(255,255,255,.75);box-shadow:0 12px 26px -12px rgba(0,0,0,.45)}
   .talk-face img{width:100%;height:100%;object-fit:cover}
   .talk-go{width:62px;height:62px;border-radius:50%;background:#1A1220;color:#FFF6EA;display:grid;place-items:center;font-size:1.5rem;position:relative;transition:transform .45s cubic-bezier(.22,1,.36,1)}
-  .talk-go::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(26,18,32,.35);animation:ping 2.6s cubic-bezier(.22,1,.36,1) infinite}
-  @keyframes ping{0%{transform:scale(.85);opacity:1}80%,100%{transform:scale(1.25);opacity:0}}
   .talk:hover .talk-go{transform:scale(1.06)}
   .talk:hover .talk-go .arrow{transform:translateX(3px)}
   .talk-go .arrow{transition:transform .3s ease}
@@ -217,26 +220,6 @@
   .talk-call{position:relative;z-index:2;margin:0;padding-top:1rem;border-top:1px solid rgba(26,18,32,.18);font-size:1.05rem;color:rgba(26,18,32,.75);display:inline-block;padding-right:.5rem}
   .talk-call a{color:#1A1220;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap}
 
-  /* the free guide */
-  .guide{background:#77BAB5;color:#14241F;display:grid}
-  .guide-book{overflow:hidden}
-  .guide-book img{width:100%;height:auto;display:block;object-fit:contain;object-position:50% 100%;transform:scale(1.02);transform-origin:50% 100%;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
-  .guide:hover .guide-book img{transform:scale(1.08)}
-  .guide-body{padding:clamp(1.5rem,4.5vw,2.3rem);padding-top:clamp(1.2rem,3vw,1.6rem)}
-  .guide h3{font-size:clamp(2rem,6.4vw,2.7rem);line-height:1.05;color:#14241F;margin:0 0 1.5rem}
-  .guide-form{padding:0;margin:0}
-  .guide-form label{display:block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:.6rem;color:#14241F}
-  .guide-row{display:flex;gap:.5rem;flex-wrap:wrap}
-  .guide-row input{flex:1 1 200px;min-width:0;background:rgba(255,255,255,.9);border:1px solid transparent;color:#14241F}
-  .guide-row input::placeholder{color:#5E7A75}
-  .guide-row input:focus{border-color:#14241F;box-shadow:0 0 0 3px rgba(20,36,31,.18)}
-  .guide-row .btn{background:#14241F;border-color:#14241F;color:#F4EDE3}
-  .guide-row .btn:hover{background:#000;border-color:#000}
-  .guide-msg{margin:.7rem 0 0;font-size:1rem;min-height:1.4em;color:#14241F}
-  .guide-msg a{color:inherit}
-  @media(min-width:760px){.guide{grid-template-columns:.95fr 1.05fr;align-items:center}.guide-book{align-self:end}}
-
-  .program-card img{height:auto}
   #together .read{max-width:1040px}
   #together h2{max-width:22ch}
   @media(min-width:760px){
@@ -249,26 +232,43 @@
     .talk-sub{margin-bottom:1rem}
     .talk-call{justify-self:start}
   }
+  /* the free guide */
+  .guide{background:#77BAB5;color:#14241F;display:grid;grid-template-columns:clamp(112px,32%,250px) 1fr}
+  .guide-book{overflow:hidden;position:relative}
+  .guide-book img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 42%;transform:scale(1.06);transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+  .guide:hover .guide-book img{transform:scale(1.11)}
+  .guide-body{padding:clamp(1.2rem,4vw,2.1rem)}
+  .guide h3{font-size:clamp(1.45rem,4.6vw,2.15rem);line-height:1.08;color:#14241F;margin:0 0 1.1rem}
+  .guide-form{padding:0;margin:0}
+  .guide-form label{display:block;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:.5rem;color:#14241F}
+  .guide-row{display:flex;gap:.5rem;flex-wrap:wrap}
+  .guide-row input{flex:1 1 180px;min-width:0;padding:.75rem .9rem;background:rgba(255,255,255,.9);border:1px solid transparent;color:#14241F}
+  .guide-row input::placeholder{color:#5E7A75}
+  .guide-row input:focus{border-color:#14241F;box-shadow:0 0 0 3px rgba(20,36,31,.18)}
+  .guide-row .btn{padding:.8rem 1.15rem;background:#14241F;border-color:#14241F;color:#F4EDE3}
+  .guide-row .btn:hover{background:#000;border-color:#000}
+  .guide-msg{margin:.5rem 0 0;font-size:.98rem;min-height:1.3em;color:#14241F}
+  .guide-msg:empty{display:none}
+  .guide-msg a{color:inherit}
+
   /* the group program */
-  .program{display:grid;text-decoration:none;color:#F7EDE6;background:#260D20;box-shadow:0 26px 50px -30px rgba(38,13,32,.9);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+  .program{display:grid;grid-template-columns:clamp(112px,32%,250px) 1fr;align-items:center;text-decoration:none;color:#F7EDE6;background:#260D20;box-shadow:0 26px 50px -30px rgba(38,13,32,.9);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
   .program:hover{transform:translateY(-4px);box-shadow:0 34px 60px -30px rgba(38,13,32,1)}
   .program:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
-  .program-steps{position:absolute;inset:0;z-index:-1;display:flex;opacity:.55}
+  .program-steps{position:absolute;inset:0;z-index:-1;display:flex;opacity:.5}
   .program-steps img{flex:1;min-width:0;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
   .program:hover .program-steps img{transform:scale(1.05)}
-  .program::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(38,13,32,.15),rgba(38,13,32,.6) 45%,rgba(38,13,32,.97) 70%)}
-  .program-card{padding:clamp(1.8rem,6vw,2.6rem) 0 0;display:grid;place-items:center}
-  .program-card img{width:min(58%,230px);border-radius:14px;transform:rotate(-4deg);box-shadow:0 30px 50px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);transition:transform .8s cubic-bezier(.22,1,.36,1)}
-  .program:hover .program-card img{transform:rotate(-1.5deg) translateY(-6px)}
-  .program-body{padding:clamp(1.5rem,4.5vw,2.3rem)}
-  .program h3{font-size:clamp(2.1rem,6.8vw,2.9rem);line-height:1.04;color:#FFF6EE;margin:0 0 .7rem}
-  .program-date{margin:0 0 1.5rem;font-size:1.12rem;color:#FFD43B;letter-spacing:.02em}
-  .program-cta{display:inline-flex;align-items:center;gap:.55em;padding:.95rem 1.35rem;border-radius:999px;background:#FFF6EE;color:#260D20;font-weight:400;font-size:1.05rem;transition:background .25s ease}
+  .program::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(38,13,32,.25),rgba(38,13,32,.82) 42%,rgba(38,13,32,.94))}
+  .program-card{padding:1.6rem 0 1.6rem clamp(.9rem,3vw,1.8rem);display:grid;place-items:center}
+  .program-card img{width:100%;max-width:148px;height:auto;border-radius:10px;transform:rotate(-4deg);box-shadow:0 22px 40px -16px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+  .program:hover .program-card img{transform:rotate(-1.5deg) translateY(-4px)}
+  .program-body{padding:clamp(1.2rem,4vw,2.1rem)}
+  .program h3{font-size:clamp(1.45rem,4.6vw,2.15rem);line-height:1.08;color:#FFF6EE;margin:0 0 .5rem}
+  .program-date{margin:0 0 1.1rem;font-size:1.02rem;color:#FFD43B;letter-spacing:.02em}
+  .program-cta{display:inline-flex;align-items:center;gap:.55em;padding:.8rem 1.15rem;border-radius:999px;background:#FFF6EE;color:#260D20;font-weight:400;font-size:1rem;transition:background .25s ease}
   .program:hover .program-cta{background:#FFD43B}
   .program-cta .arrow{transition:transform .3s ease}
   .program:hover .program-cta .arrow{transform:translate(2px,-2px)}
-  @media(min-width:760px){.program{grid-template-columns:.9fr 1.1fr;align-items:center}.program-card{padding:2.4rem 0 2.4rem 1rem}.program-card img{width:min(78%,250px)}.program::before{background:linear-gradient(90deg,rgba(38,13,32,.2),rgba(38,13,32,.7) 50%,rgba(38,13,32,.92))}}
-  @media(prefers-reduced-motion:reduce){.talk-go::after{animation:none}}
 
   .closing{text-align:center;padding:clamp(5rem,12vw,8rem) 0 clamp(4rem,10vw,6rem)}
   .closing h2{max-width:16ch;margin:0 auto}
@@ -423,8 +423,8 @@
   <section class="block light" id="signs" style="padding-bottom:clamp(3.5rem,8vw,5rem)">
     <div class="wide signs-top">
       <div>
-        <span class="mark reveal" aria-hidden="true"><svg viewBox="0 0 112 14" width="112" height="14"><path class="mk-frame" d="M4 .5 H108 L111.5 4 V10 L108 13.5 H4 L.5 10 V4 Z" pathLength="100"/><path class="mk-hatch" d="M5 11.5 L12 2.5 M10 11.5 L17 2.5 M15 11.5 L22 2.5 M20 11.5 L27 2.5 M25 11.5 L32 2.5 M30 11.5 L37 2.5 M35 11.5 L42 2.5 M40 11.5 L47 2.5 M45 11.5 L52 2.5 M50 11.5 L57 2.5 M55 11.5 L62 2.5 M60 11.5 L67 2.5 M65 11.5 L72 2.5 M70 11.5 L77 2.5 M75 11.5 L82 2.5 M80 11.5 L87 2.5 M85 11.5 L92 2.5 M90 11.5 L97 2.5 M95 11.5 L102 2.5 M100 11.5 L107 2.5"/></svg></span>
-        <h2 class="balance reveal">You’re not alone in your hunger for <em>something a little more real.</em></h2>
+        <span class="mark" aria-hidden="true"></span>
+        <h2 class="balance reveal">You’re not alone in your hunger for <em>something deeper.</em></h2>
       </div>
       <div class="arrows">
         <button type="button" id="prev" aria-label="Previous">←</button>
@@ -448,8 +448,8 @@
   <!-- ============ VALUES (dark) ============ -->
   <section class="block" id="values">
     <div class="read">
-      <span class="mark reveal" aria-hidden="true"><svg viewBox="0 0 112 14" width="112" height="14"><path class="mk-frame" d="M4 .5 H108 L111.5 4 V10 L108 13.5 H4 L.5 10 V4 Z" pathLength="100"/><path class="mk-hatch" d="M5 11.5 L12 2.5 M10 11.5 L17 2.5 M15 11.5 L22 2.5 M20 11.5 L27 2.5 M25 11.5 L32 2.5 M30 11.5 L37 2.5 M35 11.5 L42 2.5 M40 11.5 L47 2.5 M45 11.5 L52 2.5 M50 11.5 L57 2.5 M55 11.5 L62 2.5 M60 11.5 L67 2.5 M65 11.5 L72 2.5 M70 11.5 L77 2.5 M75 11.5 L82 2.5 M80 11.5 L87 2.5 M85 11.5 L92 2.5 M90 11.5 L97 2.5 M95 11.5 L102 2.5 M100 11.5 L107 2.5"/></svg></span>
-      <h2 class="balance reveal">Our favorite conversations <em>to have.</em></h2>
+      <span class="mark" aria-hidden="true"></span>
+      <h2 class="balance reveal">Want to chat about <em>any of these?</em></h2>
       <div class="convos reveal">
         <details class="convo v1">
           <summary>
@@ -458,16 +458,21 @@
             <span class="toggle" aria-hidden="true">+</span>
           </summary>
           <div class="inside">
-            <button type="button" class="vpill" data-values="1"><span class="dot" aria-hidden="true"></span>Our value: Authenticity <span class="arrow" aria-hidden="true">→</span></button>
-            <p class="why">Because the most important thing is being who you are. And underneath everything, who we are is spiritual.</p>
-            <p>We think consciousness is evolving because we’re living a hero’s journey together. We started at home, wandered off course chasing the wrong things, and now we’re finding our way back, a little wiser for the trip.</p>
-            <svg class="illo" viewBox="0 0 400 140" role="img" aria-label="A journey from home, to lost, to the return">
+            <div class="chat">
+              <p class="msg you">So is consciousness actually evolving?</p>
+              <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">We think so. It feels like we’re all living a hero’s journey together.</div></div>
+              <div class="msg mm cont"><span class="av"></span><div class="bubble">We started at home, wandered off course chasing the wrong things, and now we’re finding our way back, a little wiser for the trip.</div></div>
+              <div class="msg mm cont"><span class="av"></span><div class="bubble pic"><svg class="illo" viewBox="0 0 400 140" role="img" aria-label="A journey from home, to lost, to the return">
               <path class="path" d="M28 56 C 100 150, 180 150, 220 100 S 316 22, 372 52"/>
               <circle cx="28" cy="56" r="9" fill="#FFD43B"/>
               <circle cx="182" cy="126" r="9" fill="#FF4F9A"/>
               <circle cx="372" cy="52" r="9" fill="#2EC4B6"/>
               <text x="8" y="30">home</text><text x="150" y="102">lost</text><text x="280" y="96">the return</text>
-            </svg>
+            </svg></div></div>
+              <p class="msg you">Why does that matter for me?</p>
+              <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Because the most important thing is being who you are. And underneath everything, who we are is spiritual.</div></div>
+            </div>
+            <button type="button" class="vpill" data-values="1"><span class="dot" aria-hidden="true"></span>Our value: Authenticity <span class="arrow" aria-hidden="true">→</span></button>
           </div>
         </details>
         <details class="convo v2">
@@ -477,10 +482,14 @@
             <span class="toggle" aria-hidden="true">+</span>
           </summary>
           <div class="inside">
+            <div class="chat">
+              <p class="msg you">Why does creating feel so hard sometimes?</p>
+              <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Because it’s a hard world for the most uniquely brilliant people to be authentic in, and to express themselves fully.</div></div>
+              <p class="msg you">So where does compassion come in?</p>
+              <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">We have compassion for everyone on the path to deeper authenticity, and for the millions who never get the chance to use their voice or have an impact.</div></div>
+              <div class="msg mm cont"><span class="av"></span><div class="bubble pic"><svg class="illo ripple" viewBox="0 0 400 214" role="img" aria-label="Ripples spreading out from you, to your people, to millions"><path class="path" d="M80 185 A 50 50 0 0 0 30 135"/><path class="path" d="M160 185 A 130 130 0 0 0 30 55"/><path class="path" d="M280 185 A 250 250 0 0 0 30 -65"/><circle cx="30" cy="185" r="9" fill="#FF4F9A"/><circle cx="79" cy="173" r="5" fill="#FF4F9A"/><circle cx="65" cy="150" r="5" fill="#FF4F9A"/><circle cx="42" cy="136" r="5" fill="#FF4F9A"/><circle cx="156" cy="154" r="4.5" fill="#FFD43B"/><circle cx="146" cy="127" r="4.5" fill="#FFD43B"/><circle cx="131" cy="104" r="4.5" fill="#FFD43B"/><circle cx="111" cy="84" r="4.5" fill="#FFD43B"/><circle cx="88" cy="69" r="4.5" fill="#FFD43B"/><circle cx="61" cy="59" r="4.5" fill="#FFD43B"/><circle cx="273" cy="125" r="4" fill="#2EC4B6"/><circle cx="265" cy="99" r="4" fill="#2EC4B6"/><circle cx="254" cy="74" r="4" fill="#2EC4B6"/><circle cx="241" cy="50" r="4" fill="#2EC4B6"/><circle cx="225" cy="28" r="4" fill="#2EC4B6"/><text x="30" y="212" text-anchor="middle">you</text><text x="160" y="212" text-anchor="middle">your people</text><text x="280" y="212" text-anchor="middle">millions</text></svg></div></div>
+            </div>
             <button type="button" class="vpill" data-values="2"><span class="dot" aria-hidden="true"></span>Our value: Compassion <span class="arrow" aria-hidden="true">→</span></button>
-            <p class="why">Because it’s a hard world for the most uniquely brilliant people to be authentic in, and to express themselves fully.</p>
-            <p>So we have compassion for everyone on the path to deeper authenticity, and for the challenges faced by millions around the world, including those who never get the chance to use their voice or have an impact.</p>
-            <svg class="illo ripple" viewBox="0 0 400 214" role="img" aria-label="Ripples spreading out from you, to your people, to millions"><path class="path" d="M80 185 A 50 50 0 0 0 30 135"/><path class="path" d="M160 185 A 130 130 0 0 0 30 55"/><path class="path" d="M280 185 A 250 250 0 0 0 30 -65"/><circle cx="30" cy="185" r="9" fill="#FF4F9A"/><circle cx="79" cy="173" r="5" fill="#FF4F9A"/><circle cx="65" cy="150" r="5" fill="#FF4F9A"/><circle cx="42" cy="136" r="5" fill="#FF4F9A"/><circle cx="156" cy="154" r="4.5" fill="#FFD43B"/><circle cx="146" cy="127" r="4.5" fill="#FFD43B"/><circle cx="131" cy="104" r="4.5" fill="#FFD43B"/><circle cx="111" cy="84" r="4.5" fill="#FFD43B"/><circle cx="88" cy="69" r="4.5" fill="#FFD43B"/><circle cx="61" cy="59" r="4.5" fill="#FFD43B"/><circle cx="273" cy="125" r="4" fill="#2EC4B6"/><circle cx="265" cy="99" r="4" fill="#2EC4B6"/><circle cx="254" cy="74" r="4" fill="#2EC4B6"/><circle cx="241" cy="50" r="4" fill="#2EC4B6"/><circle cx="225" cy="28" r="4" fill="#2EC4B6"/><text x="30" y="212" text-anchor="middle">you</text><text x="160" y="212" text-anchor="middle">your people</text><text x="280" y="212" text-anchor="middle">millions</text></svg>
           </div>
         </details>
         <details class="convo v3">
@@ -490,10 +499,14 @@
             <span class="toggle" aria-hidden="true">+</span>
           </summary>
           <div class="inside">
+            <div class="chat">
+              <p class="msg you">Why talk about marketing at all?</p>
+              <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Because we know how hard you’ve worked to get here.</div></div>
+              <div class="msg mm cont"><span class="av"></span><div class="bubble">If you’re thinking about humanity and how to genuinely create a better future, you have our full respect. We think you’re one of the most important people in the world.</div></div>
+              <div class="msg mm cont"><span class="av"></span><div class="bubble">So we want to teach you how to have a bigger impact. Your work deserves the respect of many more people.</div></div>
+              <div class="msg mm cont"><span class="av"></span><div class="bubble pic"><svg class="illo" viewBox="0 0 400 150" role="img" aria-label="Steps climbing from all your work, to here, to a bigger impact"><path class="path" d="M20 132 H110 V100 H200 V68 H290 V36 H380"/><circle cx="30" cy="132" r="9" fill="#FFD43B"/><circle cx="245" cy="68" r="9" fill="#FF4F9A"/><circle cx="372" cy="36" r="9" fill="#2EC4B6"/><text x="8" y="116">all that work</text><text x="232" y="52">here</text><text x="262" y="18">a bigger impact</text></svg></div></div>
+            </div>
             <button type="button" class="vpill" data-values="3"><span class="dot" aria-hidden="true"></span>Our value: Respect <span class="arrow" aria-hidden="true">→</span></button>
-            <p class="why">Because we know how hard you’ve worked to get here.</p>
-            <p>If you’re thinking about humanity and how to genuinely create a better future, you have our full respect. We think you’re one of the most important people in the world. That’s why we want to teach you how to have a bigger impact: your work deserves the respect of many more people.</p>
-            <svg class="illo" viewBox="0 0 400 150" role="img" aria-label="Steps climbing from all your work, to here, to a bigger impact"><path class="path" d="M20 132 H110 V100 H200 V68 H290 V36 H380"/><circle cx="30" cy="132" r="9" fill="#FFD43B"/><circle cx="245" cy="68" r="9" fill="#FF4F9A"/><circle cx="372" cy="36" r="9" fill="#2EC4B6"/><text x="8" y="116">all that work</text><text x="232" y="52">here</text><text x="262" y="18">a bigger impact</text></svg>
           </div>
         </details>
       </div>
@@ -503,9 +516,9 @@
   <!-- ============ WAYS (light) ============ -->
   <section class="block light" id="together">
     <div class="read">
-      <span class="mark reveal" aria-hidden="true"><svg viewBox="0 0 112 14" width="112" height="14"><path class="mk-frame" d="M4 .5 H108 L111.5 4 V10 L108 13.5 H4 L.5 10 V4 Z" pathLength="100"/><path class="mk-hatch" d="M5 11.5 L12 2.5 M10 11.5 L17 2.5 M15 11.5 L22 2.5 M20 11.5 L27 2.5 M25 11.5 L32 2.5 M30 11.5 L37 2.5 M35 11.5 L42 2.5 M40 11.5 L47 2.5 M45 11.5 L52 2.5 M50 11.5 L57 2.5 M55 11.5 L62 2.5 M60 11.5 L67 2.5 M65 11.5 L72 2.5 M70 11.5 L77 2.5 M75 11.5 L82 2.5 M80 11.5 L87 2.5 M85 11.5 L92 2.5 M90 11.5 L97 2.5 M95 11.5 L102 2.5 M100 11.5 L107 2.5"/></svg></span>
-      <h2 class="balance reveal">If you’re interested in talking about any of these with us, <em>we’d love to talk to you.</em></h2>
-      <p class="muted reveal" style="margin-top:1.4rem">People do business with people. Now you know a little about who we are. Here are a few ways we can spend time together.</p>
+      <span class="mark" aria-hidden="true"></span>
+      <h2 class="balance reveal">Interested in seeing <em>how we can help you?</em></h2>
+      <p class="muted reveal" style="margin-top:1.4rem">We help brands and individuals find the story that magnetizes their people to them.</p>
       <div class="ways">
 
         <!-- let's talk -->
@@ -564,7 +577,7 @@
         <span class="note" aria-hidden="true">thanks for dropping by</span>
       </div>
       <div class="letter reveal">
-        <span class="mark reveal" aria-hidden="true"><svg viewBox="0 0 112 14" width="112" height="14"><path class="mk-frame" d="M4 .5 H108 L111.5 4 V10 L108 13.5 H4 L.5 10 V4 Z" pathLength="100"/><path class="mk-hatch" d="M5 11.5 L12 2.5 M10 11.5 L17 2.5 M15 11.5 L22 2.5 M20 11.5 L27 2.5 M25 11.5 L32 2.5 M30 11.5 L37 2.5 M35 11.5 L42 2.5 M40 11.5 L47 2.5 M45 11.5 L52 2.5 M50 11.5 L57 2.5 M55 11.5 L62 2.5 M60 11.5 L67 2.5 M65 11.5 L72 2.5 M70 11.5 L77 2.5 M75 11.5 L82 2.5 M80 11.5 L87 2.5 M85 11.5 L92 2.5 M90 11.5 L97 2.5 M95 11.5 L102 2.5 M100 11.5 L107 2.5"/></svg></span>
+        <span class="mark" aria-hidden="true"></span>
         <h2 class="balance">Thank you for being here. <em>You’re right on time.</em></h2>
         <p>Midlife Mystic began as a way of making sense of my own midlife: the unraveling, the questions, the strange feeling of waking up. It turned into something bigger, a place for anyone going through the same thing to feel less alone, and even excited about what comes next.</p>
         <p>Wherever you are in your own return, I’m glad our paths crossed.</p>
@@ -716,7 +729,7 @@ addEventListener("scroll", onScroll, { passive: true }); addEventListener("resiz
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
 }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
-$$(".reveal").forEach(el => io.observe(el));
+$$(".reveal, .mark").forEach(el => io.observe(el));
 
 /* values: graceful open and close */
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -742,14 +755,14 @@ function expand(d) {
   const a = d._anim = inside.animate([{ height: "0px", opacity: 0 }, { height: h + "px", opacity: 1 }], { duration: 780, easing: EASE_OUT });
   a.onfinish = () => { inside.style.overflow = ""; d._anim = null; };
   /* each line drifts up out of a soft blur, one after another */
-  [...inside.children].forEach((c, i) => c.animate(
-    [{ opacity: 0, transform: "translateY(14px)", filter: "blur(4px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
-    { duration: 900, delay: 120 + i * 100, easing: EASE_OUT, fill: "backwards" }));
+  $$(".msg, .vpill", inside).forEach((c, i) => c.animate(
+    [{ opacity: 0, transform: "translateY(12px) scale(.98)", filter: "blur(3px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+    { duration: 700, delay: 160 + i * 230, easing: EASE_OUT, fill: "backwards" }));
   /* the drawing: its path fades in, then its dots and words appear in turn */
-  $$(".illo .path", inside).forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1100, delay: 420, easing: "ease", fill: "backwards" }));
+  $$(".illo .path", inside).forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1100, delay: 900, easing: "ease", fill: "backwards" }));
   $$(".illo circle, .illo text", inside).forEach((el, i) => el.animate(
     [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1)" }],
-    { duration: 700, delay: 560 + Math.min(i, 14) * 80, easing: EASE_OUT, fill: "backwards" }));
+    { duration: 700, delay: 1050 + Math.min(i, 14) * 80, easing: EASE_OUT, fill: "backwards" }));
 }
 function collapse(d) {
   const inside = $(".inside", d);
