@@ -460,3 +460,6 @@
   .w-brands{font-weight:500;font-size:.8em;letter-spacing:.16em;text-transform:uppercase}
   .w-bands{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:1.12em;color:var(--clay)}
   .w-artists{font-family:var(--font-hand);font-size:1.4em;line-height:1;display:inline-block;transform:rotate(-3deg)}
+
+  .talk-call[hidden]{display:none}
+  .talk:has(.talk-call[hidden]) .talk-sub{margin-bottom:0}
