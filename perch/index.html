@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Perch: a gentle companion for coming home from the hospital. Medicines, appointments, who to call, and a kinder voice for the hard days.">
+<meta name="description" content="Perch: a gentle companion for people navigating medical care, and the people who care for them. In the hospital, coming home, or caring at home.">
 <meta name="theme-color" content="#F5EEDF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Perch">
@@ -346,6 +346,26 @@ select:focus{outline:none;border-color:var(--act)}
 .breath>span>span{display:block;color:var(--ink2);font-size:14.5px;margin-top:3px}
 .orbmini{position:relative;width:64px;height:64px}
 .orbmini i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--rest) 50%,#fff),color-mix(in srgb,var(--care) 45%,#fff));transform:scale(.55);animation:breathe 10s ease-in-out infinite}
+.jhead{font-family:var(--serif);font-size:18px;color:var(--ink2);margin-top:4px}
+.then{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.then>div{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0}
+.then h4{font-family:var(--sans);font-size:13px;font-weight:800;color:var(--ink3);margin:0 0 8px;letter-spacing:.02em}
+.then .felt{justify-content:flex-start;margin-top:0;gap:6px}
+.then .felt span{font-size:13px;padding:5px 10px}
+.then q{display:block;font-family:var(--serif);font-size:16px;color:var(--ink2);margin-top:8px;line-height:1.3}
+.months{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.months>div{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:start}
+.months b{font-size:14px;font-weight:800;color:var(--ink2);padding-top:2px}
+.months .dots{display:flex;flex-wrap:wrap;gap:5px}
+.months .dots i{width:14px;height:14px;border-radius:50%;display:block}
+.months small{grid-column:2;font-size:13px;color:var(--ink3);margin-top:-6px}
+.tline{list-style:none;margin:10px 0 0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.tline li{position:relative;padding:0 0 16px 6px}
+.tline li:before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--mc,var(--line2));border:2px solid var(--card)}
+.tline li b{display:block;font-weight:700}
+.tline li span{font-size:13px;color:var(--ink3)}
+.tline li .xbtn{position:absolute;right:0;top:-4px}
+.jlink{display:inline-block;margin-top:10px}
 .checkin{margin-top:22px;padding:22px 18px 18px;border-radius:28px;background:linear-gradient(170deg,color-mix(in srgb,var(--sky1) 70%,var(--card)),var(--card) 60%);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center}
 .checkin h2{font-size:clamp(28px,7.5vw,34px)}
 .checkin>p{font-family:var(--serif);font-size:18px;color:var(--ink2);margin:8px auto 0;max-width:22em;line-height:1.35}
@@ -418,7 +438,7 @@ details.cl summary svg{width:18px;height:18px;color:var(--ink3);transition:trans
 <script>
 {
 /* ============================================================
-   Perch MVP: a gentle companion for coming home.
+   Perch MVP: a gentle companion for people navigating medical care.
    Everything is stored on this device (localStorage). Nothing is uploaded.
    ============================================================ */
 
@@ -450,13 +470,15 @@ function partOfDay(){ var h = new Date().getHours(); return h < 5 ? "night" : h 
 
 /* ---------- store ---------- */
 function blank(){
-  return { v:1, profile:{ name:"", careFor:"", careName:"", homeDate:"", stage:"", onboarded:false, example:false },
+  return { v:1, profile:{ name:"", careFor:"", careName:"", situation:"", admitDate:"", homeDate:"", beganDate:"", diagnosis:"", stage:"", onboarded:false, example:false },
     team:[], afterHours:"", signs:[], pharmacy:{ name:"", phone:"" }, settled:false,
-    branches:[], questions:[], checkins:[], days:{}, surveys:[], ptgAnswer:"", kindWords:[], notify:{}, homecoming:{} };
+    branches:[], questions:[], checkins:[], moments:[], days:{}, surveys:[], ptgAnswer:"", kindWords:[], notify:{}, homecoming:{} };
 }
 var S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch(e){ S = blank(); }
 S = Object.assign(blank(), S);
+S.profile = Object.assign(blank().profile, S.profile);
+if (S.profile.onboarded && !S.profile.situation) S.profile.situation = S.profile.stage === "hospital" ? "hospital" : "home";
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 
 /* ---------- copy that adapts to who is being cared for ---------- */
@@ -464,6 +486,24 @@ function who(){ return S.profile.careFor || "self"; }
 function theirName(){ return S.profile.careName || (who() === "child" ? "your child" : "your loved one"); }
 function forWhom(){ return who() === "self" ? "you" : theirName(); }
 function giveWord(){ return who() === "self" ? "Taken" : "Given"; }
+function sit(){ return S.profile.situation || "home"; }
+function subj(d){ var c = (d || S.profile).careFor, n = (d || S.profile).careName;
+  if (!c || c === "self") return { s:"you", be:"were", Cap:"You" };
+  var nm = n || (c === "child" ? "your child" : "your loved one"); return { s:nm, be:"was", Cap:nm.charAt(0).toUpperCase() + nm.slice(1) }; }
+function journeyStart(){
+  var p = S.profile, ds = [p.beganDate, p.admitDate, p.homeDate].filter(Boolean);
+  if (!ds.length && S.checkins.length) ds = [S.checkins.map(function(c){ return c.date; }).sort()[0]];
+  return ds.sort()[0] || "";
+}
+function timeSince(d){
+  var n = diffDays(d, today());
+  if (n <= 0) return "today"; if (n === 1) return "1 day"; if (n < 14) return n + " days";
+  if (n < 60) return Math.round(n / 7) + " weeks";
+  var m = Math.round(n / 30.4); if (m < 12) return m + " months";
+  var y = Math.floor(n / 365), rm = Math.round((n - y * 365) / 30.4);
+  return (y === 1 ? "1 year" : y + " years") + (rm >= 1 && rm < 12 ? ", " + rm + (rm === 1 ? " month" : " months") : "");
+}
+function longDate(d){ return parse(d).toLocaleDateString(undefined, {month:"long", day:"numeric", year:"numeric"}); }
 function giveVerb(){ return who() === "self" ? "Take" : "Give"; }
 
 /* ============================================================
@@ -686,6 +726,7 @@ function checkinCard(){
     days += '<div><i class="' + (last ? "f" : "") + '"' + (last ? ' style="background:' + FEEL[last.fam].c + '"' : '') + ' title="' + (last ? FEEL[last.fam].n : "") + '"></i>' + parse(dd).toLocaleDateString(undefined, {weekday:"narrow"}) + '</div>'; }
   if (S.checkins.length) h += '<div class="week" aria-label="Your week of check-ins">' + days + '</div>';
   if (todays.length) h += '<div style="margin-top:12px"><button class="btn ghost" data-act="feelAgain">Check in again</button></div>';
+  if (S.checkins.length || journeyStart()) h += '<button class="link jlink" data-act="journey">Look back on your journey</button>';
   return h + '</div>';
 }
 
@@ -843,10 +884,22 @@ function planFor(d){
   return items.sort(function(a, c){ return (a.time || "99:99").localeCompare(c.time || "99:99"); });
 }
 function dayCountLine(){
-  var p = S.profile;
-  if (p.stage === "hospital") return "Getting ready for home. There’s no rush to have it all figured out.";
+  var p = S.profile, t = today(), st = sit();
+  if (st === "hospital"){
+    if (!p.admitDate) return "Hospital days are long. One hour at a time is enough.";
+    var a = diffDays(p.admitDate, t);
+    if (a <= 0) return "Your first day in the hospital. Arriving is enough.";
+    return "Day " + (a + 1) + " in the hospital. One hour at a time is enough.";
+  }
+  if (st === "ongoing"){
+    if (!p.beganDate) return "One day at a time. That’s all today asks.";
+    var b = diffDays(p.beganDate, t);
+    if (b < 1) return "This is where it begins. Go gently.";
+    if (b < 60) return timeSince(p.beganDate).replace(/^1 day$/, "One day") + " since this began. You don’t have to have it figured out.";
+    return timeSince(p.beganDate) + " into this. You’ve carried so much, and you’re still here.";
+  }
   if (!p.homeDate) return "One thing at a time. That’s all today asks.";
-  var n = diffDays(p.homeDate, today());
+  var n = diffDays(p.homeDate, t);
   if (n <= 0) return "Your first day home. Today, arriving is enough.";
   if (n <= 3) return "Day " + (n+1) + " home. The first days ask a lot of you. Go gently.";
   if (n <= 13) return "Day " + (n+1) + " home. Little by little, this is becoming yours.";
@@ -990,6 +1043,7 @@ function viewNest(){
   var h = topbar() + '<div class="scene">' + sceneNest() + '</div>';
   h += '<div class="hello"><div class="date">' + esc(parse(d).toLocaleDateString(undefined, {weekday:"long", month:"long", day:"numeric"})) + '</div><h1>' + esc(greeting()) + '</h1><p>' + esc(dayCountLine()) + '</p></div>';
   h += checkinCard();
+  if (sit() === "hospital") h += '<div data-k="sec-gohome" class="sec"><button class="invite" data-act="goHome"><span class="ill">' + vignette("nest", "#E6D7BE") + '</span><span><b>When it’s time to go home</b><span>Tap here on the day, and Perch will help you settle in.</span></span></button></div>';
   h += '<div class="sec"><div class="sech"><h2>Practices</h2></div>';
   var lp = PRACTICES.landing, mp = PRACTICES.minute, gp = PRACTICES.ground;
   h += '<button class="practice" data-act="play" data-v="minute"><span class="ill" style="background:' + mp.tint + '">' + vignette(mp.ill, mp.tint) + '</span><span><b>' + mp.title + '</b><span>' + mp.sub + '</span><em>' + mp.len + '</em></span></button>';
@@ -1026,7 +1080,8 @@ function bitemInner(b){
 function viewBranches(){
   var d = today(), plan = planFor(d), wait = waiting(), any = whenever(), h = topbar();
   h += '<div class="pagehead"><h1>Branches</h1><p class="it" style="font-size:19px;color:var(--ink2);margin-top:6px">Everything you need to do, held in one place. Nothing here is ever overdue.</p></div>';
-  if (!S.settled) h += '<div data-k="sec-settle" class="sec"><button class="invite" data-act="homecoming"><span class="ill">' + vignette("papers", "#EFE3C8") + '</span><span><b>Settle in from your discharge papers</b><span>Lift out who to call, your medicines and follow-ups. About five minutes.</span></span></button></div>';
+  if (!S.settled && sit() === "hospital"){ if (!S.team.length) h += '<div data-k="sec-settle" class="sec"><button class="invite" data-act="editCall"><span class="ill">' + vignette("papers", "#EFE3C8") + '</span><span><b>Add your care team</b><span>The names and numbers of the people looking after ' + esc(subj().s === "you" ? "you" : subj().s) + '. Ask a nurse; they’re glad to help.</span></span></button></div>'; }
+  else if (!S.settled) h += '<div data-k="sec-settle" class="sec"><button class="invite" data-act="homecoming"><span class="ill">' + vignette("papers", "#EFE3C8") + '</span><span><b>' + (sit() === "ongoing" ? "Gather the essentials" : "Settle in from your discharge papers") + '</b><span>' + (sit() === "ongoing" ? "Who to call, your medicines and appointments, in one place." : "Lift out who to call, your medicines and follow-ups.") + ' About five minutes.</span></span></button></div>';
   if (!S.branches.length){
     h += '<div data-k="sec-empty" class="sec"><div class="card" style="text-align:center;padding:26px 20px"><span class="fill" style="width:84px;margin-bottom:6px">' + vignette("seed", "#E3EBDA") + '</span><h3>Your branches will grow here</h3><p class="soft" style="margin:6px 0 16px">Appointments, medicines, calls to make, and the small kindnesses too.</p><button class="btn" data-act="add">' + ic("plus") + 'Add your first branch</button></div></div>';
   } else {
@@ -1040,7 +1095,7 @@ function viewBranches(){
   if (qs.length) h += '<div data-k="sec-qs" class="sec"><div class="sech"><h2>Questions to ask</h2></div><div class="card">' + qs.map(function(q){
     return '<div data-k="q-' + q.id + '" class="check"><button class="chk" data-act="qAsked" data-id="' + q.id + '" aria-label="Mark asked"><i></i></button><div><b>' + esc(q.text) + '</b><span class="faint">' + esc(q.person ? "For " + q.person : q.to === "pharmacy" ? "For your pharmacist" : q.to === "community" ? "For others who’ve been here" : "Not sure who yet") + '</span></div><span></span></div>'; }).join("") + '</div></div>';
   var hc = S.homecoming || {}, hcDone = HOMECOMING.filter(function(x, i){ return hc[i]; }).length;
-  var recent = !S.profile.homeDate || diffDays(S.profile.homeDate, d) < 21;
+  var recent = sit() === "home" && (!S.profile.homeDate || diffDays(S.profile.homeDate, d) < 21);
   if (recent && hcDone < HOMECOMING.length) h += '<div data-k="sec-hc" class="sec"><details data-k="sec-hc" class="card cl"><summary><span><b class="serif" style="font-size:21px;font-weight:500">Coming home checklist</b><span class="faint" style="display:block">' + hcDone + ' of ' + HOMECOMING.length + ' tended · the things that matter most at first</span></span>' + ic("next") + '</summary><div style="margin-top:8px">' +
     HOMECOMING.map(function(x, i){ var on = !!hc[i];
       return '<div class="check"><button class="chk' + (on ? " on" : "") + '" data-act="hc" data-i="' + i + '" aria-pressed="' + on + '" aria-label="Tended"><i>' + (on ? ic("check") : "") + '</i></button><b' + (on ? ' style="color:var(--ink3)"' : '') + '>' + esc(x.t) + '</b>' +
@@ -1070,8 +1125,8 @@ function viewBranches(){
    NEST
    ============================================================ */
 var PRACTICES = {
-  landing:{ title:"Landing", sub:"Arrive home in your body. For the first days, or any hard one.", len:"3 minutes", ill:"nest", tint:"#E6D7BE",
-    script:[[0,"Welcome. You made it here."],[8,"Let yourself settle into wherever you are. A chair, a bed, the edge of something. It’s enough."],[21,"Let your breath be as it is. There’s nothing to fix."],[33,"Notice where your body is touching something solid. Let it hold a little of your weight."],[47,"You’ve been carrying so much. For these few minutes, you can set some of it down."],[61,"Breathe in slowly… and let it go, a little longer than it came in."],[76,"Again. In… and out."],[90,"If a thought arrives, a list or a worry or a what-if, that’s alright. Thank it, and come back to the breath."],[108,"Somewhere in you is a quiet place that has been with you through all of this."],[122,"It was there in the hospital. It’s here at home. It goes wherever you go."],[138,"Rest there for a few breaths."],[160,"When you’re ready, let your eyes soften open. Notice one thing in the room that’s yours."],[174,"Welcome home."]], end:186 },
+  landing:{ title:"Landing", sub:"Arrive in your body, wherever you are. For any hard day.", len:"3 minutes", ill:"nest", tint:"#E6D7BE",
+    script:[[0,"Welcome. You made it here."],[8,"Let yourself settle into wherever you are. A chair, a bed, the edge of something. It’s enough."],[21,"Let your breath be as it is. There’s nothing to fix."],[33,"Notice where your body is touching something solid. Let it hold a little of your weight."],[47,"You’ve been carrying so much. For these few minutes, you can set some of it down."],[61,"Breathe in slowly… and let it go, a little longer than it came in."],[76,"Again. In… and out."],[90,"If a thought arrives, a list or a worry or a what-if, that’s alright. Thank it, and come back to the breath."],[108,"Somewhere in you is a quiet place that has been with you through all of this."],[122,"It was there on the hardest days. It’s here now. It goes wherever you go."],[138,"Rest there for a few breaths."],[160,"When you’re ready, let your eyes soften open. Notice one thing in the room that’s yours."],[174,"Welcome back to yourself."]], end:186 },
   minute:{ title:"A minute to breathe", sub:"Follow the circle. Breathe in as it grows, out as it softens.", len:"1 minute", ill:"breath", tint:"#D9E4D4",
     script:[[0,"Breathe in as the circle grows…"],[4,"…and out as it softens."],[10,"In…"],[14,"…and out, slowly."],[20,"Let your shoulders drop a little."],[30,"In…"],[34,"…and out."],[40,"Nothing else needs you for these few breaths."],[50,"One more. In… and all the way out."],[58,"Thank you for pausing."]], end:62 }
 };
@@ -1094,9 +1149,15 @@ var HOMECOMING = [
   { t:"Notice one good thing today", type:"spirit", kind:"grat" }
 ];
 var ARTICLES = [
-  { id:"week", t:"Your first week home", s:"What to expect, and what to let go of.", body:
+  { id:"hosp", for:["hospital"], t:"Getting through hospital days", s:"Small ways to keep your footing.", body:
+    "<p>Hospital days have their own strange rhythm: long stretches of waiting, then everything at once. Beeping machines, new faces every shift, and very little sleep. It’s disorienting for almost everyone.</p><h3>What tends to help</h3><ul><li><b>Learn the rhythm.</b> Ask when rounds usually happen and when shifts change, so you know when to be ready with questions.</li><li><b>Write things down.</b> Names, what was said, what’s next. Memory is unreliable when you’re exhausted. Perch can hold your questions until the right moment.</li><li><b>Take shifts if you can.</b> If someone can sit with your loved one, step outside. Fresh air and a real meal are part of caring well.</li><li><b>Make a small corner yours.</b> A blanket, a photo, a familiar smell. It helps more than you’d think.</li><li><b>Ask about support.</b> Most hospitals have social workers, chaplains, child life specialists or family resource centers. You don’t have to be falling apart to use them.</li></ul><p>You don’t have to be strong all the time here. Just present, in whatever way you can be today.</p>" },
+  { id:"rounds", for:["hospital"], t:"Making the most of rounds", s:"When the whole team arrives at once.", body:
+    "<p>Rounds can feel rushed and intimidating: a group of doctors at the door, talking quickly, sometimes in a language that sounds like code. You are allowed to be part of that conversation.</p><ul><li><b>Have your top question ready.</b> Just one or two. Write them in Perch so they’re there when the team arrives.</li><li><b>Ask “what’s the plan for today?”</b> and “what are we waiting for?” These two questions often clear up the most.</li><li><b>Ask them to slow down,</b> or to explain a word you don’t know. They expect it.</li><li><b>Ask who to talk to later.</b> If you think of something after they leave, the nurse can usually reach the team.</li><li><b>Ask about the path home.</b> “What needs to happen before we can go home?” helps everyone picture the road ahead.</li></ul><p>You know your loved one, or yourself, better than anyone in that room. What you notice matters.</p>" },
+  { id:"long", for:["ongoing"], t:"The long middle", s:"When care becomes part of everyday life.", body:
+    "<p>At the start of a diagnosis, everything is urgent. Over time, care settles into something quieter and more constant: appointments, medicines, waiting for results, and the ordinary days in between. Many people find this middle part the hardest to talk about, because it doesn’t look like a crisis from the outside.</p><h3>What tends to help</h3><ul><li><b>Build a rhythm, not a battle plan.</b> Routines for medicines and appointments free up your mind for everything else.</li><li><b>Keep something that’s just yours.</b> A walk, a show, a friend you talk to about anything else.</li><li><b>Let your feelings change.</b> Grief, gratitude, boredom and fear can all show up in the same week. None of them are wrong.</li><li><b>Look back sometimes.</b> On the hard days, it can help to see how far you’ve come. Perch keeps your journey so you can.</li></ul>" },
+  { id:"week", for:["home"], t:"Your first week home", s:"What to expect, and what to let go of.", body:
     "<p>Coming home is a relief, and it can also feel strangely frightening. In the hospital, help was a button away. Now it’s you, your kitchen table, and a stack of papers. Almost everyone feels this. It doesn’t mean you’re not ready.</p><h3>What tends to help</h3><ul><li><b>Lower the bar on purpose.</b> The first week isn’t for catching up on life. It’s for medicines, rest and follow-ups. Everything else can wait.</li><li><b>Keep one source of truth.</b> Put the plan in one place (Perch, if you like) so it lives somewhere other than your head.</li><li><b>Know who to call before you need them.</b> Add your care team and after-hours number now, while things are calm.</li><li><b>Let people help with the ordinary things:</b> meals, laundry, siblings, errands.</li></ul><h3>What to let go of</h3><p>A tidy house. Answering every message. Feeling grateful every moment. Being the person you were before this started. You will find your way back to a lot of it, and some of it you’ll find you don’t need.</p>" },
-  { id:"papers", t:"Making sense of your discharge papers", s:"The six things worth finding first.", body:
+  { id:"papers", for:["home","hospital"], t:"Making sense of your discharge papers", s:"The six things worth finding first.", body:
     "<p>Discharge papers are often long and written in a hurry. You don’t need to absorb them all at once. Look for these six things first:</p><ul><li><b>Medicines:</b> what’s new, what changed, and what to stop. Check that the doses match what’s on the bottles.</li><li><b>Follow-up appointments:</b> who, and by when. Sometimes they’re booked for you; sometimes it says “call to schedule.”</li><li><b>Warning signs:</b> the specific symptoms that mean you should call, and which ones mean go to the emergency room.</li><li><b>Who to call:</b> the clinic number, and the after-hours line.</li><li><b>Activity and diet:</b> what’s okay, what isn’t, and for how long.</li><li><b>Equipment and supplies:</b> what’s coming, from whom, and how to reorder.</li></ul><p>It’s always okay to call and say: “I’m reading my discharge instructions and I don’t understand this part.” Nurses get that call every day, and they’d much rather hear from you.</p><p>Tip: take a photo of every page, so the papers can’t get lost.</p>" },
   { id:"meds", t:"A calm system for medicines", s:"So you never have to wonder, did I give it?", body:
     "<p>Medicines at home are one of the most stressful parts of discharge, especially at 2am, when you can’t remember if the last dose happened.</p><ul><li><b>One place.</b> Keep all medicines and supplies together, away from children, with the schedule nearby.</li><li><b>Mark each dose as you give it.</b> In Perch, tap Give and the time is saved. Anyone looking later can see exactly when.</li><li><b>Refill early.</b> Plan a pharmacy pickup when about a week is left. Some medicines need prior authorization, which takes time.</li><li><b>Bring the list everywhere.</b> Every appointment, every ER visit.</li></ul><p><b>If you’re unsure whether a dose was given</b>, don’t guess. Call your pharmacist or care team: they get this question constantly and can tell you what’s safe for that particular medicine.</p>" },
@@ -1112,7 +1173,9 @@ var ARTICLES = [
 function viewSong(){
   var h = topbar() + '<div class="scene">' + sceneSong() + '</div><div class="hello"><h1>Birdsong</h1><p>Connection and gentle knowledge. You don’t have to figure this out alone.</p></div>';
   h += '<div class="sec"><button class="invite" data-act="ask"><span class="ill">' + vignette("q", "#E1EAF0") + '</span><span><b>Have a question?</b><span>We’ll help you put it into words, and find the right person to ask.</span></span></button></div>';
-  h += '<div class="sec"><div class="sech"><h2>Guides for coming home</h2></div><div class="card" style="padding:4px 18px">' + ARTICLES.map(function(a){ return '<button class="article" data-act="read" data-v="' + a.id + '"><span><b>' + a.t + '</b><span>' + a.s + '</span></span>' + ic("next") + '</button>'; }).join("") + '</div></div>';
+  h += '<div class="sec"><div class="sech"><h2>' + ({ hospital:"Guides for hospital days", home:"Guides for coming home", ongoing:"Guides for the road ahead" })[sit()] + '</h2></div><div class="card" style="padding:4px 18px">' + ARTICLES.filter(function(a){ return !a.for || a.for.indexOf(sit()) >= 0; }).map(function(a){ return '<button class="article" data-act="read" data-v="' + a.id + '"><span><b>' + a.t + '</b><span>' + a.s + '</span></span>' + ic("next") + '</button>'; }).join("") + '</div></div>';
+  var js = journeyStart();
+  h += '<div class="sec" data-k="sec-journey"><div class="sech"><h2>Your journey</h2></div><button class="invite" data-act="journey"><span class="ill">' + vignette("seed", "#E3EBDA") + '</span><span><b>' + (js ? esc((S.profile.diagnosis ? S.profile.diagnosis + " · " : "") + timeSince(js) + (diffDays(js, today()) > 0 ? " so far" : "")) : "Look back on your journey") + '</b><span>See how your days have felt, the moments that mattered, and how far you’ve come.</span></span></button></div>';
   h += '<div class="sec"><div class="sech"><h2>Growth</h2></div>';
   if (S.surveys.length){ var last = S.surveys[S.surveys.length - 1];
     h += '<div class="card"><p class="soft">Your last reflection: ' + esc(fmtDay(last.date, true)) + '</p><div style="margin-top:8px">' + areaMeters(last) + '</div><div class="actions"><button class="btn ghost" data-act="results">See reflection</button><button class="btn" data-act="survey">Reflect again</button></div></div>';
@@ -1137,6 +1200,8 @@ function sheetHTML(){
   if (s.name === "settings") return sheetSettings();
   if (s.name === "read") return sheetRead();
   if (s.name === "ptg") return sheetPTG();
+  if (s.name === "journey") return sheetJourney();
+  if (s.name === "goHome") return sheetGoHome();
   if (s.name === "reset") return shead("Start over?", "This erases everything Perch has stored on this device and takes you back to the welcome. It can’t be undone.") + '<div class="actions"><button class="btn ghost" data-act="closeSheet">Keep everything</button><button class="btn" style="background:#A2574A" data-act="reset">Erase and start fresh</button></div>';
   return "";
 }
@@ -1144,11 +1209,11 @@ function sheetHTML(){
 function sheetCall(){
   var h = shead("Who to call", "Everyone who has your back, in one place.");
   h += '<div class="sos"><b>If this is an emergency,<br>call 911.</b><a href="tel:911">911</a></div>';
-  if (!S.team.length && !S.afterHours && !S.signs.length) return h + '<div class="empty"><p>Your care team isn’t here yet.</p><p class="faint" style="margin:6px 0 16px">Your discharge papers will have the clinic’s number and an after-hours line. Adding them now means you won’t have to search at 2am.</p><button class="btn" data-act="editCall">Add my care team</button></div>';
+  if (!S.team.length && !S.afterHours && !S.signs.length) return h + '<div class="empty"><p>Your care team isn’t here yet.</p><p class="faint" style="margin:6px 0 16px">' + (sit() === "hospital" ? "A nurse can give you the names of the doctors on your team and the unit’s number. Add them now, and they’ll be ready when you need them." : sit() === "ongoing" ? "Your clinic’s number and an after-hours line. Adding them now means you won’t have to search at 2am." : "Your discharge papers will have the clinic’s number and an after-hours line. Adding them now means you won’t have to search at 2am.") + '</p><button class="btn" data-act="editCall">Add my care team</button></div>';
   if (S.afterHours) h += '<div class="card" style="margin-bottom:12px"><div class="person"><div><b>After-hours line</b><span>Nights, weekends, holidays · ' + esc(S.afterHours) + '</span></div>' + telLink(S.afterHours, "Call") + '</div></div>';
   if (S.team.length) h += '<h3 style="margin:18px 0 6px">Care team</h3><div class="card">' + S.team.map(function(p){ return '<div class="person"><div><b>' + esc(p.name) + '</b><span>' + esc([p.role, p.phone].filter(Boolean).join(" · ")) + '</span></div>' + (p.phone ? telLink(p.phone, "Call") : '') + '</div>'; }).join("") + '</div>';
   if (S.pharmacy.name || S.pharmacy.phone) h += '<h3 style="margin:18px 0 6px">Pharmacy</h3><div class="card"><div class="person"><div><b>' + esc(S.pharmacy.name || "Pharmacy") + '</b><span>' + esc(S.pharmacy.phone) + ' · Ask them anything about medicines, any time.</span></div>' + (S.pharmacy.phone ? telLink(S.pharmacy.phone, "Call") : '') + '</div></div>';
-  if (S.signs.length) h += '<h3 style="margin:18px 0 6px">When to call</h3><div class="card"><p class="soft" style="font-size:14px">From your discharge papers. If you notice any of these, call your care team.</p><ul class="signs">' + S.signs.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+  if (S.signs.length) h += '<h3 style="margin:18px 0 6px">When to call</h3><div class="card"><p class="soft" style="font-size:14px">If you notice any of these, call your care team.</p><ul class="signs">' + S.signs.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
   h += '<p class="faint" style="margin-top:14px">You are never bothering anyone by calling. That’s what these numbers are for.</p><div class="actions"><button class="btn ghost" data-act="editCall">Edit</button></div>';
   return h;
 }
@@ -1161,7 +1226,7 @@ function teamFields(d){
     d.team.map(function(p, i){ return '<div class="mini" data-k="t' + i + '"><input type="text" data-f="team.' + i + '.name" value="' + esc(p.name) + '" placeholder="Name" aria-label="Name"><input type="tel" data-f="team.' + i + '.phone" value="' + esc(p.phone) + '" placeholder="Phone" aria-label="Phone"><button class="xbtn" data-act="rmRow" data-list="team" data-i="' + i + '" aria-label="Remove">' + ic("x") + '</button></div>'; }).join("") +
     '<button class="link" data-act="addRow" data-list="team">+ Add someone</button></div>' +
     '<div class="field"><label for="ah">After-hours line</label><input type="tel" id="ah" data-f="afterHours" value="' + esc(d.afterHours) + '" placeholder="The number for nights and weekends"></div>' +
-    '<div class="field"><label>When to call</label><p class="hint">The warning signs from your papers, in your own words. One per line.</p><textarea data-f="signsText" placeholder="One per line, for example:&#10;A fever over a certain temperature&#10;Breathing that looks hard or fast">' + esc(d.signsText) + '</textarea></div>' +
+    '<div class="field"><label>When to call</label><p class="hint">The warning signs your care team gave you, in your own words. One per line.</p><textarea data-f="signsText" placeholder="One per line, for example:&#10;A fever over a certain temperature&#10;Breathing that looks hard or fast">' + esc(d.signsText) + '</textarea></div>' +
     '<div class="field"><label>Pharmacy</label><div class="pair"><input type="text" data-f="pharmacy.name" value="' + esc(d.pharmacy.name) + '" placeholder="Name" aria-label="Pharmacy name"><input type="tel" data-f="pharmacy.phone" value="' + esc(d.pharmacy.phone) + '" placeholder="Phone" aria-label="Pharmacy phone"></div></div>';
 }
 function callDraft(){ return { team: S.team.length ? JSON.parse(JSON.stringify(S.team)) : [{name:"",phone:""}], afterHours:S.afterHours, signsText:S.signs.join("\n"), pharmacy:Object.assign({}, S.pharmacy) }; }
@@ -1305,11 +1370,85 @@ function sheetSettings(){
     '<div class="field"><label for="s-name">Your name</label><input type="text" id="s-name" data-f="name" value="' + esc(d.name) + '"></div>' +
     '<div class="field"><span class="lab">Who are you caring for?</span>' + chipRow("careFor", [["self","Myself"],["child","My child"],["loved","Someone I love"]], d.careFor) + '</div>' +
     (d.careFor && d.careFor !== "self" ? '<div class="field" data-k="s-careName"><label for="s-cn">Their first name</label><input type="text" id="s-cn" data-f="careName" value="' + esc(d.careName) + '"></div>' : '') +
-    '<div class="field"><label for="s-home">The day you came home</label>' + dateField("homeDate", d.homeDate) + '</div>' +
+    '<div class="field"><span class="lab">Where are you right now?</span>' + chipRow("situation", [["hospital","In the hospital"],["home","Recently home"],["ongoing","Caring at home"]], d.situation) + '</div>' +
+    (d.situation !== "ongoing" ? '<div class="field" data-k="s-admit"><label>The day ' + esc(subj(d).s) + ' ' + subj(d).be + ' admitted</label>' + dateField("admitDate", d.admitDate) + '</div>' : '') +
+    (d.situation === "home" ? '<div class="field" data-k="s-home"><label>The day ' + esc(subj(d).s) + ' came home</label>' + dateField("homeDate", d.homeDate) + '</div>' : '') +
+    '<div class="field"><label for="s-dx">A diagnosis or reason <span class="faint" style="font-weight:600">(optional)</span></label><input type="text" id="s-dx" data-f="diagnosis" value="' + esc(d.diagnosis) + '" placeholder="For example, heart surgery"></div>' +
+    '<div class="field"><label>When this all began <span class="faint" style="font-weight:600">(optional)</span></label><p class="hint">A diagnosis, the first symptoms, the day everything changed. Your journey is measured from here.</p>' + dateField("beganDate", d.beganDate) + '</div>' +
     '<div class="actions"><button class="btn wide" data-act="saveSettings">Save</button></div>' +
     '<div class="card" style="margin-top:22px"><b>Your privacy</b><p class="soft" style="font-size:15px;margin-top:4px">Everything you add stays on this device. Nothing is uploaded, and no account is needed. Clearing your browser data will erase it.</p></div>' +
-    '<div class="actions"><button class="btn ghost" data-act="homecoming">Settle in from discharge papers</button><button class="btn ghost" data-act="replay">Replay the welcome</button></div>' +
+    '<div class="actions"><button class="btn ghost" data-act="homecoming">' + (sit() === "home" ? "Settle in from discharge papers" : "Gather the essentials") + '</button><button class="btn ghost" data-act="replay">Replay the welcome</button></div>' +
     '<div class="actions" style="margin-top:6px"><button class="btn quiet danger" data-act="resetAsk">Erase everything on this device</button></div>';
+}
+/* ---------- your journey: a record, never a score ---------- */
+function allMoments(){
+  var p = S.profile, m = [];
+  if (p.beganDate) m.push({ date:p.beganDate, title:p.diagnosis ? p.diagnosis : "When this began", sub:p.diagnosis ? "Where this began" : "", c:"var(--spirit)" });
+  if (p.admitDate) m.push({ date:p.admitDate, title:"Admitted to the hospital", c:"var(--care)" });
+  if (p.homeDate) m.push({ date:p.homeDate, title:"Came home", c:"var(--rest)" });
+  var first = S.checkins.slice().sort(function(a, b){ return a.date < b.date ? -1 : 1; })[0];
+  if (first) m.push({ date:first.date, title:"First check-in", sub:"You started noticing how you feel", c:FEEL[first.fam].c });
+  S.surveys.forEach(function(sv, i){ m.push({ date:sv.date, title:"Growth reflection", sub:"Tap to see it", c:"var(--plan)", act:"results", i:i }); });
+  S.checkins.forEach(function(c){ if (c.note) m.push({ date:c.date, title:"“" + c.note + "”", sub:"You wrote, feeling " + FEEL[c.fam].n.toLowerCase(), c:FEEL[c.fam].c }); });
+  S.moments.forEach(function(x){ m.push({ date:x.date, title:x.title, c:"var(--conn)", id:x.id }); });
+  return m.sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+}
+function feltChips(cs){
+  return '<div class="felt">' + cs.map(function(c){ var F = FEEL[c.fam]; return '<span style="background:color-mix(in srgb,' + F.c + ' 38%,var(--card))">' + esc(c.words.length ? c.words.slice(0, 2).join(", ") : F.n) + '</span>'; }).join("") + '</div>';
+}
+function sheetJourney(){
+  var t = today(), js = journeyStart(), p = S.profile, sh = ui.sheet, h;
+  h = shead("Your journey", js ? esc((p.diagnosis ? p.diagnosis + " · " : "") + "Since " + longDate(js)) + '<br>' + esc(timeSince(js) === "today" ? "Day one" : timeSince(js) + " so far") : "Every check-in and moment you mark becomes part of the story.");
+  /* look back */
+  var earliest = [js].concat(S.checkins.map(function(c){ return c.date; })).filter(Boolean).sort()[0];
+  var periods = [[7,"A week ago"],[30,"A month ago"],[91,"3 months ago"],[182,"6 months ago"],[365,"A year ago"]].filter(function(o){ return earliest && addDays(t, -o[0]) >= addDays(earliest, -3); });
+  if (periods.length){
+    var pick = periods.filter(function(o){ return o[0] === sh.back; })[0] || periods[periods.length - 1], then = addDays(t, -pick[0]);
+    var near = function(d, r){ return S.checkins.filter(function(c){ return Math.abs(diffDays(c.date, d)) <= r; }); };
+    var thenC = near(then, 3), nowC = S.checkins.filter(function(c){ return diffDays(c.date, t) < 7 && c.date <= t; });
+    var col = function(label, d, cs){
+      var notes = cs.filter(function(c){ return c.note; }).slice(-1);
+      var dayN = js && d >= js ? "Day " + (diffDays(js, d) + 1) : "";
+      return '<div><h4>' + label + (dayN ? ' · ' + dayN : '') + '</h4>' + (cs.length ? feltChips(cs.slice(-4)) + notes.map(function(c){ return '<q>' + esc(c.note) + '</q>'; }).join("") : '<p class="faint" style="font-size:14px">' + (label === "This week" ? "No check-ins yet this week." : "You hadn’t checked in yet.") + '</p>') + '</div>';
+    };
+    h += '<div class="sec" style="margin-top:18px" data-k="j-back"><h3>Look back</h3><div class="chips" style="margin-top:10px">' + periods.map(function(o){ var on = o === pick; return '<button class="chip' + (on ? " on" : "") + '" data-act="jPeriod" data-v="' + o[0] + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join("") + '</div>' +
+      '<div class="then">' + col(fmtShort(then), then, thenC) + col("This week", t, nowC) + '</div>' +
+      '<p class="soft" style="margin-top:12px;font-size:15px">Whatever has changed, and whatever hasn’t, you’ve kept going.</p></div>';
+  }
+  /* weather by month */
+  h += '<div class="sec" data-k="j-felt"><h3>How it’s felt</h3>';
+  if (S.checkins.length){
+    var byM = {}; S.checkins.forEach(function(c){ var k = c.date.slice(0, 7); (byM[k] = byM[k] || []).push(c); });
+    h += '<div class="months">' + Object.keys(byM).sort().reverse().slice(0, 12).map(function(k){
+      var cs = byM[k].sort(function(a, b){ return a.date < b.date ? -1 : 1; }), cnt = {};
+      cs.forEach(function(c){ cnt[c.fam] = (cnt[c.fam] || 0) + 1; });
+      var top = Object.keys(cnt).sort(function(a, b){ return cnt[b] - cnt[a]; }).slice(0, 2).map(function(f){ return FEEL[f].n.toLowerCase(); });
+      return '<div><b>' + parse(k + "-01").toLocaleDateString(undefined, {month:"short"}) + (k.slice(0, 4) !== t.slice(0, 4) ? " ’" + k.slice(2, 4) : "") + '</b><span class="dots">' + cs.map(function(c){ return '<i style="background:' + FEEL[c.fam].c + '" title="' + esc(fmtShort(c.date) + ": " + FEEL[c.fam].n) + '"></i>'; }).join("") + '</span><small>Mostly ' + top.join(" and ") + '</small></div>'; }).join("") + '</div>' +
+      '<p class="faint" style="margin-top:12px">Feelings move like weather. This is a record, never a score.</p>';
+  } else h += '<p class="soft" style="margin-top:6px">When you check in on the Nest, the weather of your days will collect here.</p>';
+  h += '</div>';
+  /* moments */
+  var ms = allMoments();
+  h += '<div class="sec" data-k="j-moments"><div class="sech"><h3>Moments</h3>' + (sh.adding ? '' : '<button class="link" data-act="momentAdd">+ Mark a moment</button>') + '</div>';
+  if (sh.adding) h += '<div class="card" data-k="j-add" style="margin-bottom:12px"><div class="field" style="margin-top:0"><label for="j-mt">What happened?</label><input type="text" id="j-mt" data-f="mt" value="' + esc(ui.draft.mt) + '" placeholder="For example, first walk outside"></div><div class="field"><label>When</label>' + dateField("md", ui.draft.md) + '</div><div class="actions"><button class="btn ghost" data-act="momentCancel">Cancel</button><button class="btn" data-act="momentSave">Save</button></div></div>';
+  h += ms.length ? '<ul class="tline">' + ms.map(function(m){ var inner = '<b>' + esc(m.title) + '</b><span>' + esc(fmtShort(m.date) + (m.sub ? " · " + m.sub : "")) + '</span>';
+      return '<li style="--mc:' + m.c + '">' + (m.act ? '<button class="link" style="text-align:left;padding:0;color:inherit;text-decoration:none" data-act="' + m.act + '" data-i="' + m.i + '">' + inner + '</button>' : inner) + (m.id ? '<button class="xbtn" data-act="momentRm" data-id="' + m.id + '" aria-label="Remove this moment">' + ic("x") + '</button>' : '') + '</li>'; }).join("") + '</ul>'
+    : '<p class="soft">First steps, hard days, small victories. Mark the moments you want to remember.</p>';
+  h += '</div>';
+  /* growth */
+  var last = S.surveys[S.surveys.length - 1];
+  h += '<div class="sec" data-k="j-growth"><h3>Growth</h3>';
+  if (!last) h += '<p class="soft" style="margin:6px 0 12px">A short reflection on the five areas where people often grow through hard times. Taking it now gives you something to look back on later.</p><button class="btn ghost" data-act="survey">Take a growth reflection</button>';
+  else if (diffDays(last.date, t) >= 90) h += '<p class="soft" style="margin:6px 0 12px">It’s been ' + esc(timeSince(last.date)) + ' since your last reflection. Curious how things look now?</p><button class="btn" data-act="survey">Reflect again</button>';
+  else h += '<p class="soft" style="margin:6px 0 12px">Your last reflection was ' + esc(fmtDay(last.date, true).toLowerCase() === "today" ? "today" : "on " + fmtDay(last.date, true)) + '. Around three months from then, we’ll invite you to reflect again and compare.</p><button class="btn ghost" data-act="results" data-i="' + (S.surveys.length - 1) + '">See your reflection</button>';
+  return h + '</div>';
+}
+function fmtShort(d){ return parse(d).toLocaleDateString(undefined, d.slice(0, 4) === today().slice(0, 4) ? {month:"short", day:"numeric"} : {month:"short", day:"numeric", year:"numeric"}); }
+function sheetGoHome(){
+  var su = subj(), d = ui.draft;
+  return shead("Going home", "A big step. Whenever it comes, Perch will help you settle in.") +
+    '<div class="field"><span class="lab">When did ' + esc(su.s) + ' come home?</span><div class="chips" style="margin-bottom:10px">' + [[today(),"Today"],[addDays(today(), -1),"Yesterday"]].map(function(o){ var on = d.homeDate === o[0]; return '<button class="chip' + (on ? " on" : "") + '" data-act="set" data-f="homeDate" data-v="' + o[0] + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join("") + '</div>' + dateField("homeDate", d.homeDate) + '</div>' +
+    '<div class="actions"><button class="btn wide" data-act="goHomeSave"' + (d.homeDate ? "" : " disabled") + '>We’re home</button></div><p class="faint" style="margin-top:10px">Not yet? That’s okay. This will be here when the day comes.</p>';
 }
 function sheetRead(){
   var a = ARTICLES.filter(function(x){ return x.id === ui.sheet.id; })[0];
@@ -1345,29 +1484,44 @@ function ftop(n, total, closeAct, back){
 
 /* ---------- onboarding ---------- */
 function flowOnboard(){
-  var f = ui.flow, d = ui.draft, n = f.step, TOTAL = 8;
-  if (n === 0) return '<div class="body" style="text-align:center;justify-content:flex-start;padding-top:0"><div class="scene" style="margin:-16px -22px 22px;height:clamp(300px,82vw,400px);border-radius:0">' + sceneHome() + '</div><h1 style="font-size:clamp(40px,11vw,52px)">Welcome home.</h1>' +
-    '<p class="lede">You’ve just left a place built entirely around care. Perch is here to help hold some of that, now that you’re home.</p></div>' +
+  var f = ui.flow, d = ui.draft, n = f.step, TOTAL = 9;
+  if (n === 0) return '<div class="body" style="text-align:center;justify-content:flex-start;padding-top:0"><div class="scene" style="margin:-16px -22px 22px;height:clamp(300px,82vw,400px);border-radius:0">' + sceneHome() + '</div><h1 style="font-size:clamp(38px,10vw,50px)">You don’t have to carry this alone.</h1>' +
+    '<p class="lede">Perch is a gentle companion for people navigating medical care, and for the people who care for them. In the hospital, coming home, or caring day to day.</p></div>' +
     '<div class="foot"><button class="btn wide" data-act="fnext">Come in</button><button class="btn quiet" data-act="example">Just looking? Preview with an example family</button></div>';
   var head = ftop(n - 1, TOTAL - 1, null, true);
   if (n === 1) return head + '<div class="body" style="text-align:center"><h1>Before anything else, one slow breath.</h1><div class="orb"><i></i><i></i><span>Breathe</span></div><p class="lede">In as the circle grows. Out as it softens.</p></div><div class="foot"><button class="btn wide" data-act="fnext">Continue</button></div>';
   if (n === 2) return head + '<div class="body"><h1>What should we call you?</h1><p class="lede">Just your first name is perfect.</p><div class="field"><input type="text" data-f="name" value="' + esc(d.name) + '" placeholder="Your name" aria-label="Your first name" autocomplete="given-name"></div></div><div class="foot"><button class="btn wide" data-act="fnext">Continue</button></div>';
   if (n === 3) return head + '<div class="body"><h1>' + (d.name ? "Hello, " + esc(d.name) + ". " : "") + 'Who are you caring for?</h1><p class="lede">Perch will speak to you in a way that fits.</p><div class="opts" style="margin-top:20px">' +
-    [["self","Myself","I’m the one recovering.","leaf","var(--rest)"],["child","My child","I’m caring for my son or daughter.","heart","var(--conn)"],["loved","Someone I love","A partner, parent, or friend.","feather","var(--spirit)"]].map(function(o){
+    [["self","Myself","I’m the one receiving care.","leaf","var(--rest)"],["child","My child","I’m caring for my son or daughter.","heart","var(--conn)"],["loved","Someone I love","A partner, parent, or friend.","feather","var(--spirit)"]].map(function(o){
       return '<button class="opt' + (d.careFor === o[0] ? " on" : "") + '" data-act="set" data-f="careFor" data-v="' + o[0] + '" aria-pressed="' + (d.careFor === o[0]) + '"><span class="sw" style="background:' + o[4] + '">' + ic(o[3]) + '</span><span><b>' + o[1] + '</b><span>' + o[2] + '</span></span></button>'; }).join("") + '</div>' +
     (d.careFor && d.careFor !== "self" ? '<div class="field" data-k="careName"><label for="o-cn">Their first name <span class="faint" style="font-weight:600">(optional)</span></label><input type="text" id="o-cn" data-f="careName" value="' + esc(d.careName) + '"></div>' : '') +
     '</div><div class="foot"><button class="btn wide" data-act="fnext"' + (d.careFor ? "" : " disabled") + '>Continue</button></div>';
-  if (n === 4) return head + '<div class="body"><h1>When did ' + (d.careFor === "self" || !d.careFor ? "you" : esc(d.careName || "you both")) + ' come home?</h1><p class="lede">So we can meet you where you are.</p><div class="opts" style="margin-top:20px">' +
-    [["today","Today"],["days","In the last few days"],["week","More than a week ago"],["hospital","We’re still in the hospital"]].map(function(o){
-      return '<button class="opt' + (d.when === o[0] ? " on" : "") + '" data-act="set" data-f="when" data-v="' + o[0] + '" aria-pressed="' + (d.when === o[0]) + '"><span><b>' + o[1] + '</b></span></button>'; }).join("") + '</div></div><div class="foot"><button class="btn wide" data-act="fnext"' + (d.when ? "" : " disabled") + '>Continue</button></div>';
-  if (n === 5) return head + '<div class="body"><h1>Before we begin, a promise.</h1><p class="lede">You’ve been through enough. Perch will never add to the weight.</p><ul class="promise">' +
+  if (n === 4) return head + '<div class="body"><h1>Where are you right now?</h1><p class="lede">So Perch can meet you where you are. You can change this any time.</p><div class="opts" style="margin-top:20px">' +
+    [["hospital","In the hospital", (d.careFor === "self" || !d.careFor ? "You were" : "Someone you love was") + " recently admitted.","papers","var(--care)"],["home","Recently home from the hospital","Back home in the last few weeks.","nest","var(--rest)"],["ongoing","Caring at home","Living with a diagnosis, an illness or ongoing care.","heart","var(--conn)"]].map(function(o){
+      var on = d.situation === o[0]; return '<button class="opt' + (on ? " on" : "") + '" data-act="set" data-f="situation" data-v="' + o[0] + '" aria-pressed="' + on + '"><span class="sw" style="background:' + o[4] + '">' + ic(o[0] === "hospital" ? "plus" : o[0] === "home" ? "nest" : "heart") + '</span><span><b>' + o[1] + '</b><span>' + o[2] + '</span></span></button>'; }).join("") + '</div></div><div class="foot"><button class="btn wide" data-act="fnext"' + (d.situation ? "" : " disabled") + '>Continue</button></div>';
+  if (n === 5){
+    var su = subj(d), t0 = today(), y0 = addDays(t0, -1), key = d.situation === "hospital" ? "admitDate" : d.situation === "home" ? "homeDate" : "beganDate";
+    var quick = function(){ return '<div class="chips" style="margin-bottom:10px">' + [[t0,"Today"],[y0,"Yesterday"]].map(function(o){ var on = d[key] === o[0]; return '<button class="chip' + (on ? " on" : "") + '" data-act="set" data-f="' + key + '" data-v="' + o[0] + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join("") + '</div>'; };
+    var title = d.situation === "hospital" ? "When " + su.be + " " + esc(su.s) + " admitted?" : d.situation === "home" ? "When did " + esc(su.s) + " come home?" : "When did this begin?";
+    var lede = d.situation === "ongoing" ? "A diagnosis, the first symptoms, the day everything changed. Whatever feels like the start. A rough guess is fine." : "Perch will keep count of the days, so you don’t have to.";
+    return head + '<div class="body" style="justify-content:flex-start"><h1>' + title + '</h1><p class="lede">' + lede + '</p>' +
+      '<div class="field">' + (d.situation === "ongoing" ? "" : quick()) + dateField(key, d[key]) + '</div>' +
+      '<div class="field"><label for="o-dx">' + (d.situation === "ongoing" ? "Is there a diagnosis?" : "What brought you there?") + ' <span class="faint" style="font-weight:600">(optional)</span></label><input type="text" id="o-dx" data-f="diagnosis" value="' + esc(d.diagnosis) + '" placeholder="' + (d.situation === "ongoing" ? "For example, type 1 diabetes" : "For example, heart surgery") + '"></div>' +
+      '<p class="faint">This is where your journey begins in Perch. Over time, you’ll be able to look back and see how far you’ve come.</p></div>' +
+      '<div class="foot"><button class="btn wide" data-act="fnext">Continue</button><button class="btn quiet" data-act="fnext">Not sure? Skip for now</button></div>';
+  }
+  if (n === 6) return head + '<div class="body"><h1>Before we begin, a promise.</h1><p class="lede">You’ve been through enough. Perch will never add to the weight.</p><ul class="promise">' +
     '<li>' + ic("leaf") + '<span><b>Nothing here is ever overdue.</b>No red, no streaks to break, no scores.</span></li>' +
     '<li>' + ic("feather") + '<span><b>What doesn’t get done simply waits.</b>It’ll be here, gently, when you’re ready.</span></li>' +
     '<li>' + ic("heart") + '<span><b>Rest counts. Asking for help counts.</b>Getting through the day counts most of all.</span></li></ul></div>' +
     '<div class="foot"><button class="btn wide" data-act="fnext">I’d like that</button></div>';
-  if (n === 6) return head + '<div class="body"><h1>How Perch is arranged</h1><p class="lede">Three places, each holding a different part of this.</p><div class="opts" style="margin-top:18px">' +
-    [["nest","Nest","Come back to right now. Breathe, rest, and choose the one thing that matters most today.","var(--care)"],["branch","Branches","Everything you need to do, held in one place: appointments, medicines, calls and plans. Nothing is ever overdue.","var(--rest)"],["song","Birdsong","Connection and gentle knowledge: guides for coming home, help with your questions, and soon, people who understand.","var(--conn)"]].map(function(o){
+  if (n === 7) return head + '<div class="body"><h1>How Perch is arranged</h1><p class="lede">Three places, each holding a different part of this.</p><div class="opts" style="margin-top:18px">' +
+    [["nest","Nest","Come back to right now. Check in with how you’re feeling, breathe, and rest.","var(--care)"],["branch","Branches","Everything you need to do, held in one place: appointments, medicines, calls and plans. Nothing is ever overdue.","var(--rest)"],["song","Birdsong","Gentle knowledge for the road you’re on, help with your questions, and a way to look back on how far you’ve come.","var(--conn)"]].map(function(o){
       return '<div class="opt"><span class="sw" style="background:' + o[3] + '">' + ic(o[0]) + '</span><span><b>' + o[1] + '</b><span>' + o[2] + '</span></span></div>'; }).join("") + '</div></div><div class="foot"><button class="btn wide" data-act="fnext">Continue</button></div>';
+  if (d.situation === "hospital") return head + '<div class="body" style="text-align:center"><span class="fill" style="width:120px">' + vignette("q", "#E1EAF0") + '</span><h1>One more thing, for the hospital days.</h1><p class="lede">Questions come up between rounds, and they’re easy to lose. Perch can hold them until the right moment. When it’s time to go home, we’ll help you settle in.</p></div>' +
+    '<div class="foot"><button class="btn wide" data-act="finishOnboard" data-v="ask">Write down a question</button><button class="btn ghost wide" data-act="finishOnboard" data-v="later">Later. Let me look around first.</button></div>';
+  if (d.situation === "ongoing") return head + '<div class="body" style="text-align:center"><span class="fill" style="width:120px">' + vignette("papers", "#E8D9B8") + '</span><h1>Shall we gather the essentials?</h1><p class="lede">Who to call, medicines and upcoming appointments, all in one place, so you don’t have to hold them in your head. About five minutes.</p></div>' +
+    '<div class="foot"><button class="btn wide" data-act="finishOnboard" data-v="settle">Yes, let’s gather them</button><button class="btn ghost wide" data-act="finishOnboard" data-v="later">Later. Let me look around first.</button></div>';
   return head + '<div class="body" style="text-align:center"><span class="fill" style="width:120px">' + vignette("papers", "#E8D9B8") + '</span><h1>Shall we settle you in?</h1><p class="lede">If you have your discharge papers nearby, we can lift out the important parts together: who to call, medicines and follow-ups. About five minutes.</p></div>' +
     '<div class="foot"><button class="btn wide" data-act="finishOnboard" data-v="settle">Yes, let’s settle in</button><button class="btn ghost wide" data-act="finishOnboard" data-v="later">Later. Let me look around first.</button></div>';
 }
@@ -1376,18 +1530,18 @@ function flowOnboard(){
 function hcDraft(){ var c = callDraft(); c.meds = [{ name:"", dose:"", n:2 }]; c.appts = [{ with:"", date:"" }]; return c; }
 function flowHome(){
   var n = ui.flow.step, d = ui.draft, TOTAL = 6, head = ftop(n, TOTAL, "closeFlow"), skip = '<button class="btn quiet" data-act="fnext">Don’t have this handy? Skip for now</button>';
-  if (n === 0) return head + '<div class="body"><span class="fill" style="width:110px;margin:0 0 10px">' + vignette("papers", "#E8D9B8") + '</span><h1>Let’s lift out what matters.</h1><p class="lede">Discharge papers hold a lot, and they’re easy to lose in a pile. We’ll move the most important parts somewhere you can always find them.</p><p class="lede">Skip anything. You can come back any time.</p></div><div class="foot"><button class="btn wide" data-act="fnext">Begin</button></div>';
+  if (n === 0) return head + '<div class="body"><span class="fill" style="width:110px;margin:0 0 10px">' + vignette("papers", "#E8D9B8") + '</span><h1>' + (sit() === "ongoing" ? "Let’s gather what matters." : "Let’s lift out what matters.") + '</h1><p class="lede">' + (sit() === "ongoing" ? "Who to call, medicines and appointments. We’ll put the most important things somewhere you can always find them." : "Discharge papers hold a lot, and they’re easy to lose in a pile. We’ll move the most important parts somewhere you can always find them.") + '</p><p class="lede">Skip anything. You can come back any time.</p></div><div class="foot"><button class="btn wide" data-act="fnext">Begin</button></div>';
   if (n === 1) return head + '<div class="body" style="justify-content:flex-start"><h1>Who to call</h1><p class="lede">Look for the clinic’s number, and a line for nights and weekends.</p>' +
     '<div class="field"><label>Doctors, nurses and clinics</label><p class="hint">A name and a number for each.</p>' + d.team.map(function(p, i){ return '<div class="mini" data-k="t' + i + '"><input type="text" data-f="team.' + i + '.name" value="' + esc(p.name) + '" placeholder="Name" aria-label="Name"><input type="tel" data-f="team.' + i + '.phone" value="' + esc(p.phone) + '" placeholder="Phone" aria-label="Phone"><button class="xbtn" data-act="rmRow" data-list="team" data-i="' + i + '" aria-label="Remove">' + ic("x") + '</button></div>'; }).join("") + '<button class="link" data-act="addRow" data-list="team">+ Add someone</button></div>' +
     '<div class="field"><label for="h-ah">After-hours line</label><input type="tel" id="h-ah" data-f="afterHours" value="' + esc(d.afterHours) + '" placeholder="The number for nights and weekends"></div></div><div class="foot"><button class="btn wide" data-act="fnext">Continue</button>' + skip + '</div>';
-  if (n === 2) return head + '<div class="body" style="justify-content:flex-start"><h1>When to call</h1><p class="lede">Your papers likely list warning signs: a temperature, a change in breathing, something to watch at the wound. Write them in your own words.</p>' +
+  if (n === 2) return head + '<div class="body" style="justify-content:flex-start"><h1>When to call</h1><p class="lede">' + (sit() === "ongoing" ? "Your care team may have told you what to watch for: a temperature, a change in breathing, a new symptom." : "Your papers likely list warning signs: a temperature, a change in breathing, something to watch at the wound.") + ' Write them in your own words.</p>' +
     '<div class="field"><textarea data-f="signsText" style="min-height:150px" placeholder="One per line, for example:&#10;A fever over a certain temperature&#10;Breathing that looks hard or fast" aria-label="Warning signs">' + esc(d.signsText) + '</textarea></div><p class="faint">They’ll live in Who to call, one tap away from every screen.</p></div><div class="foot"><button class="btn wide" data-act="fnext">Continue</button>' + skip + '</div>';
-  if (n === 3) return head + '<div class="body" style="justify-content:flex-start"><h1>Medicines</h1><p class="lede">Look for the medication list: what’s new or changed. Start typing a name and choose it from the list.</p>' +
+  if (n === 3) return head + '<div class="body" style="justify-content:flex-start"><h1>Medicines</h1><p class="lede">' + (sit() === "ongoing" ? "The medicines that are part of daily care." : "Look for the medication list: what’s new or changed.") + ' Start typing a name and choose it from the list.</p>' +
     d.meds.map(function(m, i){ return '<div class="card" style="margin-top:12px;padding:16px" data-k="m' + i + '"><div class="cardhead"><b>Medicine ' + (i + 1) + '</b><button class="xbtn" data-act="rmRow" data-list="meds" data-i="' + i + '" aria-label="Remove this medicine">' + ic("x") + '</button></div>' +
       medFields("meds." + i + ".name", "meds." + i + ".dose") +
       '<div class="field"><span class="lab">How often?</span><div class="chips">' + [[1,"Once daily"],[2,"Twice daily"],[3,"3 times daily"],[4,"4 times daily"],[0,"As needed"]].map(function(o){ return '<button class="chip' + (m.n === o[0] ? " on" : "") + '" data-act="hcMedN" data-i="' + i + '" data-v="' + o[0] + '" aria-pressed="' + (m.n === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div></div></div>'; }).join("") +
     '<button class="link" data-act="addRow" data-list="meds">+ Add another medicine</button><p class="faint">You can set exact times and food instructions later, in Branches.</p></div><div class="foot"><button class="btn wide" data-act="fnext">Continue</button>' + skip + '</div>';
-  if (n === 4) return head + '<div class="body" style="justify-content:flex-start"><h1>Follow-up appointments</h1><p class="lede">Who do you need to see, and when? If your papers say “call to schedule,” leave the date blank and we’ll add a gentle reminder to call.</p>' +
+  if (n === 4) return head + '<div class="body" style="justify-content:flex-start"><h1>' + (sit() === "ongoing" ? "Upcoming appointments" : "Follow-up appointments") + '</h1><p class="lede">Who do you need to see, and when? If you still need to schedule it, leave the date blank and we’ll add a gentle reminder to call.</p>' +
     d.appts.map(function(a, i){ var names = d.team.map(function(p){ return (p.name || "").trim(); }).filter(Boolean);
       return '<div class="card" style="margin-top:12px;padding:16px" data-k="a' + i + '"><div class="cardhead"><b>Follow-up ' + (i + 1) + '</b><button class="xbtn" data-act="rmRow" data-list="appts" data-i="' + i + '" aria-label="Remove this follow-up">' + ic("x") + '</button></div>' +
         '<div class="field" style="margin-top:12px"><label>Doctor or clinic</label><input type="text" data-f="appts.' + i + '.with" value="' + esc(a.with) + '" placeholder="Type a name" aria-label="Doctor or clinic">' +
@@ -1457,7 +1611,7 @@ function flowResults(){
   var sv = S.surveys[ui.flow.i != null ? ui.flow.i : S.surveys.length - 1], prev = S.surveys[S.surveys.indexOf(sv) - 1], g = growthBy(sv);
   var quiet = TYPE_ORDER.slice().sort(function(a, b){ return (sv.a[a] || 0) - (sv.a[b] || 0); })[0];
   var strong = TYPE_ORDER.slice().sort(function(a, b){ return g[b] - g[a]; })[0];
-  var h = '<div class="top"><span class="grow"></span><button class="ibtn" data-act="closeFlow" aria-label="Close">' + ic("x") + '</button></div><div class="body" style="justify-content:flex-start"><h1>Your branch, today</h1><p class="lede">Leaves show how well-tended each part of life feels. Blossoms show the growth you’ve noticed.</p>' + growthBranch(sv) +
+  var h = '<div class="top"><span class="grow"></span><button class="ibtn" data-act="closeFlow" aria-label="Close">' + ic("x") + '</button></div><div class="body" style="justify-content:flex-start"><h1>' + (sv.date === today() ? 'Your branch, today' : 'Your branch, ' + esc(fmtShort(sv.date))) + '</h1><p class="lede">Leaves show how well-tended each part of life feels. Blossoms show the growth you’ve noticed.</p>' + growthBranch(sv) +
     '<div class="card" style="margin-top:6px">' + areaMeters(sv) + '</div>';
   h += '<div class="kind" style="margin-top:16px">' + (g[strong] > 0 ? 'The growth you’ve noticed most is in <b>' + esc(TYPES[strong].domain.toLowerCase()) + '</b>. That’s real, and it’s yours.' : 'Growth often comes later, quietly. Just reflecting like this is a beginning.') + '</div>';
   h += '<div class="kind">' + esc(TYPES[quiet].name) + ' feels quieter right now. That’s not a failing; it’s information. Would one small ' + esc(TYPES[quiet].name.toLowerCase()) + ' branch help this week?<div style="margin-top:10px"><button class="btn ghost" data-act="add" data-type="' + quiet + '">Add a ' + esc(TYPES[quiet].name) + ' branch</button></div></div>';
@@ -1810,8 +1964,8 @@ function act(a, el){
 
     /* settings */
     case "settings": ui.draft = Object.assign({}, S.profile); openSheet({ name:"settings" }); break;
-    case "saveSettings": var dp2 = ui.draft; Object.assign(S.profile, { name:(dp2.name || "").trim(), careFor:dp2.careFor, careName:(dp2.careName || "").trim(), homeDate:dp2.homeDate, stage:dp2.homeDate ? "" : S.profile.stage }); save(); closeSheet(function(){ toast("Saved."); }); break;
-    case "replay": ui.sheet = null; ui.flow = { name:"onboard", step:0, hist:[] }; ui.draft = { name:S.profile.name, careFor:S.profile.careFor, careName:S.profile.careName, when:"" }; renderLayer(); break;
+    case "saveSettings": var dp2 = ui.draft; Object.assign(S.profile, { name:(dp2.name || "").trim(), careFor:dp2.careFor, careName:(dp2.careName || "").trim(), situation:dp2.situation || sit(), admitDate:dp2.admitDate || "", homeDate:dp2.homeDate || "", beganDate:dp2.beganDate || "", diagnosis:(dp2.diagnosis || "").trim() }); S.profile.stage = S.profile.situation === "hospital" ? "hospital" : ""; save(); closeSheet(function(){ toast("Saved."); }); break;
+    case "replay": ui.sheet = null; ui.flow = { name:"onboard", step:0, hist:[] }; ui.draft = Object.assign({}, S.profile); renderLayer(); break;
     case "resetAsk": openSheet({ name:"reset" }); break;
     case "reset": lastTab = null; S = blank(); save(); ui = { tab:"nest", filter:"all", sheet:null, flow:null, draft:{} }; render(); window.scrollTo(0, 0); break;
 
@@ -1822,8 +1976,10 @@ function act(a, el){
     case "finishOnboard":
       var on = ui.draft, P = S.profile;
       P.name = (on.name || "").trim(); P.careFor = on.careFor || "self"; P.careName = (on.careName || "").trim();
-      if (on.when === "hospital"){ P.stage = "hospital"; P.homeDate = ""; } else if (on.when){ P.stage = ""; P.homeDate = on.when === "today" ? t : on.when === "days" ? addDays(t, -2) : addDays(t, -8); }
+      P.situation = on.situation || "home"; P.stage = P.situation === "hospital" ? "hospital" : "";
+      P.admitDate = on.admitDate || ""; P.homeDate = on.homeDate || ""; P.beganDate = on.beganDate || ""; P.diagnosis = (on.diagnosis || "").trim();
       P.onboarded = true; save(); ui.tab = "nest";
+      if (v === "ask"){ ui.flow = null; renderMain(); openFlow({ name:"ask", step:"start" }, askDraft()); break; }
       if (v === "settle" && !S.settled){ ui.flow = { name:"homecoming", step:0, hist:[] }; ui.draft = hcDraft(); renderMain(); renderLayer(); } else closeFlow();
       break;
     case "homecoming": var hcGo = function(){ openFlow({ name:"homecoming", step:0 }, hcDraft()); }; if (ui.sheet){ ui.sheet = null; renderLayer(); } hcGo(); break;
@@ -1837,7 +1993,16 @@ function act(a, el){
     case "gans": ui.draft.g[+el.getAttribute("data-i")] = +v; renderLayer(); break;
     case "aans": ui.draft.a[el.getAttribute("data-k")] = +v; renderLayer(); break;
     case "finishSurvey": S.surveys.push({ date:t, g:ui.draft.g, a:ui.draft.a }); save(); renderMain(); openFlow({ name:"results" }); break;
-    case "results": openFlow({ name:"results" }); break;
+    case "results": var ri = el && el.getAttribute("data-i"); ui.sheet = null; openFlow({ name:"results", i:ri != null && ri !== "" ? +ri : null }); break;
+    case "journey": ui.draft = {}; openSheet({ name:"journey", back:null }); break;
+    case "jPeriod": ui.sheet.back = +v; renderLayer(); break;
+    case "momentAdd": ui.draft = { mt:"", md:t }; ui.sheet.adding = true; renderLayer(); break;
+    case "momentCancel": ui.sheet.adding = false; renderLayer(); break;
+    case "momentSave": var mt = (ui.draft.mt || "").trim(); if (!mt){ toast("A few words is plenty."); break; } S.moments.push({ id:uid(), title:mt, date:ui.draft.md || t }); save(); ui.sheet.adding = false; renderLayer(); toast("Kept in your journey."); break;
+    case "momentRm": S.moments = S.moments.filter(function(x){ return x.id !== el.getAttribute("data-id"); }); save(); renderLayer(); break;
+    case "goHome": ui.draft = { homeDate:t }; openSheet({ name:"goHome" }); break;
+    case "goHomeSave": var hd = ui.draft.homeDate || t; Object.assign(S.profile, { situation:"home", stage:"", homeDate:hd }); save();
+      closeSheet(function(){ if (!S.settled) openFlow({ name:"homecoming", step:0 }, hcDraft()); else toast("Welcome home."); }); break;
     case "enough": openFlow({ name:"enough" }, { extras:((S.days[t] || {}).extras || []).slice(), rested:false }); break;
     case "extra": var ex = ui.draft.extras, ei = ex.indexOf(v); if (ei >= 0) ex.splice(ei, 1); else ex.push(v); renderLayer(); break;
     case "extraAdd": var xi = $("#extraIn"), xv = xi && xi.value.trim(); if (xv){ ui.draft.extras.push(xv); renderLayer(); } break;
@@ -1920,7 +2085,7 @@ function seedExample(){
   var t = today(), y = addDays(t, -1), now = new Date(), at = function(h, m){ var d = new Date(); d.setHours(h, m, 0, 0); return d.getTime(); };
   S = blank();
   S.checkins = [];
-  S.profile = { name:"Jordan", careFor:"child", careName:"Maya", homeDate:addDays(t, -2), stage:"", onboarded:true, example:true };
+  S.profile = { name:"Jordan", careFor:"child", careName:"Maya", situation:"home", diagnosis:"Maya’s heart condition", beganDate:addDays(t, -128), admitDate:addDays(t, -12), homeDate:addDays(t, -2), stage:"", onboarded:true, example:true };
   S.team = [{ name:"Dr. Ortiz, pediatric cardiology", phone:"(555) 214-0187", role:"Specialist" }, { name:"Cardiac nurse line", phone:"(555) 214-0190", role:"Nurse" }];
   S.afterHours = "(555) 214-0100";
   S.signs = ["Fever over 100.4°F", "Breathing that looks fast or hard", "Redness, swelling or fluid at the incision", "Unusually sleepy or hard to wake", "Not feeding, or not keeping fluids down"];
@@ -1938,6 +2103,11 @@ function seedExample(){
     intentions:[{k:"share",text:"She’s been more tired in the afternoons, and her appetite is still low.",feel:[]},{k:"ask",text:"When can she go back to daycare?",feel:[]},{k:"understand",text:"Why the furosemide dose is different from before the surgery.",feel:[]},{k:"decide",text:"A clear plan for weaning off the antibiotic.",feel:[]},{k:"feel",text:"I want to feel reassured, and clear.",feel:["Reassured","Clear"]}] });
   S.questions.push({ id:uid(), text:"Is it okay for her to sleep on her side yet?", branchId:ap.id, to:"team", person:"Dr. Ortiz", created:Date.now() });
   S.checkins = [{ id:uid(), date:addDays(t,-3), ts:0, fam:"worried", words:["Overwhelmed"], level:4, body:[], note:"" },{ id:uid(), date:addDays(t,-2), ts:0, fam:"tired", words:["Drained"], level:3, body:[], note:"" },{ id:uid(), date:addDays(t,-1), ts:0, fam:"hopeful", words:["Relieved","Grateful"], level:3, body:[], note:"" }];
+  var hist = [[-125,"worried",["Scared","Uncertain"],5,"I can’t stop reading about it at night."],[-121,"sad",["Heartbroken"],4,""],[-116,"worried",["Overwhelmed"],4,""],[-110,"tired",["Numb"],3,""],[-102,"frustrated",["Unheard"],3,"Waited two hours and no one could tell us anything."],[-95,"worried",["Anxious"],3,""],[-89,"calm",["Accepting"],2,""],[-81,"tired",["Drained"],3,""],[-74,"hopeful",["Encouraged"],3,"The cardiologist finally explained the plan. I understood it."],[-66,"worried",["On edge"],3,""],[-58,"calm",["Steady"],2,""],[-50,"hopeful",["Connected"],3,""],[-42,"tired",["Heavy"],3,""],[-34,"worried",["Anxious"],4,""],[-27,"calm",["Grounded"],2,""],[-19,"worried",["Scared"],5,"Surgery is scheduled. Trying to breathe."],[-12,"worried",["Overwhelmed","Helpless"],5,""],[-11,"tired",["Depleted"],4,""],[-9,"sad",["Tender"],3,""],[-7,"hopeful",["Relieved"],3,"She smiled at the nurse today."],[-5,"tired",["Foggy"],3,""]];
+  hist.forEach(function(x){ S.checkins.unshift({ id:uid(), date:addDays(t, x[0]), ts:0, fam:x[1], words:x[2], level:x[3], body:[], note:x[4] }); });
+  S.checkins.sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+  S.moments = [{ id:uid(), title:"First visit with Dr. Ortiz", date:addDays(t, -118) },{ id:uid(), title:"Told Maya’s grandparents", date:addDays(t, -112) },{ id:uid(), title:"Surgery day", date:addDays(t, -10) },{ id:uid(), title:"First night back in her own bed", date:addDays(t, -2) }];
+  S.surveys = [{ date:addDays(t, -96), g:[1,2,1,1,2,1,1,2,0,1], a:{ care:2, conn:2, rest:1, plan:1, spirit:2 } }];
   B({ type:"care", kind:"pickup", title:"Pick up the furosemide refill", pharmacy:"Westside Pharmacy", date:addDays(t, 1), time:"16:00" });
   B({ type:"plan", kind:"money", title:"Call insurance about home nurse coverage", time:"11:00", steps:[{t:"Find the member ID card",done:true},{t:"Ask what’s covered for home nursing"},{t:"Write down the reference number"}] });
   B({ type:"plan", kind:"work", title:"Return the daycare director’s call", date:y });

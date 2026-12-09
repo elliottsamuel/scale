@@ -1,6 +1,6 @@
 # Perch — MVP Plan
 
-**Perch is a productivity app for people navigating medical crisis, starting at the moment they leave the hospital.**
+**Perch is a productivity app for people navigating medical care, and the people who care for them.**
 
 > Welcome home. You've just left a place built entirely around care. Perch helps hold some of that now that you're home.
 
@@ -46,6 +46,30 @@ Every design decision is checked against one question: *Would this make an exhau
 **Why this matters for UCLA:** hospitals need patients to feel held after discharge (readmissions, follow-up adherence, patient experience scores). Medically complex children account for a large share of unplanned readmissions. A free "welcome home" app handed to every family at discharge is easy for a hospital to say yes to: low cost, no clinical risk, measurable.
 
 ---
+
+## 2b. Three situations, one app
+
+On the first screens, people choose where they are right now. The app stays the same; only small things adapt.
+
+| Situation | We ask | What adapts |
+|---|---|---|
+| **In the hospital** (you or someone you love was recently admitted) | The admission date, and what brought you there (optional) | "Day 4 in the hospital." A card on the Nest for the day it's time to go home, which switches Perch to "recently home" and offers to settle in. Guides for hospital days and rounds. Adding the care team instead of discharge papers. |
+| **Recently home from the hospital** | The day you came home | Day count at home, settle in from discharge papers, the coming-home checklist, guides for coming home. |
+| **Caring at home** (living with a diagnosis, illness or ongoing care) | When this began, and a diagnosis (optional) | "4 months into this." Gather the essentials (who to call, medicines, appointments), guides for the long middle. |
+
+People can change their situation, dates and diagnosis any time in Settings.
+
+## 2c. Your journey: seeing the road behind you
+
+Growth is hard to feel from inside a crisis. Perch keeps a gentle record so people can look back, never as a score, streak or chart to beat.
+
+- **Where it starts:** the earliest of when this began, the admission date or the day home.
+- **Look back:** compare a week, a month, 3 months, 6 months or a year ago with this week: the feelings noted then, and anything written.
+- **How it's felt:** each month's check-ins as coloured dots, with a plain summary ("Mostly worried and calm"). Feelings move like weather.
+- **Moments:** a timeline of where this began, admission, coming home, the first check-in, growth reflections, the words people wrote, and moments they mark themselves ("First walk outside").
+- **Growth:** about three months after a growth reflection, Perch invites another so the two can be compared.
+
+Found from the Nest ("Look back on your journey") and Birdsong ("Your journey").
 
 ## 3. The world (cosmology)
 
