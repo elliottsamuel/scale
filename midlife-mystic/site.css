@@ -291,13 +291,14 @@
   .reveal.on{opacity:1;transform:none}
 
   dialog{padding:0;border:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(620px,calc(100vw - 1.5rem));max-height:calc(100svh - 1.5rem);overflow:auto;box-shadow:0 40px 100px -30px rgba(0,0,0,.55)}
-  dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-  dialog[open]{animation:dlgIn .75s cubic-bezier(.22,1,.36,1)}
-  dialog[open]::backdrop{animation:bdIn .75s ease}
-  dialog.closing{animation:dlgOut .36s cubic-bezier(.5,0,.75,0) forwards}
-  dialog.closing::backdrop{animation:bdOut .36s ease forwards}
-  @keyframes dlgIn{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-  @keyframes dlgOut{to{opacity:0;transform:translateY(14px) scale(.98);filter:blur(6px)}}
+  dialog::backdrop{background:rgba(10,7,13,.62)}
+  /* opacity and transform only: no animated blurs, which flicker in Safari */
+  dialog[open]{animation:dlgIn .55s cubic-bezier(.22,1,.36,1)}
+  dialog[open]::backdrop{animation:bdIn .45s ease}
+  dialog.closing{animation:dlgOut .3s cubic-bezier(.4,0,1,1) forwards}
+  dialog.closing::backdrop{animation:bdOut .3s ease forwards}
+  @keyframes dlgIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes dlgOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.985)}}
   @keyframes bdIn{from{opacity:0}} @keyframes bdOut{to{opacity:0}}
   @media (prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop,dialog.closing,dialog.closing::backdrop{animation:none}}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -322,7 +323,7 @@
   html.lock,html.lock body{overflow:hidden}
   dialog{overscroll-behavior:contain}
   .vdlg{background:#120D16;border:1px solid rgba(244,237,227,.12);width:min(560px,calc(100vw - 1.5rem))}
-  .vdlg::backdrop{background:rgba(8,5,10,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .vdlg::backdrop{background:rgba(8,5,10,.8)}
   .vdlg[open]{display:flex;flex-direction:column;overflow:hidden;height:min(640px,calc(100svh - 1.5rem))}
   .v-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1rem 0 clamp(1.8rem,5vw,2.6rem)}
   .v-count{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
@@ -434,7 +435,7 @@
   a.vpill{text-decoration:none}
   .opt-chip input{pointer-events:none}
   .fstep.on{animation:none}
-  html.lock body{position:fixed;left:0;right:0;width:100%}
+  html{scrollbar-gutter:stable}
 
   /* help cards: all three the same height and padding as Let's talk */
   .ways{grid-auto-rows:1fr}

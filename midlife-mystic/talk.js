@@ -86,22 +86,18 @@
     if (!dg.open || dg.classList.contains("closing")) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return dg.close();
     dg.classList.add("closing");
-    setTimeout(() => { dg.classList.remove("closing"); dg.close(); }, 340);
+    /* close only once the fade-out has finished, then clear the class (nothing can snap back) */
+    let done = false;
+    const end = () => { if (done) return; done = true; dg.removeEventListener("animationend", onEnd); dg.close(); dg.classList.remove("closing"); };
+    const onEnd = e => { if (e.target === dg && e.animationName === "dlgOut") end(); };
+    dg.addEventListener("animationend", onEnd);
+    setTimeout(end, 450);
   }
   window.MMClose = softClose;
   $$("dialog").forEach(dg => dg.addEventListener("cancel", e => { e.preventDefault(); softClose(dg); }));
 
-  let lockY = 0;
-  function lock(on) {
-    const root = document.documentElement, body = document.body;
-    if (on && !root.classList.contains("lock")) {
-      lockY = scrollY; root.classList.add("lock"); body.style.top = -lockY + "px";
-    } else if (!on && root.classList.contains("lock")) {
-      root.classList.remove("lock"); body.style.top = "";
-      const prev = root.style.scrollBehavior; root.style.scrollBehavior = "auto";
-      scrollTo(0, lockY); root.style.scrollBehavior = prev;
-    }
-  }
+  /* while a modal is open the page can't scroll; nothing moves, so nothing repaints on close */
+  function lock(on) { document.documentElement.classList.toggle("lock", on); }
   $$("dialog").forEach(dg => new MutationObserver(() => lock(!!$("dialog[open]")))
     .observe(dg, { attributes: true, attributeFilter: ["open"] }));
 
