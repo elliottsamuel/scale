@@ -467,7 +467,7 @@
   .v-slide .v-in{opacity:0;transform:translateY(12px);filter:blur(3px);transition:opacity .25s ease,transform .25s ease,filter .25s ease}
   .v-slide.on .v-in{opacity:1;transform:none;filter:none;transition:opacity .6s ease,transform .75s cubic-bezier(.22,1,.36,1),filter .6s ease;transition-delay:calc(var(--i,0) * 90ms + 80ms)}
   .v-prev{justify-self:start}
-  .v-next{justify-self:end;display:inline-grid;place-items:center;width:8.4rem;padding:0;transition:background .4s ease,color .4s ease,border-color .4s ease}
+  .v-next{justify-self:end;display:inline-grid;place-items:center;width:auto;padding:0 1.35rem;transition:background .4s ease,color .4s ease,border-color .4s ease}
   .v-lbl{grid-area:1/1;display:inline-flex;align-items:center;gap:.5rem;transition:opacity .3s ease,transform .45s cubic-bezier(.22,1,.36,1)}
   .v-lbl-done{opacity:0;transform:translateY(8px)}
   .v-next.done .v-lbl-next{opacity:0;transform:translateY(-8px)}
