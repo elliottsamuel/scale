@@ -134,9 +134,9 @@
         if (n !== vslide) { vslide = n; vmax = Math.max(vmax, n); mmTrack("values_slide_viewed", { slide: n }); }
       });
       [".v-prev", ".v-next", ".v-dots"].forEach(s => $(s, vdlg).addEventListener("click", e => {
-        const how = s === ".v-dots" ? "dot" : s === ".v-prev" ? "back" : (text($(".v-next", vdlg)) === "Done" ? "done" : "next");
+        const how = s === ".v-dots" ? "dot" : s === ".v-prev" ? "back" : ($(".v-next", vdlg).classList.contains("done") ? "done" : "next");
         mmTrack("values_nav_clicked", { control: how });
-      }));
+      }, true)); /* capture: read the button before it changes */
       watch(vdlg, () => {
         if (vdlg.open) { vslide = 1; vmax = 1; return; }
         mmTrack("values_closed", { closed_on_slide: vslide, furthest_slide: vmax, finished: vmax === 3 });
