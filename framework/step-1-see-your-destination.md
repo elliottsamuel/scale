@@ -35,6 +35,9 @@ Get completely clear on what you want to accomplish before touching anything.
 **Common gap:** it's easy to define the audience's River and Lake and skip your
 own. Check that all four are written down before moving to Step 2.
 
+**Tip:** when your own Lake at A is anxious, look for a past moment that felt
+the same and turned out well. It's evidence that the B is reachable.
+
 ## Worked example: "Two versions of you" social videos (park shoot)
 
 - **The work:** a series of short videos built on one core idea, *there are two
@@ -67,5 +70,10 @@ own. Check that all four are written down before moving to Step 2.
      motivated people ready to invest in working together.
 - **My B (near-term):** more people reaching out to work with me than I can
   keep up with; feeling my own value more clearly than ever.
-- **My River:** _not yet defined_
-- **My Lake:** _not yet defined_
+- **My River:** "I'm not sure I can do this; I'm stepping into something new"
+  → "I'm really good at this. I'm talented, smart and valuable, and I'm able
+  to really help people."
+- **My Lake:** anxious and a little worried, with a quiet trust underneath that
+  I'm meant to be doing this → more confident than I've ever felt about it.
+- **Evidence for the B:** a couple of weeks ago, leading live group calls
+  brought up the same anxiety, and those conversations always went really well.
