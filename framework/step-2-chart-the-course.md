@@ -1,7 +1,9 @@
 # SCALE · Step 2 — Chart the Course
 
-How to run Step 2. Map the deeper internal transformation between A and B.
-Session notes live separately, in `sessions/`.
+How to run Step 2. SCALE is designed to help you arrive at an intuitive approach
+to whatever you want to accomplish. Step 2 does two things: it maps the deeper
+internal transformation between A and B, and it clears your existing plan out
+of the way. Session notes live separately, in `sessions/`.
 
 ## 1. Start from the two states
 1. Bring the A and B from Step 1, for both you and the other person.
@@ -34,10 +36,12 @@ When the other person doesn't know you yet, the steps usually move them through:
 4. Read the path back slowly, one step at a time, and adjust it.
 5. Your gut has the final say. If something feels off, rework it.
 
-## 5. Still to cover
-From the course outline; to confirm in a session.
-1. Write down the solution already in your head.
-2. Brainstorm every other path from A to B.
-3. List every possible action.
-4. Frame it as a problem to solve, not a thing to build.
-5. Take honest stock of the obstacles.
+## 5. Brain-dump your existing plan
+1. Everyone already has a plan in mind, and it usually comes from the habitual self.
+2. Say it all out loud and put it on the table, unfiltered: setting, mindset,
+   delivery, intention, how you'll take care of yourself.
+3. Don't judge it yet. Some of it may be good and valid; some will be thrown
+   away later. Sorting happens in later steps.
+4. The advisor reflects the list back and keeps asking "what else?" until you
+   say that's enough.
+5. Getting the habitual plan out of your head makes room for the intuitive approach.

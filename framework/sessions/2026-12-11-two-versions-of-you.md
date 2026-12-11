@@ -60,25 +60,7 @@ Live session before a park shoot for social videos.
 4. Then wanting to work with me.
 5. The goal: DMs saying "Please, can you help me?", without my ever asking for them.
 
-## 2. First draft arc (revised)
-1. **Recognition:** she sees herself stuck, grinding on tactics.
-2. **Reframe:** it's not failure; it's her habitual self.
-3. **Glimpse:** she briefly feels her intuitive self.
-4. **Trust:** my story and track record show I've walked this road.
-5. **Desire for more:** she can't stay there alone, so she reaches out.
-   *Revised because it opened on a pain point, and my best videos open with encouragement.*
-
-## 3. What's worked before
-1. My most viral video: "If you're seeing this, you're in the middle of a major
-   transformation in your life."
-2. "If this is coming up in your feed, you are stepping into the most abundant
-   era of your life."
-3. "You're a great innovator. You're a brilliant mind."
-4. These open with encouragement, not pain.
-5. They make people feel seen, validating something they already feel and want
-   to believe more.
-
-## 4. The arc
+## 2. The arc
 1. **Seen:** open with encouragement ("If you're seeing this, you're a brilliant
    mind stepping into a new era"). She feels validated in something she
    half-believes.
@@ -90,8 +72,39 @@ Live session before a park shoot for social videos.
 5. **Pull:** she senses there's more, wants help staying in her intuitive self,
    and reaches out on her own.
 
+*The first draft opened with Recognition, her seeing herself stuck. It was
+revised because it led with a pain point, and my best videos lead with encouragement.*
+
+## 3. What's worked before
+1. My most viral video: "If you're seeing this, you're in the middle of a major
+   transformation in your life."
+2. "If this is coming up in your feed, you are stepping into the most abundant
+   era of your life."
+3. "You're a great innovator. You're a brilliant mind."
+4. These open with encouragement, not pain.
+5. They make people feel seen, validating something they already feel and want
+   to believe more.
+
+## 4. Brain dump: my existing plan
+Laid out as-is, not yet sorted into habitual or intuitive.
+1. **Setting:** at a park, walking to a spot with trees, setting up the tripod
+   and talking to the camera.
+2. **Presence:** channel more confidence than I ever have, while staying relaxed
+   and humble. Use the anxious, nervous energy instead of suppressing, hiding or
+   running from it; let myself be with it. Breathe.
+3. **Delivery:** draw my words out to draw someone along. Talk to one person,
+   intimate, like having coffee with them, while feeling that the message could
+   reach a million people.
+4. **Intention:** approach it as a craft, not a way to be liked or go viral.
+   Tune into someone who really values me. Connect to my heart and feel love
+   and appreciation for them.
+5. **Self-love:** this work can bring up old, unhealed feelings from my past, so
+   be compassionate with myself. I'm developing a new skill; it takes time, and
+   I'll keep getting better for as long as it takes. Hold on to the deep inner
+   knowing that getting good at this can transform my life and other people's.
+
 ## 5. Open questions
-1. Map each video to these five steps, or brainstorm other paths first?
+1. Which parts of the brain dump are habitual, and which are intuitive?
 2. Which encouraging opener leads each video?
 3. What's the glimpse moment: a question, a pause, a short exercise?
 4. How much of my story and credibility fits in a short video?
