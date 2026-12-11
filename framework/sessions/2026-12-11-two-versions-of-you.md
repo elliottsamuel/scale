@@ -1,6 +1,8 @@
 # Session · Dec 11, 2026 · "Two versions of you" videos
 
-Step 1 — See Your Destination. Live session before a park shoot for social videos.
+Live session before a park shoot for social videos.
+
+# Step 1 — See Your Destination
 
 ## 1. The work
 1. A series of short videos built on one core idea: *there are two versions of you*.
@@ -48,3 +50,49 @@ Step 1 — See Your Destination. Live session before a park shoot for social vid
 3. **Their Lake at A:** frustrated.
 4. **Their Lake at B:** inspired and excited.
 5. **Next:** Step 2, Chart the Course.
+
+# Step 2 — Chart the Course
+
+## 1. My intention
+1. Stair-step the viewer toward believing me.
+2. Then trusting me.
+3. Then feeling I can help them.
+4. Then wanting to work with me.
+5. The goal: DMs saying "Please, can you help me?", without my ever asking for them.
+
+## 2. First draft arc (revised)
+1. **Recognition:** she sees herself stuck, grinding on tactics.
+2. **Reframe:** it's not failure; it's her habitual self.
+3. **Glimpse:** she briefly feels her intuitive self.
+4. **Trust:** my story and track record show I've walked this road.
+5. **Desire for more:** she can't stay there alone, so she reaches out.
+   *Revised because it opened on a pain point, and my best videos open with encouragement.*
+
+## 3. What's worked before
+1. My most viral video: "If you're seeing this, you're in the middle of a major
+   transformation in your life."
+2. "If this is coming up in your feed, you are stepping into the most abundant
+   era of your life."
+3. "You're a great innovator. You're a brilliant mind."
+4. These open with encouragement, not pain.
+5. They make people feel seen, validating something they already feel and want
+   to believe more.
+
+## 4. The arc
+1. **Seen:** open with encouragement ("If you're seeing this, you're a brilliant
+   mind stepping into a new era"). She feels validated in something she
+   half-believes.
+2. **Reframe:** "So why does it still feel hard? Because there are two versions
+   of you." Her stuckness is her habitual self, not a flaw.
+3. **Glimpse:** a quick question or moment lets her actually feel her intuitive
+   self, right there in the video.
+4. **Trust:** my story and credentials show I've lived this and can guide her.
+5. **Pull:** she senses there's more, wants help staying in her intuitive self,
+   and reaches out on her own.
+
+## 5. Open questions
+1. Map each video to these five steps, or brainstorm other paths first?
+2. Which encouraging opener leads each video?
+3. What's the glimpse moment: a question, a pause, a short exercise?
+4. How much of my story and credibility fits in a short video?
+5. The next A→B after the first DM is still undefined.
