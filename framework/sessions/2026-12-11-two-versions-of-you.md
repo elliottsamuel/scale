@@ -109,3 +109,21 @@ Laid out as-is, not yet sorted into habitual or intuitive.
 3. What's the glimpse moment: a question, a pause, a short exercise?
 4. How much of my story and credibility fits in a short video?
 5. The next A→B after the first DM is still undefined.
+
+# Step 3 — Align & Empathize
+
+## 1. Where I was
+Set up by the trees with the camera, excited and ready to go.
+
+## 2. Pace
+Moved through Step 3 quickly; the pause was short.
+
+## 3. Who I tuned into
+The person from Step 1: the artist or the jeweler, someone who already believes
+she can build it her own way and who values me.
+
+## 4. How
+Picture her standing in front of me, make her real, and feel appreciation for her.
+
+## 5. Next
+Hit record and talk to her (Step 4). Capture notes on Steps 3 and 4 afterwards.
