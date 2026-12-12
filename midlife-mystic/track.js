@@ -161,14 +161,15 @@
     /* ---------- contact form (injected by talk.js) ---------- */
     const dlg = $("#dlg");
     if (dlg) {
-      const STEP = { "1": "conversations", "2": "options", "3": "your work", "4": "contact details" };
+      const STEP = { "1": "topics", "2": "email", "3": "options", "4": "your work", "5": "name and message" };
       let step = "1", completed = false;
       const choices = () => {
         const f = $("#form", dlg), get = n => $$(`input[name="${n}"]:checked`, f).map(i => i.value);
-        return { conversations: get("conversations"), options: get("format"), team_size: get("team")[0], marketing_spend: get("ad_spend")[0],
+        return { topics: get("topics"), options: get("format"), team_size: get("team")[0], marketing_spend: get("ad_spend")[0],
                  described_work: !!($("#f-work", f) && $("#f-work", f).value.trim()), gave_website: !!($("#f-site", f) && $("#f-site", f).value.trim()),
                  left_message: !!($("#f-msg", f) && $("#f-msg", f).value.trim()) };
       };
+      document.addEventListener("mm:listed", () => mmTrack("contact_email_captured"));
       watch($("#stepcount", dlg), () => {
         const s = $("#stepcount", dlg).textContent.trim();
         if (s === "Sent") { if (!completed) { completed = true; mmTrack("contact_form_submitted", choices()); } return; }

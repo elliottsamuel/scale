@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Jost:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="site.css?v=21">
+<link rel="stylesheet" href="site.css?v=22">
 </head>
 <body>
 
@@ -69,7 +69,7 @@
   <section class="block" id="values">
     <div class="read">
       <span class="mark" aria-hidden="true"></span>
-      <h2 class="balance reveal">Pull up a chair. <em>Pick a conversation.</em></h2>
+      <h2 class="reveal">What topics<br><em>interest you?</em></h2>
       <div class="convos reveal">
         <details class="convo v1">
           <summary>
@@ -639,7 +639,7 @@ track.addEventListener("scroll", () => requestAnimationFrame(update), { passive:
 track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } });
 update();
 </script>
-<script src="talk.js?v=15" defer></script>
-<script src="track.js?v=3" defer></script>
+<script src="talk.js?v=16" defer></script>
+<script src="track.js?v=4" defer></script>
 </body>
 </html>

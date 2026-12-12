@@ -25,7 +25,7 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   html{color-scheme:dark}
-  html,body{margin:0;background:var(--page,#16111B);overflow-x:clip;transition:background-color .6s ease}
+  html,body{margin:0;background:var(--page,#16111B);overflow-x:clip}
   main > section,footer{background:var(--linen)}
   body{color:var(--ink);font-family:var(--font-body);font-weight:300;font-size:1.2rem;line-height:1.7;-webkit-font-smoothing:antialiased}
   ::selection{background:var(--rose)}
@@ -64,8 +64,8 @@
   .nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:max(1rem,env(safe-area-inset-top)) var(--pad) 1rem;display:flex;justify-content:space-between;align-items:center;transition:background .4s ease,box-shadow .4s ease}
   .nav,.nav .link,.nav .wordmark{transition:background .6s ease,color .6s ease,box-shadow .6s ease}
   .nav.scrolled{backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7)}
-  .nav.scrolled.tone-dark{--ink:#F4EDE3;--clay:#FF6FAE;--rule:rgba(244,237,227,.10);background:rgba(22,17,27,.58);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
-  .nav.scrolled.tone-light{--ink:#2A2230;--clay:#C42F72;--rule:rgba(42,34,48,.10);background:rgba(251,248,243,.62);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
+  .nav.scrolled.tone-dark{--ink:#F4EDE3;--clay:#FF6FAE;--rule:rgba(244,237,227,.10);background:rgba(22,17,27,.94);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
+  .nav.scrolled.tone-light{--ink:#2A2230;--clay:#C42F72;--rule:rgba(42,34,48,.10);background:rgba(251,248,243,.95);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
   .wordmark{color:var(--ink)}
   .wordmark{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-style:italic;font-weight:400;font-size:1.3rem;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:.55rem}
   .wordmark .sun{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFE36B,#FF8A3D 55%,#FF4F9A);box-shadow:0 0 0 4px rgba(255,79,154,.14)}
@@ -295,12 +295,12 @@
   /* opacity and transform only: no animated blurs, which flicker in Safari */
   dialog[open]{animation:dlgIn .55s cubic-bezier(.22,1,.36,1)}
   dialog[open]::backdrop{animation:bdIn .45s ease}
-  dialog.closing{animation:dlgOut .3s cubic-bezier(.4,0,1,1) forwards}
-  dialog.closing::backdrop{animation:bdOut .3s ease forwards}
+  dialog.is-closing{animation:dlgOut .3s cubic-bezier(.4,0,1,1) forwards}
+  dialog.is-closing::backdrop{animation:bdOut .3s ease forwards}
   @keyframes dlgIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
   @keyframes dlgOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.985)}}
   @keyframes bdIn{from{opacity:0}} @keyframes bdOut{to{opacity:0}}
-  @media (prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop,dialog.closing,dialog.closing::backdrop{animation:none}}
+  @media (prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop,dialog.closing,dialog.is-closing::backdrop{animation:none}}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
   .dlg-head{position:sticky;top:0;z-index:2;background:var(--card);padding:1.2rem 1.5rem;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:1rem}
   .steps{display:flex;gap:.35rem;flex:1;max-width:180px}

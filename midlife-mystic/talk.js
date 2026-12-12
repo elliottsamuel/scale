@@ -9,6 +9,8 @@
 ------------------------------------------------------------------- */
 (function () {
   const FORM_ENDPOINT = "https://formspree.io/f/xzegdrar";
+  /* Kit form that emails join as soon as they're entered (the same list as the free guide) */
+  const KIT_FORM_ID = "10309781";
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -21,24 +23,29 @@
   document.body.insertAdjacentHTML("beforeend", `
 <dialog id="dlg" aria-labelledby="dlg-title">
   <div class="dlg-head">
-    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-    <span class="stepcount" id="stepcount">1 of 4</span>
+    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <span class="stepcount" id="stepcount">1 of 5</span>
     <button class="x" type="button" data-close aria-label="Close">✕</button>
   </div>
   <form id="form" novalidate>
     <div class="fstep on" data-step="1">
-      <h2 id="dlg-title">What conversations <em>are you interested in?</em></h2>
+      <h2 id="dlg-title">What topics <em>are you interested in?</em></h2>
       <div class="opts stack" role="group" aria-labelledby="dlg-title">
-        ${chips("checkbox", "conversations", ["The evolution of consciousness", "The creative process", "Marketing"])}
+        ${chips("checkbox", "topics", ["The evolution of consciousness", "The creative process", "Marketing"])}
       </div>
     </div>
     <div class="fstep" data-step="2">
-      <h2 id="q-format">What options are you <em>interested in exploring?</em></h2>
+      <h2 id="q-email">Where can we send you <em>more information?</em></h2>
+      <p class="hint">We’ll also send you a link to our free guide, <i>Market Like a Mystic: How to get anything you want using your intuition.</i></p>
+      <div class="field"><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" aria-labelledby="q-email" placeholder="you@example.com" required></div>
+    </div>
+    <div class="fstep" data-step="3">
+      <h2 id="q-format">Are you interested in <em>any of the following?</em></h2>
       <div class="opts stack" role="group" aria-labelledby="q-format">
         ${chips("checkbox", "format", ["One-on-one", "One of our group programs", "A custom group program tailored to your team"])}
       </div>
     </div>
-    <div class="fstep" data-step="3">
+    <div class="fstep" data-step="4">
       <h2 id="q-work">What type of work <em>do you do?</em></h2>
       <div class="field"><textarea id="f-work" name="work" aria-labelledby="q-work" placeholder="What do you do?"></textarea></div>
       <div class="field"><label for="f-site">Website or social <span class="opt">(optional)</span></label><input id="f-site" name="website" type="text" placeholder="yourwork.com or @handle"></div>
@@ -55,18 +62,14 @@
         </div>
       </div>
     </div>
-    <div class="fstep" data-step="4">
-      <h2>How can we <em>reach you?</em></h2>
-      <div class="row2">
-        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      </div>
+    <div class="fstep" data-step="5">
+      <h2>We look forward to <em>a stimulating conversation.</em></h2>
+      <div class="field"><label for="f-name">Your name <span class="opt">(optional)</span></label><input id="f-name" name="name" type="text" autocomplete="name"></div>
       <div class="field"><label for="f-msg">Message <span class="opt">(optional)</span></label><textarea id="f-msg" name="message"></textarea></div>
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     </div>
     <div class="fstep" data-step="done">
       <h2>Thank you.<br><em>We’ll be in touch.</em></h2>
-      <p class="hint">We appreciate the work you’re doing in the world and look forward to seeing how we can support you.</p>
     </div>
     <p class="err" id="err" role="alert"></p>
     <div class="dlg-foot" id="foot">
@@ -77,18 +80,18 @@
 </dialog>`);
 
   const dlg = $("#dlg"), form = $("#form"), err = $("#err");
-  const steps = ["1", "2", "3", "4"];
-  let cur = 0, sent = false, busy = false;
+  const steps = ["1", "2", "3", "4", "5"];
+  let cur = 0, sent = false, busy = false, listed = "";
 
   /* while any modal is open, only the modal scrolls, and the page stays exactly where it was */
   /* every dialog fades out instead of vanishing */
   function softClose(dg) {
-    if (!dg.open || dg.classList.contains("closing")) return;
+    if (!dg.open || dg.classList.contains("is-closing")) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return dg.close();
-    dg.classList.add("closing");
+    dg.classList.add("is-closing");
     /* close only once the fade-out has finished, then clear the class (nothing can snap back) */
     let done = false;
-    const end = () => { if (done) return; done = true; dg.removeEventListener("animationend", onEnd); dg.close(); dg.classList.remove("closing"); };
+    const end = () => { if (done) return; done = true; dg.removeEventListener("animationend", onEnd); dg.close(); dg.classList.remove("is-closing"); };
     const onEnd = e => { if (e.target === dg && e.animationName === "dlgOut") end(); };
     dg.addEventListener("animationend", onEnd);
     setTimeout(end, 450);
@@ -176,23 +179,36 @@
   function validStep(i) {
     const step = $(`.fstep[data-step="${steps[i]}"]`, form);
     for (const el of $$("input[required], textarea[required]", step)) {
-      if (!el.value.trim()) { err.textContent = "A couple of things are still blank."; el.focus(); return false; }
+      if (!el.value.trim()) { err.textContent = el.type === "email" ? "Add your email to continue." : "A couple of things are still blank."; el.focus(); return false; }
       if (el.type === "email" && !/^\S+@\S+\.\S+$/.test(el.value.trim())) { err.textContent = "That email doesn’t look quite right."; el.focus(); return false; }
     }
     return true;
   }
+  /* the email joins the Kit list as soon as it's entered, even if they stop before the end */
+  function addToList(email) {
+    if (!KIT_FORM_ID || email === listed) return;
+    listed = email;
+    const url = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
+    const body = () => { const f = new FormData(); f.append("email_address", email); return f; };
+    fetch(url, { method: "POST", headers: { "Accept": "application/json" }, body: body() })
+      .catch(() => fetch(url, { method: "POST", mode: "no-cors", body: body() })) /* Kit still records it; we just can’t read the reply */
+      .then(() => document.dispatchEvent(new CustomEvent("mm:listed")))
+      .catch(() => { listed = ""; });
+  }
+
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (busy || !validStep(cur)) return;
+    if (steps[cur] === "2" && !form.elements._gotcha.value) addToList($("#f-email").value.trim());
     if (cur < steps.length - 1) { show(cur + 1); return; }
     const fd = new FormData(form);
     const data = Object.fromEntries(fd.entries());
-    data.conversations = fd.getAll("conversations").join(", ");
+    data.topics = fd.getAll("topics").join(", ");
     data.format = fd.getAll("format").join(", ");
     if (data._gotcha) { finish(); return; }
     delete data._gotcha;
     data.form = "Let’s talk";
-    data._subject = `Let’s talk: ${data.name}`;
+    data._subject = `Let’s talk: ${data.name || data.email}`;
     const btn = $("#next"); btn.disabled = true; btn.textContent = "Sending…";
     try {
       if (FORM_ENDPOINT) {
