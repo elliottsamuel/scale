@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Jost:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="site.css?v=22">
+<link rel="stylesheet" href="site.css?v=23">
 </head>
 <body>
 
@@ -80,44 +80,58 @@
           <div class="inside">
             <div class="chat">
               <div class="chunk">
-                <p class="msg you">What does “the evolution of consciousness” actually mean?</p>
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Honestly, it starts with an even bigger question: what is consciousness? Nobody has fully answered that. Not the scientists, not the sages.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">The simplest way we can put it: it’s the awareness behind your thoughts. The part of you that notices you’re thinking.</div></div>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">There are three ways into this one. Where would you like to start?</div></div>
               </div>
-              <button type="button" class="ask" data-q="Okay. So how does awareness evolve?"><span class="ask-k">Keep talking</span><span class="ask-q">Okay. So how does awareness evolve?</span></button>
-              <div class="chunk" hidden>
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">On one level, it’s growing up. We learn, make mistakes, course-correct, and come out wiser, as people and as a species.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">But traditions all over the world point to something bigger: a time of great transition, when humanity wakes up to its true nature.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">Hindu teachings describe great ages that rise and fall. Sri Aurobindo called us “a transitional being.” Teilhard de Chardin imagined a “noosphere,” a layer of shared mind wrapping the planet.</div></div>
+              <div class="picks" role="group" aria-label="Choose a question">
+                <button type="button" class="ask pick" data-go="1" data-q="What is consciousness?"><span class="ask-k">Ask</span><span class="ask-q">What is consciousness?</span></button>
+                <button type="button" class="ask pick" data-go="2" data-q="How does consciousness evolve?"><span class="ask-k">Ask</span><span class="ask-q">How does consciousness evolve?</span></button>
+                <button type="button" class="ask pick" data-go="3" data-q="How does it relate to me?"><span class="ask-k">Ask</span><span class="ask-q">How does it relate to me?</span></button>
               </div>
-              <button type="button" class="ask" hidden data-q="What are today’s mystics saying?"><span class="ask-k">Keep talking</span><span class="ask-q">What are today’s mystics saying?</span></button>
-              <div class="chunk" hidden>
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">One of the most widely read is Eckhart Tolle. He calls it the arising of a new consciousness.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">In <i>A New Earth</i>, he compares it to the first flowers that opened on this planet, more than a hundred million years ago. He sees humanity on the edge of a similar bloom: waking up from total identification with our thoughts.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">His answer to how is presence: being fully attuned to the reality in front of you, right now, instead of lost in the stories in your head.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">It may be the most valuable tool we have.</div></div>
+              <div class="chunk" hidden data-start="1">
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Consciousness is the experience of being aware.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">It’s the part of you that knows you exist.</div></div>
               </div>
-              <button type="button" class="ask" hidden data-q="Then why does the world feel like it’s going backwards?"><span class="ask-k">Keep talking</span><span class="ask-q">Then why does the world feel like it’s going backwards?</span></button>
+              <button type="button" class="ask" hidden data-q="But where does that awareness come from?"><span class="ask-k">Keep talking</span><span class="ask-q">But where does that awareness come from?</span></button>
               <div class="chunk" hidden>
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Because transitions are messy. Many traditions describe this era as a great turning. Astrologers call it the dawn of the Age of Aquarius. Human Design points to a shift around 2027.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">The stories differ, but they share a shape: systems built on top-down authority start to crumble, and power moves back to the individual.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble pic"><svg class="illo" viewBox="0 0 400 170" role="img" aria-label="Power moving from a top-down pyramid to a network of individuals">
-              <path class="path" d="M70 22 L38 72 M70 22 L102 72 M38 72 L18 122 M38 72 L70 122 M102 72 L70 122 M102 72 L122 122"/>
-              <path class="path" d="M160 76 L228 76 M218 66 L228 76 L218 86"/>
-              <path class="path" d="M300 30 L262 62 M300 30 L340 58 M262 62 L278 112 M340 58 L326 112 M278 112 L326 112 M262 62 L340 58 M300 30 L278 112 M300 30 L326 112 M262 62 L326 112 M340 58 L278 112"/>
-              <circle cx="70" cy="22" r="9" fill="#FFD43B"/>
-              <circle cx="38" cy="72" r="5" fill="#F4EDE3" opacity=".55"/><circle cx="102" cy="72" r="5" fill="#F4EDE3" opacity=".55"/>
-              <circle cx="18" cy="122" r="5" fill="#F4EDE3" opacity=".55"/><circle cx="70" cy="122" r="5" fill="#F4EDE3" opacity=".55"/><circle cx="122" cy="122" r="5" fill="#F4EDE3" opacity=".55"/>
-              <circle cx="300" cy="30" r="7" fill="#2EC4B6"/><circle cx="262" cy="62" r="7" fill="#2EC4B6"/><circle cx="340" cy="58" r="7" fill="#2EC4B6"/><circle cx="278" cy="112" r="7" fill="#2EC4B6"/><circle cx="326" cy="112" r="7" fill="#2EC4B6"/>
-              <text x="70" y="164" text-anchor="middle" style="font-size:28px">top-down</text><text x="301" y="164" text-anchor="middle" style="font-size:28px">all of us</text>
-            </svg></div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">So the breakdown isn’t a sign that we’re failing. It’s a natural part of the transformation.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">The most important thing is to know that everything we’re living through, alone and together, is part of the process as humanity steps into its next chapter.</div></div>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Science has long assumed the brain creates consciousness.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">But a growing number of thinkers suggest the opposite: the brain is more like a receiver, filtering a field of consciousness that’s always been there.</div></div>
               </div>
-              <button type="button" class="ask" hidden data-q="Great. What can I do to help?"><span class="ask-k">Keep talking</span><span class="ask-q">Great. What can I do to help?</span></button>
+              <button type="button" class="ask" hidden data-q="How does consciousness evolve?"><span class="ask-k">Keep talking</span><span class="ask-q">How does consciousness evolve?</span></button>
+              <div class="chunk" hidden data-start="2">
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Over time, as individuals and as a species, we become aware of more.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">Our sense of who we are grows from just me, to my family, to my community, to all of humanity, and eventually to everything.</div></div>
+              </div>
+              <button type="button" class="ask" hidden data-q="Where is humanity in that journey now?"><span class="ask-k">Keep talking</span><span class="ask-q">Where is humanity in that journey now?</span></button>
               <div class="chunk" hidden>
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">We think the best thing you can do is learn to use your voice, your story, and your message to wake more people up and make a bigger impact.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">That’s what we’re here to help you do.</div></div>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Many thinkers believe we’re in the middle of a great transition.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">For centuries we’ve focused on individual achievement and outer success. Now more and more people are waking up to something bigger: we’re all connected, to each other and to the universe.</div></div>
+              </div>
+              <button type="button" class="ask" hidden data-q="What does that mean?"><span class="ask-k">Keep talking</span><span class="ask-q">What does that mean?</span></button>
+              <div class="chunk" hidden>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">It means emerging science is beginning to converge with what mystics have been saying for thousands of years.</div></div>
+              </div>
+              <button type="button" class="ask" hidden data-q="What’s that?"><span class="ask-k">Keep talking</span><span class="ask-q">What’s that?</span></button>
+              <div class="chunk" hidden>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">That consciousness isn’t confined to the brain.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">Studies of longtime meditators reveal a striking link: as the brain’s chatter quiets, a deeper awareness emerges, along with a felt connection to everything around them.</div></div>
+              </div>
+              <button type="button" class="ask" hidden data-q="Should I be meditating more?"><span class="ask-k">Keep talking</span><span class="ask-q">Should I be meditating more?</span></button>
+              <div class="chunk" hidden>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Whether you meditate or not, you’re living through a global shift in consciousness.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">In 1962, a Gallup poll found just 22% of Americans had ever had a religious or mystical experience. By 2009, Pew Research found that number had more than doubled, to 49%.</div></div>
+              </div>
+              <button type="button" class="ask" hidden data-q="What does this mean for me?"><span class="ask-k">Keep talking</span><span class="ask-q">What does this mean for me?</span></button>
+              <div class="chunk" hidden data-start="3">
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">If you’re building something of meaning, inspired by a deeper purpose and by the evolution of your own consciousness, there’s a growing audience who won’t just consume your work.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">They’ll need it.</div></div>
+              </div>
+              <button type="button" class="ask" hidden data-q="So what should I do?"><span class="ask-k">Keep talking</span><span class="ask-q">So what should I do?</span></button>
+              <div class="chunk" hidden>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">It’s more important than ever to clarify who you serve, your message, and the conversations you want to foster in the world and with your audience.</div></div>
+              </div>
+              <button type="button" class="ask" hidden data-q="Can you help me with this?"><span class="ask-k">Keep talking</span><span class="ask-q">Can you help me with this?</span></button>
+              <div class="chunk" hidden>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Yes. That’s exactly what we do.</div></div>
                 <div class="end"><button type="button" class="vpill" data-talk><span class="dot" aria-hidden="true"></span>Let’s talk <span class="arrow" aria-hidden="true">→</span></button></div>
               </div>
             </div>
@@ -592,11 +606,12 @@ vdlg.addEventListener("click", e => { if (e.target === vdlg) vclose(); });
 
 /* “keep talking”: the question becomes yours, and the next part of the conversation arrives */
 $$(".ask").forEach(b => b.addEventListener("click", () => {
-  const inside = b.closest(".inside"), next = b.nextElementSibling;
+  const pick = b.classList.contains("pick");
+  const inside = b.closest(".inside"), next = pick ? $(`.chunk[data-start="${b.dataset.go}"]`, inside) : b.nextElementSibling;
   const h0 = inside.offsetHeight;
   const q = document.createElement("p");
   q.className = "msg you"; q.textContent = b.dataset.q;
-  b.replaceWith(q);
+  if (pick) { b.closest(".picks").remove(); next.before(q); } else b.replaceWith(q);
   next.hidden = false;
   const after = next.nextElementSibling;
   if (after && after.classList.contains("ask")) after.hidden = false;
@@ -640,6 +655,6 @@ track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.prevent
 update();
 </script>
 <script src="talk.js?v=16" defer></script>
-<script src="track.js?v=4" defer></script>
+<script src="track.js?v=5" defer></script>
 </body>
 </html>

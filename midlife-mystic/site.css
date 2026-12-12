@@ -406,6 +406,8 @@
     padding:.7rem 1.05rem .75rem;border-radius:20px 20px 6px 20px;border:1px dashed color-mix(in srgb,var(--accent) 70%,transparent);background:transparent;color:var(--ink);
     font:inherit;font-size:1.06rem;line-height:1.45;-webkit-tap-highlight-color:transparent;transition:background .3s ease,border-color .3s ease,transform .25s ease}
   .ask[hidden]{display:none}
+  .picks{display:grid;justify-items:end;gap:.55rem;margin-top:.9rem}
+  .picks .ask{margin-top:0}
   .ask:hover{background:color-mix(in srgb,var(--accent) 14%,transparent);border-style:solid}
   .ask:active{transform:scale(.98)}
   .ask:focus-visible{outline:2px solid var(--clay);outline-offset:3px}

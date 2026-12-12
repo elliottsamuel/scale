@@ -147,7 +147,8 @@
     function topicOf(el) { const d = el.closest && el.closest("details.convo"); return d ? text($("summary h3", d)) : undefined; }
     $$("details.convo").forEach(d => {
       const topic = text($("summary h3", d));
-      const asks = $$(".ask", d);
+      const asks = $$(".ask:not(.pick)", d);
+      $$(".ask.pick", d).forEach(b => b.addEventListener("click", () => mmTrack("conversation_entry_chosen", { topic, question: b.dataset.q })));
       d.addEventListener("toggle", () => {
         const steps = $$(".chunk:not([hidden])", d).length;
         mmTrack(d.open ? "conversation_opened" : "conversation_closed", { topic, steps_seen: steps, steps_total: asks.length + 1 });
